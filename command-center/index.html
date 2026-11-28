@@ -101,6 +101,46 @@
   .b-add input{ flex:1; min-height:44px; border-radius:10px; border:1px solid var(--card-border); background:#12151c; color:var(--text); padding:0 12px; font:500 14px 'Inter',sans-serif; }
   .b-add button{ min-width:64px; min-height:44px; border-radius:10px; border:1px solid var(--gold-dim); background:transparent; color:var(--gold); font:700 13px 'Inter',sans-serif; }
   .b-note{ font-size:11px; color:var(--muted); line-height:1.5; padding:4px 2px 14px; }
+  /* ===== Watchlist ===== */
+  .w-fab{ position:fixed; right:max(16px, calc(50vw - 199px)); bottom:calc(84px + env(safe-area-inset-bottom)); width:56px; height:56px; border-radius:50%; background:var(--gold); color:#1a1300; border:0; font-size:26px; line-height:1; box-shadow:0 6px 18px rgba(0,0,0,.5); z-index:40; padding:0; }
+  .w-ov{ position:fixed; inset:0; background:rgba(0,0,0,.62); z-index:60; display:none; }
+  .w-ov.on{ display:block; }
+  .w-sheet{ position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:430px; background:var(--card); border-top:1px solid var(--card-border); border-radius:18px 18px 0 0; padding:16px 16px calc(16px + env(safe-area-inset-bottom)); z-index:61; max-height:92vh; overflow-y:auto; }
+  .w-sheet h2{ font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:22px; color:var(--gold); margin:0 0 4px; }
+  .w-hint{ font-size:12px; color:var(--muted); margin:0 0 10px; line-height:1.4; }
+  .w-ta{ width:100%; min-height:130px; border-radius:12px; border:1px solid var(--card-border); background:#12151c; color:var(--text); padding:12px; font:500 16px/1.4 'Inter',sans-serif; resize:vertical; }
+  .w-row{ display:flex; gap:8px; margin-top:10px; }
+  .w-row > *{ flex:1; min-width:0; }
+  .w-sel{ min-height:44px; border-radius:10px; border:1px solid var(--card-border); background:#12151c; color:var(--text); font:600 13px 'Inter',sans-serif; padding:0 8px; width:100%; }
+  .w-mic{ flex:0 0 64px; width:64px; height:64px; border-radius:50%; border:2px solid var(--gold-dim); background:transparent; color:var(--gold); font-size:28px; padding:0; }
+  .w-mic.on{ background:var(--red); border-color:var(--red); color:#2a0e0a; animation:wpulse 1.2s ease-in-out infinite; }
+  @keyframes wpulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(227,88,75,.5);} 50%{ box-shadow:0 0 0 10px rgba(227,88,75,0);} }
+  @media (prefers-reduced-motion: reduce){ .w-mic.on{ animation:none; } }
+  .w-save{ flex:1; min-height:64px; border-radius:14px; border:0; background:var(--gold); color:#1a1300; font:800 17px 'Inter',sans-serif; }
+  .w-ghost{ min-height:44px; border-radius:12px; border:1px solid var(--gold-dim); background:transparent; color:var(--gold); font:700 13px 'Inter',sans-serif; padding:0 14px; }
+  .w-big{ width:100%; min-height:56px; border-radius:14px; border:0; background:var(--gold); color:#1a1300; font:800 16px 'Inter',sans-serif; margin:4px 0 12px; }
+  .w-search{ width:100%; min-height:44px; border-radius:10px; border:1px solid var(--card-border); background:#12151c; color:var(--text); padding:0 12px; font:500 16px 'Inter',sans-serif; }
+  .w-chips{ display:flex; gap:8px; overflow-x:auto; padding:10px 0 4px; }
+  .w-chip{ flex:0 0 auto; min-height:36px; font:600 12px 'Inter',sans-serif; padding:0 13px; border-radius:20px; border:1px solid var(--card-border); background:transparent; color:var(--muted); white-space:nowrap; }
+  .w-chip.active{ background:var(--gold); color:#1a1300; border-color:var(--gold); }
+  .w-sum{ font-size:12px; color:var(--muted); padding:6px 2px 10px; }
+  .w-item{ cursor:pointer; }
+  .w-top{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+  .w-date{ font-size:11px; color:var(--muted); }
+  .w-text{ font-size:15px; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .w-item:not(.open) .w-text{ display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+  .w-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .w-more{ margin-top:12px; padding-top:12px; border-top:1px solid var(--card-border); cursor:default; }
+  .w-note{ font-size:13px; line-height:1.4; padding:6px 0; border-bottom:1px solid var(--card-border); overflow-wrap:anywhere; }
+  .w-note span{ display:block; font-size:10px; color:var(--muted); }
+  .w-st-New{ border-color:var(--gold-dim); color:var(--gold); }
+  .w-st-Watching{ border-color:var(--sky); color:var(--sky); }
+  .w-st-Ready{ border-color:var(--gold); color:#1a1300; background:var(--gold); }
+  .w-st-Task{ border-color:var(--green); color:var(--green); }
+  .w-st-Resolved,.w-st-Dismissed{ color:var(--muted); }
+  .w-toast{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(150px + env(safe-area-inset-bottom)); background:#0c0e13; color:var(--text); border:1px solid var(--gold-dim); border-radius:12px; padding:10px 16px; font-size:13px; font-weight:600; z-index:70; display:none; max-width:90%; text-align:center; }
+  .w-backup{ margin:16px 0 8px; font-size:12px; color:var(--muted); }
+  .w-backup summary{ min-height:44px; display:flex; align-items:center; font-weight:600; }
 </style>
 </head>
 <body>
@@ -140,12 +180,14 @@
 <div class="list" id="list" style="display:none;"></div>
 <div class="list" id="warm-list" style="display:none;"></div>
 <div class="list" id="content-list" style="display:none;"></div>
+<div class="list" id="watch-list" style="display:none;"></div>
 
 <nav>
   <a href="#" class="active" data-view="briefing">Briefing</a>
   <a href="#" data-view="pipeline">Pipeline</a>
   <a href="#" data-view="warm">Warm Leads</a>
   <a href="#" data-view="content">Content</a>
+  <a href="#" data-view="watch">Watch</a>
 </nav>
 
 <script>
@@ -227,11 +269,13 @@ document.querySelectorAll('.filter').forEach(f => {
 function showView(view){
   document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('active', x.dataset.view === view));
   document.getElementById('briefing-list').style.display = view === 'briefing' ? '' : 'none';
-  document.getElementById('stats').style.display = view === 'briefing' ? 'none' : '';
+  document.getElementById('stats').style.display = (view === 'briefing' || view === 'watch') ? 'none' : '';
   document.getElementById('list').style.display = view === 'pipeline' ? '' : 'none';
   document.getElementById('warm-list').style.display = view === 'warm' ? '' : 'none';
   document.getElementById('pipeline-filters').style.display = view === 'pipeline' ? 'flex' : 'none';
   document.getElementById('content-list').style.display = view === 'content' ? '' : 'none';
+  document.getElementById('watch-list').style.display = view === 'watch' ? '' : 'none';
+  if(view === 'watch' && window.mhWatchRender) window.mhWatchRender();
   window.scrollTo(0,0);
 }
 document.querySelectorAll('nav a').forEach(a => {
@@ -287,6 +331,7 @@ renderWarm();
     });
   }
   drawList(); c1.appendChild(listEl);
+  window.mhAddTask = function(t){ state.extra.push(t); save(); drawList(); }; /* used by the Watchlist's Promote to Task */
   var add = el('div','b-add'); var inp = el('input'); inp.placeholder='Add something for today'; inp.maxLength=120;
   var ab = el('button',null,'Add');
   ab.onclick=function(){ var v=inp.value.trim(); if(!v) return; state.extra.push(v); inp.value=''; save(); drawList(); };
@@ -452,6 +497,262 @@ showView('briefing');
     try{navigator.clipboard.writeText(t).then(ok,fb);}catch(x){fb();}
   });
   build();
+})();
+
+/* ===== Watchlist: a holding area for things worth remembering but not yet worth doing.
+   Saved on this phone (localStorage). Promote to Task adds a line to today's "Do first today" list. ===== */
+(function(){
+  var KEY = 'mh-watchlist-v1';
+  var STATUSES = ['New','Watching','Ready to Review','Promote to Task','Resolved','Dismissed'];
+  var PROJECTS = ['Tapsag','Mile High AI','Snipe City','GiftVault','Mushroom Directory','Family Table','Command Center','Other'];
+  var CATS = ['Observation','Idea','Problem','Improvement','Question'];
+  var FILTERS = [['open','Open'],['New','New'],['Watching','Watching'],['Ready to Review','Review'],['Promote to Task','Task'],['Resolved','Resolved'],['Dismissed','Dismissed'],['all','All']];
+  var SEED = {
+    id:'w-seed-1', created:'2026-11-28T16:51:00-07:00', updated:'2026-11-28T16:51:00-07:00',
+    text:"Potential TAPSAG.shop onboarding improvement: Cody noticed that first-time visitors might have difficulty identifying where to send their actual message. Current onboarding appears straightforward to others, so don't change anything yet. Watch for actual user feedback after launch.",
+    project:'Tapsag', category:'Improvement', status:'Watching', notes:[], taskAdded:null
+  };
+  var DAY = 86400000;
+
+  function el(t,c,txt){ var e=document.createElement(t); if(c) e.className=c; if(txt!=null) e.textContent=txt; return e; }
+  function uid(){ return 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  function fmt(iso){ var d=new Date(iso); if(isNaN(d.getTime())) return ''; return d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
+  function ago(iso){ var n=Math.floor((Date.now()-new Date(iso).getTime())/DAY); return n<=0?'today':(n===1?'yesterday':n+' days ago'); }
+
+  /* ---- storage ---- */
+  var data;
+  function load(){
+    var raw=null; try{ raw=localStorage.getItem(KEY); }catch(e){}
+    if(raw){
+      try{ var d=JSON.parse(raw); if(d && Array.isArray(d.items)) return d; }catch(e){}
+      try{ localStorage.setItem(KEY+'-corrupt-backup', raw); }catch(e){}
+    }
+    return { v:1, items:[ JSON.parse(JSON.stringify(SEED)) ] };
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){ toast('Could not save on this phone'); } }
+  data = load(); save();
+  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+
+  /* ---- auto-organize ---- */
+  function guessProject(t){
+    t=t.toLowerCase();
+    var rules=[[/tapsag|scripture|verse|gift|onboarding|resend|church/,'Tapsag'],[/snipe|divine|jayden|marcus|animation|episode/,'Snipe City'],[/giftvault/,'GiftVault'],[/mushroom/,'Mushroom Directory'],[/family table|cookbook|soul food/,'Family Table'],[/command center|briefing|watchlist|metricool/,'Command Center'],[/mile high|prospect|demo site|lead|plumb|roof|pdr|auto repair|crm|pipeline|outreach/,'Mile High AI']];
+    for(var i=0;i<rules.length;i++){ if(rules[i][0].test(t)) return rules[i][1]; }
+    return 'Other';
+  }
+  function guessCat(t){
+    t=t.toLowerCase();
+    if(/broken|bug|error|doesn.t work|not working|fail|issue|problem|crash|stuck|can.t |confus|difficult/.test(t)) return 'Problem';
+    if(/what if|idea|maybe|someday|one day|could we|how about/.test(t)) return 'Idea';
+    if(/improve|better|should|could |add |change|faster|simpler/.test(t)) return 'Improvement';
+    if(/\?/.test(t)) return 'Question';
+    return 'Observation';
+  }
+  function taskText(it){ var s=it.text.replace(/\s+/g,' ').trim(); if(s.length>100) s=s.slice(0,100).replace(/\s+\S*$/,'')+'…'; return 'Watchlist: '+s; }
+
+  /* ---- toast ---- */
+  var toastEl=el('div','w-toast'); document.body.appendChild(toastEl); var toastT;
+  function toast(msg){ toastEl.textContent=msg; toastEl.style.display='block'; clearTimeout(toastT); toastT=setTimeout(function(){ toastEl.style.display='none'; },2400); }
+
+  /* ---- speech ---- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec=null, listening=false;
+
+  /* ---- capture sheet ---- */
+  var ov=el('div','w-ov'), sheet=el('div','w-sheet');
+  sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-label','Capture to Watchlist');
+  var h2=el('h2',null,'Capture to Watchlist');
+  var hint=el('p','w-hint', SR ? 'Tap the mic and talk, or type. Nothing here becomes a task until you say so.' : 'Type here, or use the mic key on your keyboard to talk. Nothing here becomes a task until you say so.');
+  var ta=el('textarea','w-ta'); ta.id='w-ta'; ta.placeholder='What did you notice?'; ta.setAttribute('aria-label','Observation');
+  var selRow=el('div','w-row'); var selP=el('select','w-sel'), selC=el('select','w-sel');
+  selP.setAttribute('aria-label','Project'); selC.setAttribute('aria-label','Category');
+  PROJECTS.forEach(function(p){ var o=el('option',null,p); o.value=p; selP.appendChild(o); });
+  CATS.forEach(function(c){ var o=el('option',null,c); o.value=c; selC.appendChild(o); });
+  selRow.appendChild(selP); selRow.appendChild(selC);
+  var actRow=el('div','w-row'); actRow.style.alignItems='center';
+  var mic=el('button','w-mic','🎤'); mic.type='button'; mic.setAttribute('aria-label','Speak');
+  if(!SR) mic.style.display='none';
+  var saveB=el('button','w-save','Save to Watchlist'); saveB.type='button';
+  actRow.appendChild(mic); actRow.appendChild(saveB);
+  var cancelB=el('button','w-ghost','Cancel'); cancelB.type='button'; cancelB.style.width='100%'; cancelB.style.marginTop='10px';
+  [h2,hint,ta,selRow,actRow,cancelB].forEach(function(n){ sheet.appendChild(n); });
+  ov.appendChild(sheet);
+  var manual=false;
+  function autoTag(){ if(manual) return; var t=ta.value; selP.value=guessProject(t); selC.value=guessCat(t); }
+  ta.addEventListener('input', autoTag);
+  selP.addEventListener('change',function(){ manual=true; }); selC.addEventListener('change',function(){ manual=true; });
+
+  function stopListen(){ listening=false; mic.classList.remove('on'); if(rec){ try{ rec.stop(); }catch(e){} } }
+  function startListen(){
+    if(!SR || listening) return;
+    try{
+      rec = new SR(); rec.lang='en-US'; rec.interimResults=true; rec.continuous=false;
+      var base = ta.value.trim(); if(base) base += ' ';
+      rec.onresult=function(ev){ var s=''; for(var i=0;i<ev.results.length;i++){ s+=ev.results[i][0].transcript; } ta.value = base + s; autoTag(); };
+      rec.onerror=function(ev){ listening=false; mic.classList.remove('on');
+        if(ev.error==='not-allowed' || ev.error==='service-not-allowed') toast('Mic is blocked. Allow it in Chrome site settings, or use your keyboard mic.');
+        else if(ev.error==='no-speech') toast('Did not hear anything. Tap the mic to try again.');
+        else if(ev.error!=='aborted') toast('Voice did not work. Use your keyboard mic instead.'); };
+      rec.onend=function(){ listening=false; mic.classList.remove('on'); };
+      rec.start(); listening=true; mic.classList.add('on');
+    }catch(e){ listening=false; mic.classList.remove('on'); toast('Voice is not available here. Use your keyboard mic.'); }
+  }
+  mic.onclick=function(){ if(listening) stopListen(); else startListen(); };
+
+  function openSheet(opts){
+    manual=false; ta.value=''; selP.value='Other'; selC.value='Observation';
+    ov.classList.add('on'); document.body.style.overflow='hidden';
+    if(SR && !(opts && opts.noVoice)) startListen(); else setTimeout(function(){ ta.focus(); },50);
+  }
+  function closeSheet(){ stopListen(); ov.classList.remove('on'); document.body.style.overflow=''; }
+  ov.addEventListener('click',function(e){ if(e.target===ov) closeSheet(); });
+  cancelB.onclick=closeSheet;
+  ta.addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey) && e.key==='Enter'){ e.preventDefault(); saveB.click(); } });
+  saveB.onclick=function(){
+    var t=ta.value.trim();
+    if(!t){ ta.focus(); toast('Say or type something first'); return; }
+    stopListen();
+    var now=new Date().toISOString();
+    data.items.unshift({ id:uid(), created:now, updated:now, text:t, project:selP.value, category:selC.value, status:'New', notes:[], taskAdded:null });
+    save(); closeSheet(); toast('Saved to Watchlist'); renderAll();
+  };
+  document.body.appendChild(ov);
+
+  var fab=el('button','w-fab','🎤'); fab.type='button'; fab.setAttribute('aria-label','Capture to Watchlist');
+  fab.onclick=function(){ openSheet(); };
+  document.body.appendChild(fab);
+
+  /* ---- Watch tab ---- */
+  var view=document.getElementById('watch-list');
+  var filter='open', query='', expanded={}, delArm=null;
+  function isOpen(it){ return it.status!=='Resolved' && it.status!=='Dismissed'; }
+  function stCls(s){ return 'w-st-'+({'New':'New','Watching':'Watching','Ready to Review':'Ready','Promote to Task':'Task','Resolved':'Resolved','Dismissed':'Dismissed'}[s]||'New'); }
+  function matches(it){
+    if(filter==='open'){ if(!isOpen(it)) return false; } else if(filter!=='all' && it.status!==filter) return false;
+    if(!query) return true;
+    var hay=(it.text+' '+it.project+' '+it.category+' '+it.status+' '+(it.notes||[]).map(function(n){return n.t;}).join(' ')).toLowerCase();
+    return query.toLowerCase().split(/\s+/).every(function(w){ return hay.indexOf(w)>-1; });
+  }
+  function setStatus(it,s){
+    it.status=s; it.updated=new Date().toISOString();
+    if(s==='Promote to Task' && !it.taskAdded){
+      var txt=taskText(it);
+      if(typeof window.mhAddTask==='function'){ window.mhAddTask(txt); it.taskAdded=it.updated; toast('Added to today’s list on Briefing'); }
+      else { toast('Could not reach the Briefing list'); }
+    }
+    save(); renderAll();
+  }
+
+  function renderWatch(){
+    if(!view) return;
+    view.innerHTML='';
+    view.appendChild(el('div','b-h','Watchlist'));
+    view.appendChild(el('div','w-hint','Things worth remembering, not yet worth doing. Nothing here is a task until you promote it.'));
+    var big=el('button','w-big','🎤  Capture something'); big.type='button'; big.onclick=function(){ openSheet(); }; view.appendChild(big);
+    var s=el('input','w-search'); s.type='search'; s.placeholder='Search your Watchlist'; s.value=query; s.setAttribute('aria-label','Search Watchlist');
+    s.addEventListener('input',function(){ query=s.value.trim(); var pos=s.selectionStart; renderList(); });
+    view.appendChild(s);
+    var chips=el('div','w-chips');
+    FILTERS.forEach(function(f){ var b=el('button','w-chip'+(filter===f[0]?' active':''),f[1]); b.type='button'; b.onclick=function(){ filter=f[0]; renderWatch(); }; chips.appendChild(b); });
+    view.appendChild(chips);
+    var holder=el('div'); holder.id='w-holder'; view.appendChild(holder);
+    renderList();
+    var bk=el('details','w-backup'); bk.appendChild(el('summary',null,'Backup and restore'));
+    bk.appendChild(el('div','w-hint','Your Watchlist is saved on this phone. Copy a backup now and then, and paste it here to restore on another phone or browser.'));
+    var cp=el('button','w-ghost','Copy backup'); cp.type='button'; cp.style.width='100%';
+    cp.onclick=function(){ var txt=JSON.stringify(data,null,1);
+      var ok=function(){ toast('Backup copied'); };
+      var fb=function(){ var t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); ok(); }catch(e){ toast('Copy failed'); } t.remove(); };
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok,fb); } else fb(); };
+    bk.appendChild(cp);
+    var rt=el('textarea','w-ta'); rt.style.minHeight='70px'; rt.style.marginTop='10px'; rt.placeholder='Paste a backup here'; rt.setAttribute('aria-label','Backup to restore'); bk.appendChild(rt);
+    var rb=el('button','w-ghost','Restore (adds missing entries)'); rb.type='button'; rb.style.width='100%'; rb.style.marginTop='8px';
+    rb.onclick=function(){
+      try{
+        var d=JSON.parse(rt.value); var arr=Array.isArray(d)?d:(d&&d.items); if(!Array.isArray(arr)) throw new Error('bad');
+        var have={}; data.items.forEach(function(i){ have[i.id]=1; }); var added=0;
+        arr.forEach(function(i){ if(i && typeof i.text==='string' && i.text.trim() && !have[i.id]){
+          data.items.push({ id:String(i.id||uid()), created:i.created||new Date().toISOString(), updated:i.updated||i.created||new Date().toISOString(), text:i.text.slice(0,4000),
+            project:PROJECTS.indexOf(i.project)>-1?i.project:'Other', category:CATS.indexOf(i.category)>-1?i.category:'Observation', status:STATUSES.indexOf(i.status)>-1?i.status:'New',
+            notes:Array.isArray(i.notes)?i.notes.filter(function(n){return n&&typeof n.t==='string';}).map(function(n){return {t:n.t.slice(0,1000),ts:n.ts||new Date().toISOString()};}):[], taskAdded:i.taskAdded||null }); added++; } });
+        data.items.sort(function(a,b){ return new Date(b.created)-new Date(a.created); });
+        save(); toast(added+' restored'); renderAll();
+      }catch(e){ toast('That does not look like a Watchlist backup'); }
+    };
+    bk.appendChild(rb); view.appendChild(bk);
+  }
+
+  function renderList(){
+    var holder=document.getElementById('w-holder'); if(!holder) return;
+    holder.innerHTML='';
+    var openN=data.items.filter(isOpen).length, revN=data.items.filter(function(i){return i.status==='Ready to Review';}).length;
+    var list=data.items.filter(matches).sort(function(a,b){ return new Date(b.updated)-new Date(a.updated); });
+    holder.appendChild(el('div','w-sum', openN+' open'+(revN?' · '+revN+' ready to review':'')+' · showing '+list.length));
+    if(!list.length){ holder.appendChild(el('div','b-sub', query ? 'Nothing matches that search.' : 'Nothing here yet. Tap the mic to capture something.')); return; }
+    list.forEach(function(it){ holder.appendChild(itemCard(it)); });
+  }
+
+  function itemCard(it){
+    var open=!!expanded[it.id];
+    var c=el('div','card w-item'+(open?' open':''));
+    var top=el('div','w-top');
+    var d=el('div','w-date', fmt(it.created)+' · '+ago(it.created));
+    top.appendChild(d);
+    var st=el('select','w-sel '+stCls(it.status)); st.style.width='auto'; st.style.minWidth='150px'; st.setAttribute('aria-label','Status');
+    STATUSES.forEach(function(s){ var o=el('option',null,s); o.value=s; st.appendChild(o); }); st.value=it.status;
+    st.onclick=function(e){ e.stopPropagation(); };
+    st.onchange=function(){ setStatus(it, st.value); };
+    top.appendChild(st); c.appendChild(top);
+    c.appendChild(el('div','w-text',it.text));
+    var tags=el('div','w-tags');
+    tags.appendChild(el('span','b-pill b-off',it.project)); tags.appendChild(el('span','b-pill b-off',it.category));
+    if(it.taskAdded) tags.appendChild(el('span','b-pill b-ok','Task added '+ago(it.taskAdded)));
+    if(it.status==='Watching' && Date.now()-new Date(it.updated).getTime()>14*DAY) tags.appendChild(el('span','b-pill b-wait','Revisit?'));
+    if((it.notes||[]).length) tags.appendChild(el('span','b-pill b-off',it.notes.length+(it.notes.length===1?' note':' notes')));
+    c.appendChild(tags);
+    c.onclick=function(){ expanded[it.id]=!open; renderList(); };
+    if(open){
+      var more=el('div','w-more'); more.onclick=function(e){ e.stopPropagation(); };
+      (it.notes||[]).forEach(function(n){ var r=el('div','w-note',n.t); r.appendChild(el('span',null,fmt(n.ts))); more.appendChild(r); });
+      var nr=el('div','w-row'); var ni=el('input','w-search'); ni.placeholder='Add an update or note'; ni.maxLength=500; ni.setAttribute('aria-label','Add note');
+      var nb=el('button','w-ghost','Add'); nb.type='button'; nb.style.flex='0 0 64px';
+      var addNote=function(){ var v=ni.value.trim(); if(!v) return; it.notes=it.notes||[]; it.notes.push({t:v,ts:new Date().toISOString()}); it.updated=new Date().toISOString(); save(); renderAll(); };
+      nb.onclick=addNote; ni.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); addNote(); } });
+      nr.appendChild(ni); nr.appendChild(nb); more.appendChild(nr);
+      var r2=el('div','w-row'); var sp=el('select','w-sel'), sc=el('select','w-sel');
+      sp.setAttribute('aria-label','Project'); sc.setAttribute('aria-label','Category');
+      PROJECTS.forEach(function(p){ var o=el('option',null,p); o.value=p; sp.appendChild(o); }); sp.value=it.project;
+      CATS.forEach(function(x){ var o=el('option',null,x); o.value=x; sc.appendChild(o); }); sc.value=it.category;
+      sp.onchange=function(){ it.project=sp.value; it.updated=new Date().toISOString(); save(); renderAll(); };
+      sc.onchange=function(){ it.category=sc.value; it.updated=new Date().toISOString(); save(); renderAll(); };
+      r2.appendChild(sp); r2.appendChild(sc); more.appendChild(r2);
+      var del=el('button','w-ghost', delArm===it.id?'Tap again to delete forever':'Delete'); del.type='button'; del.style.width='100%'; del.style.marginTop='10px';
+      del.onclick=function(){ if(delArm===it.id){ data.items=data.items.filter(function(x){return x.id!==it.id;}); delArm=null; save(); toast('Deleted'); renderAll(); } else { delArm=it.id; renderList(); } };
+      more.appendChild(del);
+      c.appendChild(more);
+    }
+    return c;
+  }
+
+  /* ---- Briefing summary card ---- */
+  var bbox=document.getElementById('briefing-list'), bcard=null;
+  function renderBriefingCard(){
+    if(!bbox) return;
+    if(!bcard){ bcard=el('div','card'); bbox.appendChild(bcard); }
+    bcard.innerHTML='';
+    bcard.appendChild(el('div','b-h','Watchlist'));
+    var openN=data.items.filter(isOpen).length, revN=data.items.filter(function(i){return i.status==='Ready to Review';}).length;
+    var stale=data.items.filter(function(i){return i.status==='Watching' && Date.now()-new Date(i.updated).getTime()>14*DAY;}).length;
+    var r=el('div','b-row'); var t=el('div','b-txt'); t.appendChild(el('div',null,openN+' open'+(revN?' · '+revN+' ready to review':'')));
+    if(stale) t.appendChild(el('div','b-sub',stale+' watching for 2+ weeks. Worth a look.'));
+    r.appendChild(t); bcard.appendChild(r);
+    var g=el('a','b-go','Open Watchlist'); g.href='#'; g.onclick=function(e){ e.preventDefault(); showView('watch'); }; bcard.appendChild(g);
+    var cb=el('button','b-go','🎤  Capture something'); cb.type='button'; cb.onclick=function(){ openSheet(); }; bcard.appendChild(cb);
+  }
+
+  function renderAll(){ renderWatch(); renderBriefingCard(); }
+  window.mhWatchRender = renderAll;
+  renderAll();
 })();
 </script>
 
