@@ -66,6 +66,29 @@
   .c-copy.done{ background:var(--green); border-color:var(--green); color:#07130b; }
   .c-list{ margin:0; padding-left:20px; font-size:13px; line-height:1.6; }
 
+
+  /* ---- TAPSAG Shorts Studio ---- */
+  .st-sum{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin:2px 0 10px; }
+  .st-sum b{ font-family:'Barlow Condensed',sans-serif; font-size:26px; color:var(--gold); }
+  .st-bar{ height:8px; border-radius:99px; background:#12151c; overflow:hidden; margin:0 0 12px; }
+  .st-bar i{ display:block; height:100%; background:var(--gold); }
+  .st-brand label{ display:flex; align-items:center; gap:12px; min-height:48px; font-size:14px; border-bottom:1px solid var(--card-border); }
+  .st-brand label:last-child{ border-bottom:0; }
+  .st-brand input{ width:24px; height:24px; accent-color:var(--gold); flex:none; }
+  .st-scene{ border-radius:12px; min-height:120px; padding:12px; display:flex; flex-direction:column; justify-content:flex-end; color:#fff; text-shadow:0 1px 6px rgba(0,0,0,.65); margin-bottom:10px; }
+  .st-scene b{ font-family:'Barlow Condensed',sans-serif; font-size:24px; letter-spacing:.02em; }
+  .st-scene span{ font-size:12px; line-height:1.4; }
+  .st-steps{ display:grid; grid-template-columns:repeat(5,1fr); gap:4px; margin:6px 0 10px; }
+  .st-steps button{ min-height:44px; padding:2px; border-radius:10px; border:1px solid var(--card-border); background:transparent; color:var(--muted); font:600 10px/1.15 'Inter',sans-serif; }
+  .st-steps button.on{ background:var(--gold); border-color:var(--gold); color:#1a1204; }
+  .st-steps button.past{ border-color:var(--gold-dim); color:var(--gold); }
+  .st-row{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
+  .st-go{ display:flex; align-items:center; justify-content:center; min-height:48px; border-radius:10px; border:1px solid var(--sky); color:var(--sky); font:700 14px 'Inter',sans-serif; text-decoration:none; text-align:center; }
+  .st-own{ width:100%; min-height:72px; background:#12151c; color:var(--text); border:1px solid var(--card-border); border-radius:10px; padding:10px 12px; font:400 14px/1.5 'Inter',sans-serif; resize:vertical; }
+  .st-how{ font-size:12px; color:var(--muted); line-height:1.5; margin:6px 0 0; }
+  details.st-d{ border-top:1px solid var(--card-border); margin-top:10px; padding-top:2px; }
+  details.st-d summary{ min-height:44px; display:flex; align-items:center; font-size:13px; font-weight:700; color:var(--gold); cursor:pointer; }
+
   /* ---- Flagship bar: Tapsag.shop is always first, on every tab ---- */
   .flag{ display:flex; align-items:center; gap:12px; margin:12px 18px 0; min-height:56px; padding:8px 14px; border-radius:14px; border:1px solid var(--gold); background:linear-gradient(135deg,rgba(242,169,59,.18),rgba(242,169,59,.05)); text-decoration:none; color:var(--text); }
   .flag-star{ font-size:22px; color:var(--gold); }
@@ -475,22 +498,75 @@ showView('briefing');
     return '<div class="c-lab">'+label+'</div><div class="c-box" id="'+id+'"></div><button class="c-copy" data-ct="'+id+'">Copy</button>'
       +'<script type="application/json" data-for="'+id+'">'+JSON.stringify(text).replace(/</g,'\\u003c')+'<\/script>';
   }
+  var SKEY='mh-studio-v1';
+  var STEPS=['To make','Clip done','Voice done','Edited','Posted'];
+  var BRAND=['TAPSAG logo and profile picture','Instagram and YouTube branding match','Bios and tapsag.shop links','YouTube banner and Instagram look','TikTok branding (after the two above)'];
+  var SCENES=[
+    'linear-gradient(180deg,#2b4a63 0%,#6fa3c7 45%,#f6c36a 100%)',
+    'linear-gradient(180deg,#1f2d4a 0%,#7a8fb0 55%,#d9a066 100%)',
+    'linear-gradient(180deg,#f0d9a0 0%,#6f9a6a 55%,#1f3d2b 100%)',
+    'linear-gradient(180deg,#1c2f55 0%,#d98b3a 60%,#e8b04a 100%)',
+    'linear-gradient(180deg,#3a2a52 0%,#c9a14a 60%,#f2e3b3 100%)',
+    'linear-gradient(135deg,#1b1e26 0%,#24506e 100%)'
+  ];
+  var CAPCUT='intent://#Intent;package=com.lemon.lvoverseas;S.browser_fallback_url=https%3A%2F%2Fwww.capcut.com;end';
+  var st;
+  function loadSt(){ try{ var d=JSON.parse(localStorage.getItem(SKEY)); if(d&&d.st) return d; }catch(e){} return {brand:{},st:{},own:{}}; }
+  function saveSt(){ try{ localStorage.setItem(SKEY,JSON.stringify(st)); }catch(e){} }
+  function refresh(){
+    var posted=0;
+    SHORTS.forEach(function(s,i){
+      var v=st.st[i]||0; if(v===4) posted++;
+      var card=document.getElementById('studio-'+i); if(!card) return;
+      card.querySelectorAll('.st-steps button').forEach(function(b){ var k=+b.getAttribute('data-k'); b.className=k===v?'on':(k<v?'past':''); });
+    });
+    var t=document.getElementById('st-count'); if(t) t.textContent=posted+' of '+SHORTS.length+' posted';
+    var bar=document.getElementById('st-bar'); if(bar) bar.style.width=Math.round(posted/SHORTS.length*100)+'%';
+  }
   function build(){
-    var h='<div class="c-intro">Copy-and-paste content packs. Tap Copy, paste into CapCut, YouTube, Instagram or TikTok. Every post points to tapsag.shop.</div>';
-    h+='<div class="c-h">Tapsag Shorts</div>';
-    SHORTS.forEach(function(s){
+    st=loadSt();
+    var h='<div class="c-intro">Tap a Short, read it in your own voice, make the clip, post it. Every post points to tapsag.shop.</div>';
+    h+='<div class="c-h" style="margin-top:6px">TAPSAG Shorts Studio</div>';
+    h+='<div class="st-sum"><span class="c-meta">Production plan</span><b id="st-count"></b></div><div class="st-bar"><i id="st-bar" style="width:0"></i></div>';
+    h+='<div class="c-h">Branding first</div><div class="c-meta">Do these before the first post. Same name, same logo, same message everywhere.</div><div class="card st-brand">';
+    BRAND.forEach(function(b,i){ h+='<label><input type="checkbox" data-brand="'+i+'"'+(st.brand[i]?' checked':'')+'>'+b+'</label>'; });
+    h+='</div>';
+    SHORTS.forEach(function(s,i){
       var yt=(s[2].charAt(0)+s[2].slice(1).toLowerCase())+' | '+s[1].replace(/ to /,'-');
-      h+='<div class="card"><div class="c-title">'+s[0]+'</div><div class="c-meta">'+s[1]+' · Thumbnail text: '+s[2]+'</div>'
-        +blk('Voiceover + on-screen text',s[3])+blk('Video prompt',s[4])+blk('Caption (all platforms)',s[5])+blk('YouTube title',yt)+'</div>';
+      var scene=s[4].split('. ')[0].replace(/\.$/,'');
+      h+='<div class="card" id="studio-'+i+'"><div class="st-scene" style="background:'+SCENES[i]+'"><b>'+s[0]+'</b><span>'+s[1]+' · '+(i===5?'Record your phone screen':scene)+'</span></div>'
+        +'<div class="c-meta">Thumbnail text: '+s[2]+'</div>'
+        +'<div class="st-steps">'+STEPS.map(function(x,k){return '<button type="button" data-k="'+k+'" data-i="'+i+'">'+x+'</button>';}).join('')+'</div>'
+        +blk('Read this in your voice',s[3])
+        +'<div class="c-lab">In your own words</div><textarea class="st-own" data-own="'+i+'" id="own-'+i+'" placeholder="One or two sentences of encouragement, said the way you would say it to someone."></textarea>'
+        +'<div class="st-row"><a class="st-go" href="'+CAPCUT+'">Open CapCut</a><a class="st-go" href="https://tapsag.shop" target="_blank" rel="noopener">Open tapsag.shop</a></div>'
+        +'<div class="st-how">Record your voice: use your phone voice recorder, or in CapCut tap Audio, then Voiceover. Read the verse slowly, then your own words.</div>'
+        +'<details class="st-d"><summary>'+(i===5?'Screen recording steps':'AI video prompt')+'</summary>'+blk(i===5?'Screen recording steps':'Video prompt',s[4])+'</details>'
+        +'<details class="st-d"><summary>Caption and YouTube title</summary>'+blk('Caption (all platforms)',s[5])+blk('YouTube title',yt)+'</details></div>';
     });
     h+='<div class="c-h">Posting checklist</div><div class="card"><ul class="c-list">'+CHECK.map(function(c){return '<li>'+c+'</li>';}).join('')+'</ul></div>';
     h+='<div class="c-h">Master prompt</div><div class="c-meta">Paste into the instructions of a Claude Project (Snipe City + Tapsag).</div><div class="card">'+blk('Project instructions',MASTER)+'</div>';
-    document.getElementById('content-list').innerHTML=h;
-    // fill text safely
-    document.querySelectorAll('#content-list script[data-for]').forEach(function(sc){
+    var host=document.getElementById('content-list');
+    host.innerHTML=h;
+    host.querySelectorAll('script[data-for]').forEach(function(sc){
       document.getElementById(sc.getAttribute('data-for')).textContent=JSON.parse(sc.textContent);
     });
+    host.querySelectorAll('.st-own').forEach(function(t){ t.value=st.own[t.getAttribute('data-own')]||''; });
+    refresh();
   }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.st-steps button'); if(!b) return;
+    var i=b.getAttribute('data-i'), k=+b.getAttribute('data-k');
+    st.st[i]=(st.st[i]===k&&k>0)?k-1:k; saveSt(); refresh();
+  });
+  document.addEventListener('change',function(e){
+    var c=e.target.closest('[data-brand]'); if(!c) return;
+    st.brand[c.getAttribute('data-brand')]=c.checked; saveSt();
+  });
+  document.addEventListener('input',function(e){
+    var t=e.target.closest('.st-own'); if(!t) return;
+    st.own[t.getAttribute('data-own')]=t.value; saveSt();
+  });
   document.addEventListener('click',function(e){
     var b=e.target.closest('.c-copy');if(!b)return;
     var t=document.getElementById(b.getAttribute('data-ct')).textContent;
