@@ -1,17 +1,35 @@
 {
-  "updated": "2026-11-27T14:16:00-07:00",
-  "priority": "Verify Resend DNS for tapsag.shop before launch",
+  "updated": "2026-12-01T09:30:00-07:00",
+  "priority": "TAPSAG first: video gift test, Stripe test, first Short. Mile High AI: text demos in the morning, call in the afternoon.",
   "cards": [
     {
       "title": "Resend DNS",
-      "status": "todo",
-      "detail": "Verify tapsag.shop in Resend and confirm the required DNS records; customer gift emails must reach real recipients.",
+      "status": "done",
+      "detail": "tapsag.shop is verified in Resend. Production sender is TAPSAG <hello@tapsag.shop>. Email photo gift test passed.",
       "who": "Elijah"
     },
     {
-      "title": "Test gift delivery",
+      "title": "Video gift test",
       "status": "todo",
-      "detail": "After domain verification, send a real test gift: photo, 20-second video, Scripture/note, review screen, and recipient link.",
+      "detail": "Send a real test gift with a 20-second video, Scripture and note. Check the review screen and the recipient link.",
+      "who": "Elijah"
+    },
+    {
+      "title": "Stripe end-to-end test",
+      "status": "todo",
+      "detail": "Run one real test through checkout and save-gift before the public launch.",
+      "who": "Elijah"
+    },
+    {
+      "title": "Image moderation key",
+      "status": "todo",
+      "detail": "Set OPENAI_API_KEY in Netlify so inappropriate images are blocked before launch.",
+      "who": "Elijah"
+    },
+    {
+      "title": "First TAPSAG Short",
+      "status": "todo",
+      "detail": "Branding comes first: same logo, bio and tapsag.shop link on Instagram and YouTube. Then record the screen-recording Short (Content tab, #6) and post it.",
       "who": "Elijah"
     },
     {
@@ -24,6 +42,12 @@
       "title": "SMS via Twilio",
       "status": "blocked",
       "detail": "Keep SMS labeled Coming Soon until Twilio is verified and the end-to-end test passes.",
+      "who": "Elijah"
+    },
+    {
+      "title": "Mile High AI pipeline",
+      "status": "doing",
+      "detail": "Pipeline tab: text the demo mid-morning, call the owner 20-30 minutes later or in the afternoon, log the result and next follow-up.",
       "who": "Elijah"
     }
   ]

@@ -310,11 +310,13 @@ renderWarm();
   if(!state) state = { done:{}, extra:[] };
   function save(){ try{ localStorage.setItem(key, JSON.stringify(state)); }catch(e){} }
   var DEFAULTS = [
-    ['k1','Set OWNER_KEY in Netlify, redeploy, open the unlock link once'],
-    ['k2','Send one real test gift by email (20-sec video + verse + note)'],
-    ['k3','Finish the Twilio test, then tell Claude to unlock SMS Text'],
-    ['k4','Post the first Tapsag Short (Content tab, #6 screen record)'],
-    ['k5','Tapsag soft launch (mid-afternoon)']
+    ['k1','TAPSAG: send a real test gift with a 20-sec video (email)'],
+    ['k2','TAPSAG: run the Stripe end-to-end test'],
+    ['k3','TAPSAG: set OPENAI_API_KEY in Netlify (image moderation)'],
+    ['k4','TAPSAG: record and post the first Short (Content tab, #6 screen record)'],
+    ['k5','TAPSAG: soft launch to the public'],
+    ['k6','Mile High AI: text 3 demos this morning (Pipeline tab)'],
+    ['k7','Mile High AI: call those owners this afternoon, log the result']
   ];
   var calls = prospects.filter(function(p){ return p.phone && p.status==='demo'; })
     .sort(function(a,b){ return (b.emergency?1:0)-(a.emergency?1:0); }).slice(0,3);
