@@ -116,6 +116,19 @@
   .sl-off{ opacity:.4; }
   .sl-ov .st-go{ margin-top:8px; }
 
+  .sl-pov{ z-index:70; }
+  .sl-sel{ min-height:48px; padding:8px 12px; border-radius:10px; border:1px solid var(--card-border); background:#12151c; color:var(--text); font:400 16px 'Inter',sans-serif; width:100%; }
+  .sl-chk{ display:flex; align-items:center; gap:12px; min-height:48px; font-size:14px; color:var(--text); font-weight:600; }
+  .sl-chk input{ width:24px; height:24px; accent-color:var(--gold); flex:none; }
+  .sl-ov textarea.st-own[readonly]{ opacity:.9; }
+  .sl-bill{ border-color:var(--gold-dim); }
+  .sl-bh{ display:flex; justify-content:space-between; align-items:baseline; font:800 22px 'Barlow Condensed',sans-serif; letter-spacing:.04em; color:var(--gold); border-bottom:1px solid var(--card-border); padding-bottom:8px; margin-bottom:8px; }
+  .sl-bh span{ font:600 11px 'Inter',sans-serif; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; }
+  .sl-bn{ font-weight:700; font-size:16px; margin-bottom:6px; }
+  .sl-bl{ display:flex; justify-content:space-between; gap:12px; padding:5px 0; font-size:13px; border-bottom:1px solid var(--card-border); }
+  .sl-bl b{ text-align:right; white-space:nowrap; }
+  .sl-due{ font-size:17px; border-bottom:0; color:var(--gold); }
+
   /* ---- Flagship bar: Tapsag.shop is always first, on every tab ---- */
   .flag{ display:flex; align-items:center; gap:12px; margin:12px 18px 0; min-height:56px; padding:8px 14px; border-radius:14px; border:1px solid var(--gold); background:linear-gradient(135deg,rgba(242,169,59,.18),rgba(242,169,59,.05)); text-decoration:none; color:var(--text); }
   .flag-star{ font-size:22px; color:var(--gold); }
@@ -1082,6 +1095,7 @@ showView('briefing');
     var s=stats(), h='';
     h+='<div class="card"><div class="b-h">Today\'s Sales Briefing</div>'
       +'<div class="b-grid sl-g3">'+tile(s.attn,'Need attention')+tile(s.due,'Follow-ups due')+tile(s.callsToMake.length,'Calls to make')+'</div>'
+      +'<div class="b-row"><div class="b-txt"><div>Payments awaiting</div><div class="b-sub">Requests sent, not yet confirmed paid</div></div><b>'+pstats().awaitN+'</b></div>'
       +'<div class="b-row"><div class="b-txt"><div>Packages ready</div><div class="b-sub">Demo sent, no package proposed yet</div></div><b>'+s.pkgReady+'</b></div>'
       +'<div class="c-lab">Your next best action</div><div class="sl-next">'+esc(s.next)+'</div>'
       +(s.nextId?'<button class="c-copy" data-a="open" data-id="'+s.nextId+'" style="margin-top:10px">Open '+esc(BY[s.nextId].name)+'</button>':'')
@@ -1090,6 +1104,7 @@ showView('briefing');
       +tile(s.created,'Demos created')+tile(s.sent,'Demos sent')+tile(s.failed,'Delivery failures')+tile(s.responded,'Responded')+tile(s.qdone,'Questionnaires done')
       +tile(s.calls,'Calls logged')+tile(s.due,'Follow-ups due')+tile(s.proposed,'Packages proposed')+tile(s.won,'Customers won')+tile(money(s.mrr),'Monthly recurring')
       +'</div><div class="b-sub" style="margin-top:8px">Only what you record here. Delivery, viewed and responded are marked by hand. Setup fees collected: '+money(s.setup)+'.</div></div>';
+    h+=collectCard();
     h+='<div class="sl-fl">'+FILTERS.map(function(f){ var n=BASE.filter(function(b){return pass(b.id,f[0]);}).length; return '<button type="button" class="filter'+(filter===f[0]?' active':'')+'" data-a="flt" data-f="'+f[0]+'">'+f[1]+' '+n+'</button>'; }).join('')+'</div>';
     var rows=BASE.filter(function(b){return pass(b.id,filter);});
     h+=rows.length?rows.map(row).join(''):'<div class="card c-meta">Nothing here yet.</div>';
@@ -1162,6 +1177,8 @@ showView('briefing');
       +'<button type="button" class="c-copy" data-a="copybrief" style="margin-top:12px">Copy call brief</button>'
       +(ph?'<a class="st-go" href="tel:'+ph+'" data-a="call" style="margin-top:8px;border-color:var(--red);color:var(--red)">CALL NOW · '+esc(ph)+'</a>':'<div class="c-meta" style="margin-top:8px">Add a phone number to call.</div>')+'</div>';
 
+    h+='<button type="button" class="c-copy" data-a="collect" style="margin:14px 0 0;background:var(--gold);color:#1a1204;border-color:var(--gold)">Close &amp; Collect: send payment request</button>';
+    var pr=reqsFor(id); if(pr.length) h+='<div class="c-h">Payment requests</div><div class="card">'+pr.map(function(d){ var tt=totalsOf(d), st=pstat(d); return '<div class="sl-svc sl-row" data-a="popen" data-rid="'+d.id+'" role="button" tabindex="0"><b>'+amt(tt.due)+'</b> · '+MNAME[d.method]+' · <span class="sl-pill '+(st==='Paid'?'ok':(st==='Overdue'?'hot':''))+'">'+st+'</span></div>'; }).join('')+'</div>';
     h+='<div class="c-h">Result of the call</div><div class="card"><div class="sl-tg sl-wrap">'
       +[['Interested','int'],['Needs follow-up','fu'],['No response','nr'],['Appointment booked','appt'],['Customer won','won'],['Not interested','lost']].map(function(o){ return '<button type="button" data-a="out" data-v="'+o[1]+'">'+o[0]+'</button>'; }).join('')+'</div>'
       +'<label class="sl-f">Next follow-up<input type="date" data-f="next" value="'+esc(r.next)+'"></label>'
@@ -1180,6 +1197,9 @@ showView('briefing');
     var a=e.target.closest('[data-a]'); if(!a) return;
     var act=a.getAttribute('data-a'), id=openId, r=id&&R(id);
     if(act==='open'){ openSheet(a.getAttribute('data-id')); return; }
+    if(act==='pnew'){ openPay(null,null); return; }
+    if(act==='popen'){ openPay(a.getAttribute('data-rid')); return; }
+    if(act==='collect'&&id){ openPay(null,id); return; }
     if(act==='flt'){ filter=a.getAttribute('data-f'); render(); return; }
     if(act==='close'){ closeSheet(); return; }
     if(!r) return;
@@ -1217,7 +1237,7 @@ showView('briefing');
     }
   }
   ov.addEventListener('click',onClick); host.addEventListener('click',onClick);
-  host.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('sl-row')){ e.preventDefault(); openSheet(e.target.getAttribute('data-id')); } });
+  document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('sl-row')){ e.preventDefault(); e.target.click(); } });
   function refreshLinks(){
     var id=openId; if(!id) return; var b=BY[id], ph=phoneOf(id), em=emailOf(id), du=demoOf(id);
     ov.querySelectorAll('[data-a="sent"],[data-a="qsent"]').forEach(function(a){
@@ -1236,8 +1256,180 @@ showView('briefing');
     else if(t.hasAttribute('data-qs')){ if(!r.qs.length) r.qs=qsOf(openId).slice(); r.qs[+t.getAttribute('data-qs')]=t.value; save(); }
     else if(t.getAttribute('data-f')==='notes'){ r.notes=t.value; save(); }
   });
-  host.addEventListener('input',function(e){ var t=e.target; if(t.hasAttribute('data-cat')){ var c=t.getAttribute('data-cat'); if(!S.cat[c]) S.cat[c]={}; S.cat[c][t.getAttribute('data-k')]=t.value; save(); } });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!ov.hidden) closeSheet(); });
+  host.addEventListener('input',function(e){ var t=e.target; if(t.hasAttribute('data-ps')){ P.set[t.getAttribute('data-ps')]=t.value; save(); return; } if(t.hasAttribute('data-cat')){ var c=t.getAttribute('data-cat'); if(!S.cat[c]) S.cat[c]={}; S.cat[c][t.getAttribute('data-k')]=t.value; save(); } });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(!pov.hidden) closePay(); else if(!ov.hidden) closeSheet(); } });
+
+
+  /* ===== Close & Collect: payment requests tied to the same business records.
+     Cash App, PayPal and JIM are handled as links or copy-and-send instructions. No bank logins, no keys.
+     A request is only Paid when Elijah confirms the money arrived. ===== */
+  if(!S.pay) S.pay={set:{cash:'',paypal:'',jim:''},reqs:[]};
+  var P=S.pay; if(!P.set) P.set={cash:'',paypal:'',jim:''}; if(!P.reqs) P.reqs=[];
+  var METH=[['cash','Cash App'],['paypal','PayPal'],['jim','JIM']];
+  var MNAME={cash:'Cash App',paypal:'PayPal',jim:'JIM'};
+  var MHINT={cash:'Your $Cashtag, like $milehighai',paypal:'Your PayPal.Me link or username, or a PayPal link you made',jim:'Your JIM payment link, or your JIM account name'};
+  function num(v){ var n=parseFloat(String(v==null?'':v).replace(/[^\d.]/g,'')); return isNaN(n)?0:n; }
+  function amt(n){ return '$'+n.toFixed(2).replace(/\.00$/,''); }
+
+  function payLink(m,amount,d){
+    var set=String(P.set[m]||'').trim();
+    if(m==='cash'){ var tag=set.replace(/^https?:\/\/cash\.app\//i,'').replace(/^\$/,'').replace(/[\/?#].*$/,''); if(!tag) return ''; return 'https://cash.app/$'+tag+(amount>0?'/'+amount.toFixed(2):''); }
+    if(m==='paypal'){ if(!set||(/@/.test(set)&&!/^https?:/i.test(set))) return ''; var u=/^https?:/i.test(set)?set:'https://paypal.me/'+set.replace(/^(https?:\/\/)?(www\.)?paypal\.me\//i,''); var mm=u.match(/^(https?:\/\/(?:www\.)?paypal\.me\/[^\/?#]+)\/?$/i); if(mm&&amount>0) u=mm[1]+'/'+amount.toFixed(2)+'USD'; return u; }
+    var j=(d&&d.jimLink||'').trim(); if(j) return j; return /^https?:/i.test(set)?set:'';
+  }
+  function configured(m){ return !!String(P.set[m]||'').trim(); }
+  function lines(d){
+    var L=[]; SV.forEach(function(v){ var x=d.sel[v[0]]; if(x&&x.on) L.push({name:v[1],setup:num(x.setup),monthly:d.kind==='recurring'?num(x.monthly):0}); });
+    if(d.cu.name||num(d.cu.setup)||num(d.cu.monthly)) L.push({name:d.cu.name||'Other agreed service',setup:num(d.cu.setup),monthly:d.kind==='recurring'?num(d.cu.monthly):0});
+    return L;
+  }
+  function totalsOf(d){ var L=lines(d), su=0, mo=0; L.forEach(function(x){su+=x.setup;mo+=x.monthly;}); var due=(d.dueOvr!==''&&d.dueOvr!=null)?num(d.dueOvr):(su>0?su:mo); return {setup:su,monthly:mo,due:due,L:L}; }
+  function lineTxt(x){ var a=[]; if(x.setup) a.push(amt(x.setup)+(x.monthly?' setup':'')); if(x.monthly) a.push(amt(x.monthly)+'/mo'); return x.name+': '+(a.join(' + ')||'no charge'); }
+  function pstat(d){ return (d.status==='Sent'&&d.dueDate&&d.dueDate<today())?'Overdue':d.status; }
+  function howToPay(d,t){
+    var m=d.method, link=payLink(m,t.due,d), set=String(P.set[m]||'').trim();
+    if(link) return 'Pay '+amt(t.due)+' with '+MNAME[m]+':\n'+link+(m==='cash'?'\n(Cash App: if the amount is not filled in, enter '+amt(t.due)+'.)':'');
+    if(m==='cash') return 'Send '+amt(t.due)+' on Cash App.';
+    if(m==='paypal') return 'Send '+amt(t.due)+' on PayPal to '+(set||'(PayPal account)')+'.';
+    return 'Pay '+amt(t.due)+' with JIM'+(set?' to '+set:'')+'.';
+  }
+  function payMsg(d){
+    var b=BY[d.bid], t=totalsOf(d), s='MILE HIGH AI\nPayment request for '+b.name+'\n\nServices:\n'+t.L.map(function(x){return '- '+lineTxt(x);}).join('\n')+'\n';
+    if(d.desc&&d.desc.trim()) s+='\nWork: '+d.desc.trim()+'\n';
+    s+='\n';
+    if(t.setup>0&&t.monthly>0) s+='Setup total: '+amt(t.setup)+'\n';
+    if(t.monthly>0) s+='Monthly service: '+amt(t.monthly)+'/mo (I will send a payment request each month)\n';
+    s+='Due today: '+amt(t.due)+'\n\n'+howToPay(d,t)+'\n\nThank you,\nElijah, Mile High AI';
+    return s;
+  }
+
+  /* ---- requests: records and numbers ---- */
+  function reqsFor(id){ return P.reqs.filter(function(d){return d.bid===id;}); }
+  function pstats(){
+    var s={paid:0,await:0,awaitN:0,over:0,mrr:0}, latest={};
+    P.reqs.forEach(function(d){
+      var t=totalsOf(d), st=pstat(d);
+      if(st==='Paid'){ s.paid+=t.due; if(t.monthly>0&&(!latest[d.bid]||d.paidAt>latest[d.bid].paidAt)) latest[d.bid]={paidAt:d.paidAt,m:t.monthly}; }
+      if(st==='Sent'||st==='Overdue'){ s.await+=t.due; s.awaitN++; if(st==='Overdue') s.over++; }
+    });
+    Object.keys(latest).forEach(function(k){ s.mrr+=latest[k].m; });
+    return s;
+  }
+  function collectCard(){
+    var s=pstats(), h='<div class="card"><div class="b-h">Close &amp; Collect</div>'
+      +'<div class="b-grid sl-g3">'+tile(money(s.paid),'Collected')+tile(money(s.await),'Awaiting')+tile(money(s.mrr),'Monthly paid')+'</div>'
+      +'<button type="button" class="c-copy" data-a="pnew" style="background:var(--gold);color:#1a1204;border-color:var(--gold)">New payment request</button>';
+    h+=P.reqs.length?P.reqs.map(function(d){ var t=totalsOf(d), st=pstat(d); return '<div class="sl-svc sl-row" data-a="popen" data-rid="'+d.id+'" role="button" tabindex="0"><div class="card-top"><div><b>'+esc(BY[d.bid]?BY[d.bid].name:'Customer')+'</b><div class="c-meta">'+amt(t.due)+' due · '+MNAME[d.method]+(d.sentAt?' · sent '+dShort(d.sentAt):' · not sent')+(t.monthly?' · '+amt(t.monthly)+'/mo':'')+'</div></div><span class="sl-pill '+(st==='Paid'?'ok':(st==='Overdue'?'hot':(st==='Cancelled'?'off':'')))+'">'+st+'</span></div></div>'; }).join(''):'<div class="c-meta" style="margin-top:10px">No payment requests yet. Close a deal, then tap New payment request.</div>';
+    h+='<details class="st-d"><summary>Payment accounts</summary><div class="c-meta">Only your public tag or payment link. Never type a password or PIN here.</div>'
+      +METH.map(function(m){ return '<label class="sl-f">'+MNAME[m[0]]+'<input data-ps="'+m[0]+'" value="'+esc(P.set[m[0]]||'')+'" placeholder="'+esc(MHINT[m[0]])+'" autocapitalize="off" autocomplete="off"></label>'; }).join('')
+      +'<div class="st-how">JIM creates its payment link inside the Jim app for each amount (Sell, enter the amount, Payment Link). There is no way to generate it from here, so paste each link into the request.</div></details>'
+      +'<div class="b-sub" style="margin-top:8px">Cash App, PayPal and JIM links collect one payment. For monthly service, create next month\'s request from the paid one.</div></div>';
+    return h;
+  }
+
+  /* ---- composer ---- */
+  var pov=el('div','sl-ov sl-pov'); pov.hidden=true; document.body.appendChild(pov);
+  var PD=null, confirmPaid=false;
+  function newReq(bid){ var d={id:'p'+Date.now().toString(36),bid:bid||BASE[0].id,sel:{},cu:{name:'',setup:'',monthly:''},desc:'',kind:'one-time',method:'cash',dueOvr:'',dueDate:'',jimLink:'',status:'Draft',createdAt:new Date().toISOString(),sentAt:'',paidAt:'',channel:''}; initItems(d); return d; }
+  function initItems(d){
+    var r=R(d.bid); d.sel={}; SV.forEach(function(v){ var c=S.cat[v[0]]||{}; d.sel[v[0]]={on:false,setup:c.setup||'',monthly:c.monthly||''}; });
+    d.cu={name:'',setup:'',monthly:''};
+    var names=[];
+    if(num(r.setup)||num(r.monthly)){ d.cu={name:'Agreed package',setup:r.setup,monthly:r.monthly}; names=['agreed package']; }
+    else { var ids=r.proposed?tiers(recommend(d.bid))[r.tier||'better']:['website']; ids.forEach(function(s){ d.sel[s].on=true; names.push(SVM[s].name.toLowerCase()); }); }
+    d.kind=(num(r.monthly)||(!num(r.setup)&&SV.some(function(v){return d.sel[v[0]].on&&num(d.sel[v[0]].monthly);})))?'recurring':'one-time';
+    d.desc=names.join(', ').replace(/^./,function(c){return c.toUpperCase();});
+  }
+  function openPay(rid,bid){
+    PD=rid?P.reqs.filter(function(d){return d.id===rid;})[0]:newReq(bid||openId); if(!PD) return; confirmPaid=false;
+    psheet(); pov.hidden=false; pov.scrollTop=0; document.body.style.overflow='hidden';
+  }
+  function closePay(){ pov.hidden=true; PD=null; document.body.style.overflow=(ov.hidden?'':'hidden'); render(); if(openId&&!ov.hidden) sheet(); }
+  function pin(k,lb,val,extra){ return '<label class="sl-f">'+lb+'<input '+(extra||'')+' value="'+esc(val)+'"></label>'; }
+  function psheet(){
+    var d=PD, b=BY[d.bid], t=totalsOf(d), st=pstat(d), locked=(d.status==='Paid'||d.status==='Cancelled'), dis=locked?' disabled':'';
+    var h='<div class="sl-in"><div class="sl-top"><button type="button" class="c-copy" data-p="close" style="width:auto;padding:0 18px">Close</button><span class="sl-pill '+(st==='Paid'?'ok':(st==='Overdue'?'hot':(st==='Cancelled'?'off':'')))+'">'+st+'</span></div>'
+      +'<div class="b-hi" style="margin:10px 0 0">Close &amp; Collect</div>';
+    h+='<div class="c-h">Customer</div><div class="card"><label class="sl-f">Business<select data-pk="bid" class="sl-sel"'+dis+'>'+BASE.slice().sort(function(a,c){return a.name<c.name?-1:1;}).map(function(x){return '<option value="'+x.id+'"'+(x.id===d.bid?' selected':'')+'>'+esc(x.name)+'</option>';}).join('')+'</select></label>'
+      +'<div class="c-meta" style="margin-top:6px">'+(phoneOf(d.bid)?'Phone '+esc(phoneOf(d.bid)):'No phone saved')+' · '+(emailOf(d.bid)?esc(emailOf(d.bid)):'No email saved')+'</div></div>';
+    h+='<div class="c-h">What was sold</div><div class="card"><div class="sl-tg"><button type="button" class="'+(d.kind==='one-time'?'on':'')+'" data-p="kind" data-v="one-time"'+dis+'>One-time payment</button><button type="button" class="'+(d.kind==='recurring'?'on':'')+'" data-p="kind" data-v="recurring"'+dis+'>Recurring monthly</button></div>';
+    h+=SV.map(function(v){ var x=d.sel[v[0]]; return '<div class="sl-svc"><label class="sl-chk"><input type="checkbox" data-p="svc" data-id="'+v[0]+'"'+(x.on?' checked':'')+dis+'><span>'+esc(v[1])+'</span></label>'
+      +(x.on?'<div class="sl-two"><label class="sl-f">Setup $<input inputmode="decimal" data-ps2="'+v[0]+'" data-k="setup" value="'+esc(x.setup)+'"'+dis+'></label>'+(d.kind==='recurring'?'<label class="sl-f">Monthly $<input inputmode="decimal" data-ps2="'+v[0]+'" data-k="monthly" value="'+esc(x.monthly)+'"'+dis+'></label>':'<span></span>')+'</div>':'')+'</div>'; }).join('');
+    h+='<div class="sl-svc"><b>Other agreed service</b><label class="sl-f">Name<input data-pc="name" value="'+esc(d.cu.name)+'" placeholder="Describe it"'+dis+'></label><div class="sl-two"><label class="sl-f">Setup $<input inputmode="decimal" data-pc="setup" value="'+esc(d.cu.setup)+'"'+dis+'></label>'+(d.kind==='recurring'?'<label class="sl-f">Monthly $<input inputmode="decimal" data-pc="monthly" value="'+esc(d.cu.monthly)+'"'+dis+'></label>':'<span></span>')+'</div></div>'
+      +'<label class="sl-f">Description of the work<textarea class="st-own" data-pk="desc" style="min-height:64px"'+dis+'>'+esc(d.desc)+'</textarea></label></div>';
+    h+='<div class="c-h">Payment method</div><div class="card"><div class="sl-tg">'+METH.map(function(m){ return '<button type="button" class="'+(d.method===m[0]?'on':'')+'" data-p="method" data-v="'+m[0]+'"'+dis+'>'+m[1]+'</button>'; }).join('')+'</div>'
+      +'<label class="sl-f">Your '+MNAME[d.method]+' '+(d.method==='jim'?'account or link':'tag or link')+'<input data-ps="'+d.method+'" value="'+esc(P.set[d.method]||'')+'" placeholder="'+esc(MHINT[d.method])+'" autocapitalize="off" autocomplete="off"></label>'
+      +(d.method==='jim'?'<label class="sl-f">JIM payment link for this amount<input data-pk="jimLink" value="'+esc(d.jimLink)+'" placeholder="Paste the link from the Jim app"'+dis+'></label><div class="st-how">In the Jim app: Sell, enter <b id="pv-jimamt"></b>, Sell now, Payment Link, Charge, then Copy. Paste it above. No link is created from here.</div>':'')
+      +'<div class="sl-two"><label class="sl-f">Amount due today $<input inputmode="decimal" data-pk="dueOvr" id="pv-dueinp" value="'+esc(d.dueOvr)+'" placeholder="auto"'+dis+'></label><label class="sl-f">Pay by<input type="date" data-pk="dueDate" value="'+esc(d.dueDate)+'"'+dis+'></label></div></div>';
+    h+='<div class="c-h">Customer request</div><div class="card sl-bill"><div class="sl-bh">MILE HIGH AI<span>Payment request</span></div><div id="pv-bill"></div><label class="sl-f">Message that will be sent<textarea class="st-own" id="pv-msg" readonly style="min-height:200px"></textarea></label>'
+      +(locked?'':'<div class="st-row"><a class="st-go sl-send" data-p="send" data-ch="text" id="pv-sms" href="#">Send by text</a><a class="st-go sl-send" data-p="send" data-ch="email" id="pv-mail" target="_blank" rel="noopener" href="#">Send by email</a></div>')
+      +'<div class="st-row"><button type="button" class="c-copy" data-p="copymsg">Copy request</button><button type="button" class="c-copy" data-p="copylink">Copy payment link</button></div>'
+      +'<div class="st-how">Tapping Send opens your messaging app and marks this request Sent. You still send it there. It is not marked Paid until you confirm below.</div></div>';
+    h+='<div class="c-h">Status</div><div class="card"><div class="c-meta">'+(d.sentAt?'Sent '+tShort(d.sentAt)+' by '+esc(d.channel||'text')+'. ':'Not sent. ')+(d.paidAt?'Paid '+tShort(d.paidAt)+'. ':'')+(st==='Overdue'?'Past the pay-by date. ':'')+'</div><div class="st-row">';
+    if(d.status==='Paid') h+='<button type="button" class="c-copy" data-p="next">Create next month\'s request</button><button type="button" class="c-copy" data-p="unpaid">Undo paid</button>';
+    else if(d.status==='Cancelled') h+='<button type="button" class="c-copy" data-p="reopen">Reopen as draft</button>';
+    else h+='<button type="button" class="c-copy" data-p="paid" style="'+(confirmPaid?'background:var(--green);color:#07130b;border-color:var(--green)':'')+'">'+(confirmPaid?'Tap again: money received':'Mark paid (money received)')+'</button><button type="button" class="c-copy" data-p="cancel">Cancel request</button>';
+    h+='</div>'+(d.status==='Sent'||d.status==='Overdue'?'<button type="button" class="c-copy" data-p="draft" style="margin-top:8px">Back to draft (not actually sent)</button>':'')+'<button type="button" class="c-copy" data-p="save" style="margin-top:8px">Save'+(P.reqs.indexOf(d)<0?' as draft':'')+'</button></div></div>';
+    var keep=pov.scrollTop; pov.innerHTML=h; pov.scrollTop=keep; refreshPay();
+  }
+  function refreshPay(){
+    var d=PD; if(!d) return; var b=BY[d.bid], t=totalsOf(d), q=function(i){return pov.querySelector(i);};
+    var bill=q('#pv-bill'); if(bill) bill.innerHTML='<div class="sl-bn">'+esc(b.name)+'</div>'+t.L.map(function(x){return '<div class="sl-bl"><span>'+esc(x.name)+'</span><b>'+esc(lineTxt(x).replace(x.name+': ',''))+'</b></div>';}).join('')
+      +(t.setup>0&&t.monthly>0?'<div class="sl-bl"><span>Setup total</span><b>'+amt(t.setup)+'</b></div>':'')+(t.monthly>0?'<div class="sl-bl"><span>Monthly service</span><b>'+amt(t.monthly)+'/mo</b></div>':'')
+      +'<div class="sl-bl sl-due"><span>Due today</span><b>'+amt(t.due)+'</b></div><div class="c-meta">Pay with '+MNAME[d.method]+'</div>';
+    var m=q('#pv-msg'); if(m) m.value=payMsg(d);
+    var ja=q('#pv-jimamt'); if(ja) ja.textContent=amt(t.due);
+    var ok=t.due>0&&t.L.length&&(configured(d.method)||payLink(d.method,t.due,d)), msg=payMsg(d), ph=phoneOf(d.bid), em=emailOf(d.bid);
+    var sms=q('#pv-sms'), mail=q('#pv-mail');
+    if(sms){ sms.classList.toggle('sl-off',!(ok&&ph)); sms.href=(ok&&ph)?smsHref(ph,msg):'#'; }
+    if(mail){ mail.classList.toggle('sl-off',!(ok&&em)); mail.href=(ok&&em)?mailHref(em,'Payment request from Mile High AI: '+b.name,msg):'#'; }
+  }
+  function saveReq(){ if(P.reqs.indexOf(PD)<0) P.reqs.unshift(PD); save(); }
+  function markPaid(d){
+    d.status='Paid'; d.paidAt=new Date().toISOString(); var t=totalsOf(d), r=R(d.bid);
+    logIt(r,'Payment received: '+amt(t.due)+' via '+MNAME[d.method]+' (confirmed by you)');
+    r.won=true; r.lost=false; r.interested=true; r.responded=true; r.next='';
+    if(t.setup>0&&!r.setup) r.setup=String(t.setup); if(t.monthly>0) r.monthly=String(t.monthly);
+  }
+  function onPay(e){
+    var a=e.target.closest('[data-p]'); if(!a) return; var act=a.getAttribute('data-p'), d=PD; if(!d) return;
+    if(act==='close'){ closePay(); return; }
+    if(act==='kind'){ d.kind=a.getAttribute('data-v'); psheet(); return; }
+    if(act==='method'){ d.method=a.getAttribute('data-v'); psheet(); return; }
+    if(act==='svc'){ d.sel[a.getAttribute('data-id')].on=a.checked; psheet(); return; }
+    if(act==='copymsg'){ copy(payMsg(d)); return; }
+    if(act==='copylink'){ var l=payLink(d.method,totalsOf(d).due,d); if(l) copy(l); else toast('No link for '+MNAME[d.method]+' yet. Copy the request instead.'); return; }
+    if(act==='send'){
+      var t=totalsOf(d), ch=a.getAttribute('data-ch');
+      if(a.classList.contains('sl-off')||a.getAttribute('href')==='#'){ e.preventDefault(); toast(!t.L.length||t.due<=0?'Choose a service and an amount first':(!configured(d.method)&&!payLink(d.method,t.due,d)?'Add your '+MNAME[d.method]+' details first':'Add the customer '+(ch==='email'?'email':'phone number')+' first')); return; }
+      d.status='Sent'; d.sentAt=new Date().toISOString(); d.channel=ch; if(!d.dueDate) d.dueDate=addDays(3);
+      logIt(R(d.bid),'Payment request opened to send by '+ch+': '+amt(t.due)+' via '+MNAME[d.method]); saveReq(); setTimeout(psheet,300); return;
+    }
+    if(act==='paid'){ if(!confirmPaid){ confirmPaid=true; psheet(); return; } if(!totalsOf(d).due){ toast('Enter an amount first'); return; } markPaid(d); confirmPaid=false; saveReq(); psheet(); toast('Marked paid'); return; }
+    if(act==='unpaid'){ d.status=d.sentAt?'Sent':'Draft'; d.paidAt=''; logIt(R(d.bid),'Undid paid mark on a payment request'); saveReq(); psheet(); return; }
+    if(act==='cancel'){ d.status='Cancelled'; saveReq(); psheet(); return; }
+    if(act==='reopen'||act==='draft'){ d.status='Draft'; d.sentAt=act==='draft'?'':d.sentAt; saveReq(); psheet(); return; }
+    if(act==='save'){ saveReq(); toast('Saved'); psheet(); return; }
+    if(act==='next'){
+      var t2=totalsOf(d), n=newReq(d.bid); n.sel={}; SV.forEach(function(v){ n.sel[v[0]]={on:false,setup:'',monthly:''}; });
+      n.cu={name:'Monthly service',setup:'',monthly:String(t2.monthly)}; n.kind='recurring'; n.method=d.method; n.desc='Monthly service for '+new Date(Date.now()+30*864e5).toLocaleDateString(undefined,{month:'long',year:'numeric'})+': '+d.desc;
+      n.dueDate=addDays(30); PD=n; psheet(); pov.scrollTop=0; toast('Next month\'s request is ready. Save or send it.'); return;
+    }
+  }
+  pov.addEventListener('click',onPay);
+  pov.addEventListener('change',function(e){
+    var t=e.target, d=PD; if(!d) return;
+    if(t.getAttribute('data-pk')==='bid'){ d.bid=t.value; initItems(d); psheet(); }
+  });
+  pov.addEventListener('input',function(e){
+    var t=e.target, d=PD; if(!d) return;
+    if(t.hasAttribute('data-ps')){ P.set[t.getAttribute('data-ps')]=t.value; save(); refreshPay(); return; }
+    if(t.hasAttribute('data-ps2')){ d.sel[t.getAttribute('data-ps2')][t.getAttribute('data-k')]=t.value; }
+    else if(t.hasAttribute('data-pc')){ d.cu[t.getAttribute('data-pc')]=t.value; }
+    else if(t.hasAttribute('data-pk')&&t.getAttribute('data-pk')!=='bid'){ d[t.getAttribute('data-pk')]=t.value; }
+    else return;
+    if(P.reqs.indexOf(d)>-1) save(); refreshPay();
+  });
 
   window.mhSalesRender=render;
   render();
