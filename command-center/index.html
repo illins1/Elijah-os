@@ -889,7 +889,7 @@ showView('briefing');
 
   /* ---------- catalog ---------- */
   var SV=[
-    ['website','Website development and maintenance','Without a clear site, people who search for you cannot easily call or ask for a quote.','A site built to turn searches into calls and quote requests.'],
+    ['website','Website (free, code included)','Without a clear site, people who search for you cannot easily call or ask for a quote.','A site built to turn searches into calls and quote requests.'],
     ['chat','AI website chatbot','Visitors leave when no one answers their questions.','Questions answered at any hour, with the visitor\'s details captured.'],
     ['recep','AI receptionist','Calls go unanswered when you are busy or closed.','Calls picked up and jobs booked instead of going to a competitor.'],
     ['missed','Missed-call text-back and lead capture','A missed call is often a lost customer.','The caller gets an instant text and you keep the lead.'],
@@ -956,10 +956,11 @@ showView('briefing');
   function load(){
     var raw=null; try{ raw=localStorage.getItem(KEY); }catch(e){}
     if(raw){ try{ var d=JSON.parse(raw); if(d&&d.recs) return d; }catch(e){ try{ localStorage.setItem(KEY+'-corrupt-backup',raw); }catch(x){} } }
-    return {recs:{},cat:{website:{setup:'497',monthly:'297'}}};
+    return {v:2,recs:{},cat:{website:{setup:'0',monthly:'0'},_pkg:{monthly:'297'}}};
   }
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ toast('Could not save on this phone'); } }
   S=load(); if(!S.cat) S.cat={};
+  if(!S.v||S.v<2){ S.v=2; S.cat.website={setup:'0',monthly:'0'}; if(!S.cat._pkg) S.cat._pkg={monthly:'297'}; try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 
   prospects.forEach(function(p){ if(/^\[/.test(p.name)) return; BASE.push({id:slug(p.name),name:p.name,niche:p.niche,phone:p.phone,email:p.email||'',demo:p.demo||'',smsBody:p.smsBody||'',emergency:!!p.emergency,warm:false}); });
   warmLeads.forEach(function(p){ BASE.push({id:slug(p.name),name:p.name,niche:p.niche,phone:p.phone,email:p.email||'',demo:p.demo||'',smsBody:p.smsBody||'',emergency:false,warm:true}); });
@@ -1014,8 +1015,13 @@ showView('briefing');
   }
   function tiers(rec){ var l=rec.list; return {good:['website'].concat(l.slice(0,1)),better:['website'].concat(l.slice(0,3)),premium:['website'].concat(l.slice(0,5))}; }
   function price(s){ var c=S.cat[s]||{}; return {setup:parseFloat(c.setup),monthly:parseFloat(c.monthly)}; }
-  function totals(ids){ var su=0,mo=0,miss=0; ids.forEach(function(s){ var p=price(s); if(isNaN(p.setup)&&isNaN(p.monthly)) miss++; else { if(!isNaN(p.setup)) su+=p.setup; if(!isNaN(p.monthly)) mo+=p.monthly; } }); return {setup:su,monthly:mo,miss:miss}; }
-  function totTxt(t){ var s=t.setup||t.monthly?money(t.setup)+' setup + '+money(t.monthly)+'/mo':'Prices not set'; return s+(t.miss&&(t.setup||t.monthly)?' ('+t.miss+' service'+(t.miss>1?'s':'')+' without a price)':''); }
+  function totals(ids){
+    var su=0,mo=0,miss=0,any=false;
+    ids.forEach(function(s){ if(s==='website') return; var p=price(s); if(isNaN(p.setup)&&isNaN(p.monthly)) miss++; else { any=true; if(!isNaN(p.setup)) su+=p.setup; if(!isNaN(p.monthly)) mo+=p.monthly; } });
+    var std=parseFloat((S.cat._pkg||{}).monthly), useStd=false; if(!mo&&!isNaN(std)&&std>0){ mo=std; useStd=true; }
+    return {setup:su,monthly:mo,miss:miss,std:useStd};
+  }
+  function totTxt(t){ return 'Website: free. '+(t.monthly?'Monthly services: '+money(t.monthly)+'/mo'+(t.setup?' + '+money(t.setup)+' setup':'')+(t.std?' (standard package price)':(t.miss?' ('+t.miss+' service'+(t.miss>1?'s':'')+' without a price)':'')):'Monthly services: price not set'); }
 
   /* ---------- messages ---------- */
   function smsHref(ph,body){ return ph?'sms:'+ph+(IOS?'&':'?')+'body='+encodeURIComponent(body):'#'; }
@@ -1025,6 +1031,8 @@ showView('briefing');
     var r=R(id); if(r.qs&&r.qs.length===5) return r.qs;
     var q=QDEF.slice(), v=QVAR[catOf(BY[id])]; if(v) q[v[0]]=v[1]; return q;
   }
+  function zipUrl(id){ var m=demoOf(id).match(/Elijah-os\/([a-z0-9-]+)\/?$/i); return m?'https://illins1.github.io/Elijah-os/handoff/'+m[1]+'.zip':''; }
+  function codeMsg(id){ var z=zipUrl(id), u=demoOf(id); return 'Hi '+who(id)+', as promised: the website I built for '+BY[id].name+' is yours. It is free, with no setup fee.\n\nDownload the code: '+(z||u)+'\n\nUnzip it and upload the files to any hosting you use (open index.html to preview it). Or tell me and I will put it online for you.\n\nPreview: '+u+'\n\nElijah, Mile High AI'; }
   function qMsg(id){ var q=qsOf(id); return 'Hi '+who(id)+', Elijah here. Five quick questions so what I suggest for '+BY[id].name+' fits what you actually need. Short answers are fine, no rush:\n\n'+q.map(function(x,i){return (i+1)+'. '+x;}).join('\n'); }
 
   /* ---------- call brief ---------- */
@@ -1033,21 +1041,22 @@ showView('briefing');
     var warm=r.viewed||r.responded||r.interested||b.warm, out=[];
     var sentTxt=r.sentAt?('Sent by '+(r.channel||'text')+' on '+tShort(r.sentAt)+'. '+(r.delivery==='delivered'?'Marked delivered. ':r.delivery==='failed'?'Marked delivery failed. ':'Delivery not confirmed. ')+(r.viewed?'Marked viewed. ':'Not marked viewed. ')+(r.responded?'They responded.':'No response recorded.')):'Demo not sent yet.';
     out.push(['Approach: '+(warm?'WARM LEAD':'COLD FOLLOW-UP'),warm?['Friendly consultation. They have seen the demo, responded or are a past client.','Ask what they liked, then move to what they need.']:['Short introduction. Say why you sent the demo and do not assume they opened it.','Offer to walk through it in two minutes.']]);
+    out.push(['Website offer',['The website is free. No setup fee and no monthly fee for the site.','Give them the code to keep. They can put it on any hosting, or you host it for them.','The monthly package is for the services on top of the website.']]);
     out.push(['Business',[b.name+' · '+b.niche,'Contact: '+(who(id)||'unknown')+(phoneOf(id)?' · '+phoneOf(id):'')]]);
     out.push(['Website and Google situation',[r.notes.trim()?r.notes.trim():'No research notes recorded yet. Add what you found about their website, Google Maps listing and reviews before you call.']]);
     out.push(['Demo and history',[(demoOf(id)||'No demo URL saved.'),sentTxt]]);
     out.push(['Questionnaire',answered(r)?r.qa.map(function(a,i){return a.trim()?((i+1)+'. '+a.trim()):null;}).filter(Boolean):['No answers yet. Use the questions below on the call.']]);
-    out.push(['Recommended package ('+tier+')',ids.map(function(s){ var p=price(s); return SVM[s].name+(isNaN(p.setup)&&isNaN(p.monthly)?' (price not set)':' ('+(isNaN(p.setup)?'':money(p.setup)+' setup')+(isNaN(p.setup)||isNaN(p.monthly)?'':' + ')+(isNaN(p.monthly)?'':money(p.monthly)+'/mo')+')'); }).concat(['Total: '+totTxt(tt)])]);
-    out.push(['Three talking points',rec.list.slice(0,3).map(function(s){ return SVM[s].name+': '+SVM[s].problem+' '+SVM[s].benefit; })]);
+    out.push(['Recommended package ('+tier+')',ids.map(function(s){ var p=price(s); if(s==='website') return 'Website: FREE. No setup fee.'; if(tt.std) return SVM[s].name+' (in the monthly package)'; return SVM[s].name+(isNaN(p.setup)&&isNaN(p.monthly)?' (price not set)':' ('+(isNaN(p.setup)?'':money(p.setup)+' setup')+(isNaN(p.setup)||isNaN(p.monthly)?'':' + ')+(isNaN(p.monthly)?'':money(p.monthly)+'/mo')+')'); }).concat(['Total: '+totTxt(tt)])]);
+    out.push(['Three talking points',['The website is free and the code is theirs to keep.'].concat(rec.list.slice(0,2).map(function(s){ return SVM[s].name+': '+SVM[s].problem+' '+SVM[s].benefit; }))]);
     var asks=[]; r.qa.forEach(function(a,i){ if(!a.trim()) asks.push(qsOf(id)[i]); });
     out.push(['Questions to ask',asks.length?asks:['Which of these matters most to you right now?','What would a good result look like in 90 days?']]);
     out.push(['Likely objections',[
-      '"Too expensive": Start from the free demo. Compare the monthly fee with what one extra job is worth to them.',
+      '"Too expensive": The website is free. The monthly fee is only for the services, so compare it with what one extra job is worth to them.',
       '"I already have a website": Ask how many calls it brought last month. Offer to compare it with the demo.',
       '"Send me info": Agree, then ask which one thing they want to see so you send the right one.',
       '"I need to think": Ask what they need to decide and book a specific follow-up date.'
     ]]);
-    out.push(['Closing approach',warm?['Recap what they told you, propose the '+tier+' package, ask for the setup today.']:['Get permission to send the questionnaire or book a 10-minute call, then close on a next step, not the sale.']]);
+    out.push(['Closing approach',warm?['Recap what they told you, hand over the free website code, then propose the '+tier+' package at the monthly price.']:['Get permission to send the questionnaire or book a 10-minute call, then close on a next step, not the sale.']]);
     var na=!r.sentAt?'Send the demo, then call 20 to 30 minutes later.':(r.won?'Onboarding.':(r.next?'Next follow-up: '+nd(r.next)+'.':'Call now and record the result.'));
     out.push(['Next action',[na]]);
     return out;
@@ -1103,13 +1112,14 @@ showView('briefing');
     h+='<div class="card"><div class="b-h">Sales dashboard</div><div class="sl-dash">'
       +tile(s.created,'Demos created')+tile(s.sent,'Demos sent')+tile(s.failed,'Delivery failures')+tile(s.responded,'Responded')+tile(s.qdone,'Questionnaires done')
       +tile(s.calls,'Calls logged')+tile(s.due,'Follow-ups due')+tile(s.proposed,'Packages proposed')+tile(s.won,'Customers won')+tile(money(s.mrr),'Monthly recurring')
-      +'</div><div class="b-sub" style="margin-top:8px">Only what you record here. Delivery, viewed and responded are marked by hand. Setup fees collected: '+money(s.setup)+'.</div></div>';
+      +'</div><div class="b-sub" style="margin-top:8px">Only what you record here. Delivery, viewed and responded are marked by hand.</div></div>';
     h+=collectCard();
     h+='<div class="sl-fl">'+FILTERS.map(function(f){ var n=BASE.filter(function(b){return pass(b.id,f[0]);}).length; return '<button type="button" class="filter'+(filter===f[0]?' active':'')+'" data-a="flt" data-f="'+f[0]+'">'+f[1]+' '+n+'</button>'; }).join('')+'</div>';
     var rows=BASE.filter(function(b){return pass(b.id,filter);});
     h+=rows.length?rows.map(row).join(''):'<div class="card c-meta">Nothing here yet.</div>';
-    h+='<details class="card st-d" style="border-top:1px solid var(--card-border)"><summary>Service catalog and pricing</summary><div class="c-meta">Prices are yours to set. Only the $497 setup and $297/mo website price are filled in. Nothing else is assumed.</div>'
-      +SV.map(function(v){ var c=S.cat[v[0]]||{}; return '<div class="sl-svc"><div><b>'+esc(v[1])+'</b></div><div class="sl-two"><label>Setup $<input inputmode="decimal" data-cat="'+v[0]+'" data-k="setup" value="'+esc(c.setup||'')+'"></label><label>Monthly $<input inputmode="decimal" data-cat="'+v[0]+'" data-k="monthly" value="'+esc(c.monthly||'')+'"></label></div></div>'; }).join('')
+    h+='<details class="card st-d" style="border-top:1px solid var(--card-border)"><summary>Service catalog and pricing</summary><div class="c-meta">The website is always free: no setup fee, no monthly fee. Set the price of the monthly services package below. If you leave a service price blank, the standard package price is used.</div>'
+      +'<div class="sl-svc"><b>Standard monthly services package</b><div class="sl-two"><label>Monthly $<input inputmode="decimal" data-cat="_pkg" data-k="monthly" value="'+esc((S.cat._pkg||{}).monthly||'')+'"></label><span></span></div></div>'
+      +SV.filter(function(v){return v[0]!=='website';}).map(function(v){ var c=S.cat[v[0]]||{}; return '<div class="sl-svc"><div><b>'+esc(v[1])+'</b> <span class="c-meta">optional separate price</span></div><div class="sl-two"><label>Setup $<input inputmode="decimal" data-cat="'+v[0]+'" data-k="setup" value="'+esc(c.setup||'')+'"></label><label>Monthly $<input inputmode="decimal" data-cat="'+v[0]+'" data-k="monthly" value="'+esc(c.monthly||'')+'"></label></div></div>'; }).join('')
       +'</details>';
     h+='<div class="b-sub" style="margin:4px 2px 16px">Nothing sends or calls by itself. Every text, email and call is your tap.</div>';
     host.innerHTML=h;
@@ -1154,6 +1164,10 @@ showView('briefing');
         +'<button type="button" class="c-copy" data-a="unsend" style="margin-top:8px">Undo sent</button>':'')
       +'</div>';
 
+    var hf=r.handoff||'';
+    h+='<div class="c-h">Free website handoff</div><div class="card"><div class="c-meta">The website is free. Send them the code, or host it for them.'+(zipUrl(id)?'':' No code download found for this demo URL, so the preview link is sent instead.')+'</div>'
+      +'<div class="st-row"><a class="st-go sl-send'+(ph&&du?'':' sl-off')+'" data-a="hsent" data-ch="text" href="'+(ph&&du?smsHref(ph,codeMsg(id)):'#')+'">Text the code</a><a class="st-go sl-send'+(em&&du?'':' sl-off')+'" data-a="hsent" data-ch="email" target="_blank" rel="noopener" href="'+(em&&du?mailHref(em,'Your free website for '+b.name,codeMsg(id)):'#')+'">Email the code</a></div>'
+      +'<div class="sl-tg sl-wrap">'+[['offered','Offered'],['code sent','Code sent'],['we host','We host it'],['they host','They host it'],['declined','Declined']].map(function(o){ return '<button type="button" class="'+(hf===o[0]?'on':'')+'" data-a="hset" data-v="'+o[0]+'">'+o[1]+'</button>'; }).join('')+'</div></div>';
     h+='<div class="c-h">Research notes</div><div class="card"><textarea class="st-own" data-f="notes" placeholder="Their website, Google Maps listing, reviews, problems you found. Type only what you actually saw.">'+esc(r.notes)+'</textarea></div>';
 
     var qs=qsOf(id);
@@ -1166,9 +1180,9 @@ showView('briefing');
     h+='<div class="c-h">Recommended package</div><div class="card"><div class="c-meta">Built from the business type'+(answered(r)?' and their answers':'')+'. Prices come from the catalog below.</div>'
       +'<div class="sl-tg">'+['good','better','premium'].map(function(k){ return '<button type="button" class="'+((r.tier||'better')===k?'on':'')+'" data-a="tier" data-v="'+k+'">'+k[0].toUpperCase()+k.slice(1)+'</button>'; }).join('')+'</div>';
     var ids=t[r.tier||'better'];
-    h+=ids.map(function(s){ var p=price(s); return '<div class="sl-svc"><b>'+esc(SVM[s].name)+'</b><div class="c-meta">'+(s==='website'?'Initial offer. The demo is free; production ownership, hosting and maintenance need agreed terms.':esc((rec.why[s]||[])[0]||''))+'</div>'
+    h+=ids.map(function(s){ var p=price(s); return '<div class="sl-svc"><b>'+esc(SVM[s].name)+'</b><div class="c-meta">'+(s==='website'?'Free. Hand over the code to keep, or host it for them. No setup fee.':esc((rec.why[s]||[])[0]||''))+'</div>'
       +(s==='website'?'':'<div class="st-how">Problem: '+esc(SVM[s].problem)+'<br>Aim: '+esc(SVM[s].benefit)+'</div>')
-      +'<div class="st-how">'+(isNaN(p.setup)&&isNaN(p.monthly)?'Price not set':(isNaN(p.setup)?'':money(p.setup)+' setup')+(isNaN(p.setup)||isNaN(p.monthly)?'':' + ')+(isNaN(p.monthly)?'':money(p.monthly)+'/mo'))+'</div></div>'; }).join('');
+      +'<div class="st-how">'+(s==='website'?'Free':(totals(ids).std?'Included in the monthly package':isNaN(p.setup)&&isNaN(p.monthly)?'Price not set':(isNaN(p.setup)?'':money(p.setup)+' setup')+(isNaN(p.setup)||isNaN(p.monthly)?'':' + ')+(isNaN(p.monthly)?'':money(p.monthly)+'/mo')))+'</div></div>'; }).join('');
     h+='<div class="sl-tot">'+esc(totTxt(totals(ids)))+'</div>'
       +'<details class="st-d"><summary>Optional upgrades</summary>'+rec.list.filter(function(s){return ids.indexOf(s)<0;}).map(function(s){ return '<div class="sl-svc"><b>'+esc(SVM[s].name)+'</b><div class="st-how">'+esc(SVM[s].benefit)+'</div></div>'; }).join('')+'</details>'
       +'<button type="button" class="c-copy" data-a="propose" style="margin-top:10px">'+(r.proposed?'Proposed '+dShort(r.proposed)+' · tap to re-mark':'Mark package proposed')+'</button></div>';
@@ -1209,6 +1223,11 @@ showView('briefing');
       if(!r.created) r.created=today(); if(!r.next||r.next>today()) r.next=today();
       logIt(r,'Demo '+ch+' opened to send to '+(ch==='email'?emailOf(id):phoneOf(id))); save(); setTimeout(sheet,300); return;
     }
+    if(act==='hsent'){
+      if(a.classList.contains('sl-off')){ e.preventDefault(); toast('Add the '+(a.getAttribute('data-ch')==='email'?'email':'phone number')+' and demo URL first'); return; }
+      r.handoff='code sent'; logIt(r,'Website code opened to send by '+a.getAttribute('data-ch')+' (free, no setup fee)'); save(); setTimeout(sheet,300); return;
+    }
+    if(act==='hset'){ var hv=a.getAttribute('data-v'); r.handoff=r.handoff===hv?'':hv; if(r.handoff) logIt(r,'Website handoff: '+r.handoff); save(); sheet(); return; }
     if(act==='unsend'){ r.sentAt=''; r.channel=''; r.delivery=''; r.callAfter=0; logIt(r,'Undid the sent mark'); save(); sheet(); return; }
     if(act==='deliv'){ var v=a.getAttribute('data-v'); r.delivery=r.delivery===v?'':v; logIt(r,'Marked '+(r.delivery||'delivery cleared')); save(); sheet(); return; }
     if(act==='tog'){ var k=a.getAttribute('data-k'); r[k]=!r[k]; logIt(r,(r[k]?'Marked ':'Unmarked ')+k); save(); sheet(); return; }
@@ -1229,7 +1248,7 @@ showView('briefing');
       var M={int:['Interested',2,0],fu:['Needs follow-up',3,0],nr:['No response',3,0],appt:['Appointment booked',0,0],won:['Customer won',0,0],lost:['Not interested',0,0]}[o];
       logIt(r,'Call: '+M[0]);
       if(o==='int'){ r.interested=true; r.responded=true; r.lost=false; }
-      if(o==='won'){ r.won=true; r.lost=false; r.interested=true; r.responded=true; r.next=''; if(!r.setup||!r.monthly){ var tt=totals(tiers(recommend(id))[r.tier||'better']); if(!tt.miss){ r.setup=r.setup||String(tt.setup); r.monthly=r.monthly||String(tt.monthly); } } }
+      if(o==='won'){ r.won=true; r.lost=false; r.interested=true; r.responded=true; r.next=''; var tt=totals(tiers(recommend(id))[r.tier||'better']); if(!r.setup) r.setup='0'; if(!r.monthly&&tt.monthly) r.monthly=String(tt.monthly); }
       else if(o==='lost'){ r.lost=true; r.won=false; r.next=''; }
       else if(o==='appt'){ r.lost=false; r.next=r.next&&r.next>today()?r.next:addDays(1); toast('Set the appointment date in Next follow-up'); }
       else { r.lost=false; r.next=addDays(M[1]); }
@@ -1240,10 +1259,11 @@ showView('briefing');
   document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('sl-row')){ e.preventDefault(); e.target.click(); } });
   function refreshLinks(){
     var id=openId; if(!id) return; var b=BY[id], ph=phoneOf(id), em=emailOf(id), du=demoOf(id);
-    ov.querySelectorAll('[data-a="sent"],[data-a="qsent"]').forEach(function(a){
-      var email=a.getAttribute('data-ch')==='email', q=a.getAttribute('data-a')==='qsent', ok=(email?em:ph)&&(q||du);
+    ov.querySelectorAll('[data-a="sent"],[data-a="qsent"],[data-a="hsent"]').forEach(function(a){
+      var email=a.getAttribute('data-ch')==='email', k=a.getAttribute('data-a'), ok=(email?em:ph)&&(k==='qsent'||du);
+      var sub=k==='qsent'?'A few quick questions for '+b.name:(k==='hsent'?'Your free website for '+b.name:'Free demo website for '+b.name), msg=k==='qsent'?qMsg(id):(k==='hsent'?codeMsg(id):demoMsg(id));
       a.classList.toggle('sl-off',!ok);
-      a.href=!ok?'#':(email?mailHref(em,q?'A few quick questions for '+b.name:'Free demo website for '+b.name,q?qMsg(id):demoMsg(id)):smsHref(ph,q?qMsg(id):demoMsg(id)));
+      a.href=!ok?'#':(email?mailHref(em,sub,msg):smsHref(ph,msg));
     });
   }
   ov.addEventListener('change',function(e){
@@ -1333,12 +1353,11 @@ showView('briefing');
   function newReq(bid){ var d={id:'p'+Date.now().toString(36),bid:bid||BASE[0].id,sel:{},cu:{name:'',setup:'',monthly:''},desc:'',kind:'one-time',method:'cash',dueOvr:'',dueDate:'',jimLink:'',status:'Draft',createdAt:new Date().toISOString(),sentAt:'',paidAt:'',channel:''}; initItems(d); return d; }
   function initItems(d){
     var r=R(d.bid); d.sel={}; SV.forEach(function(v){ var c=S.cat[v[0]]||{}; d.sel[v[0]]={on:false,setup:c.setup||'',monthly:c.monthly||''}; });
-    d.cu={name:'',setup:'',monthly:''};
-    var names=[];
-    if(num(r.setup)||num(r.monthly)){ d.cu={name:'Agreed package',setup:r.setup,monthly:r.monthly}; names=['agreed package']; }
-    else { var ids=r.proposed?tiers(recommend(d.bid))[r.tier||'better']:['website']; ids.forEach(function(s){ d.sel[s].on=true; names.push(SVM[s].name.toLowerCase()); }); }
-    d.kind=(num(r.monthly)||(!num(r.setup)&&SV.some(function(v){return d.sel[v[0]].on&&num(d.sel[v[0]].monthly);})))?'recurring':'one-time';
-    d.desc=names.join(', ').replace(/^./,function(c){return c.toUpperCase();});
+    var ids=(r.proposed?tiers(recommend(d.bid))[r.tier||'better']:[]).filter(function(s){return s!=='website';});
+    var std=(S.cat._pkg||{}).monthly||'', mo=num(r.monthly)?r.monthly:std;
+    d.cu={name:'Monthly services package',setup:num(r.setup)?r.setup:'',monthly:mo};
+    d.kind='recurring';
+    d.desc='Website: free, code provided. '+(ids.length?'Monthly services: '+ids.map(function(s){return SVM[s].name.toLowerCase();}).join(', ')+'.':'Monthly services package.');
   }
   function openPay(rid,bid){
     PD=rid?P.reqs.filter(function(d){return d.id===rid;})[0]:newReq(bid||openId); if(!PD) return; confirmPaid=false;
