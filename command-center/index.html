@@ -89,6 +89,33 @@
   details.st-d{ border-top:1px solid var(--card-border); margin-top:10px; padding-top:2px; }
   details.st-d summary{ min-height:44px; display:flex; align-items:center; font-size:13px; font-weight:700; color:var(--gold); cursor:pointer; }
 
+
+  /* ---- Sales ---- */
+  .sl-g3{ grid-template-columns:repeat(3,1fr); }
+  .sl-dash{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .sl-next{ font-size:15px; line-height:1.45; }
+  .sl-fl{ display:flex; gap:8px; overflow-x:auto; padding:2px 0 12px; }
+  .sl-fl .filter{ flex:none; min-height:44px; display:flex; align-items:center; font:inherit; color:inherit; background:transparent; }
+  .sl-row{ cursor:pointer; }
+  .sl-pill{ font-size:11px; font-weight:700; padding:4px 10px; border-radius:99px; border:1px solid var(--sky); color:var(--sky); white-space:nowrap; height:fit-content; }
+  .sl-pill.ok{ border-color:var(--green); color:var(--green); } .sl-pill.hot{ border-color:var(--red); color:var(--red); } .sl-pill.off{ border-color:var(--muted); color:var(--muted); }
+  .sl-ov{ position:fixed; inset:0; z-index:60; background:var(--bg); overflow-y:auto; -webkit-overflow-scrolling:touch; padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 40px); }
+  .sl-ov[hidden]{ display:none; }
+  .sl-in{ max-width:430px; margin:0 auto; }
+  .sl-top{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .sl-f{ display:flex; flex-direction:column; gap:4px; margin:10px 0 0; font-size:12px; color:var(--muted); font-weight:600; }
+  .sl-f input{ min-height:48px; padding:8px 12px; border-radius:10px; border:1px solid var(--card-border); background:#12151c; color:var(--text); font:400 16px 'Inter',sans-serif; width:100%; }
+  .sl-two{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .sl-tg{ display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:6px; margin:10px 0 0; }
+  .sl-tg button{ min-height:44px; border-radius:10px; border:1px solid var(--card-border); background:transparent; color:var(--muted); font:600 12px/1.2 'Inter',sans-serif; padding:4px 6px; }
+  .sl-tg button.on{ background:var(--gold); border-color:var(--gold); color:#1a1204; }
+  .sl-wrap{ grid-template-columns:1fr 1fr; }
+  .sl-svc{ padding:10px 0; border-bottom:1px solid var(--card-border); font-size:14px; }
+  .sl-svc:last-child{ border-bottom:0; }
+  .sl-tot{ margin-top:10px; font:700 15px 'Inter',sans-serif; color:var(--gold); }
+  .sl-off{ opacity:.4; }
+  .sl-ov .st-go{ margin-top:8px; }
+
   /* ---- Flagship bar: Tapsag.shop is always first, on every tab ---- */
   .flag{ display:flex; align-items:center; gap:12px; margin:12px 18px 0; min-height:56px; padding:8px 14px; border-radius:14px; border:1px solid var(--gold); background:linear-gradient(135deg,rgba(242,169,59,.18),rgba(242,169,59,.05)); text-decoration:none; color:var(--text); }
   .flag-star{ font-size:22px; color:var(--gold); }
@@ -204,10 +231,12 @@
 <div class="list" id="warm-list" style="display:none;"></div>
 <div class="list" id="content-list" style="display:none;"></div>
 <div class="list" id="watch-list" style="display:none;"></div>
+<div class="list" id="sales-list" style="display:none;"></div>
 
 <nav>
   <a href="#" class="active" data-view="briefing">Briefing</a>
   <a href="#" data-view="pipeline">Pipeline</a>
+  <a href="#" data-view="sales">Sales</a>
   <a href="#" data-view="warm">Warm Leads</a>
   <a href="#" data-view="content">Content</a>
   <a href="#" data-view="watch">Watch</a>
@@ -292,12 +321,14 @@ document.querySelectorAll('.filter').forEach(f => {
 function showView(view){
   document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('active', x.dataset.view === view));
   document.getElementById('briefing-list').style.display = view === 'briefing' ? '' : 'none';
-  document.getElementById('stats').style.display = (view === 'briefing' || view === 'watch') ? 'none' : '';
+  document.getElementById('stats').style.display = (view === 'briefing' || view === 'watch' || view === 'sales') ? 'none' : '';
   document.getElementById('list').style.display = view === 'pipeline' ? '' : 'none';
   document.getElementById('warm-list').style.display = view === 'warm' ? '' : 'none';
   document.getElementById('pipeline-filters').style.display = view === 'pipeline' ? 'flex' : 'none';
   document.getElementById('content-list').style.display = view === 'content' ? '' : 'none';
   document.getElementById('watch-list').style.display = view === 'watch' ? '' : 'none';
+  document.getElementById('sales-list').style.display = view === 'sales' ? '' : 'none';
+  if(view === 'sales' && window.mhSalesRender) window.mhSalesRender();
   if(view === 'watch' && window.mhWatchRender) window.mhWatchRender();
   window.scrollTo(0,0);
 }
@@ -568,7 +599,7 @@ showView('briefing');
     st.own[t.getAttribute('data-own')]=t.value; saveSt();
   });
   document.addEventListener('click',function(e){
-    var b=e.target.closest('.c-copy');if(!b)return;
+    var b=e.target.closest('.c-copy');if(!b||!b.hasAttribute('data-ct'))return;
     var t=document.getElementById(b.getAttribute('data-ct')).textContent;
     function ok(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy';b.classList.remove('done');},1400);}
     function fb(){var r=document.createRange();r.selectNodeContents(document.getElementById(b.getAttribute('data-ct')));var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy');ok();}catch(x){}}
@@ -831,6 +862,385 @@ showView('briefing');
   function renderAll(){ renderWatch(); renderBriefingCard(); }
   window.mhWatchRender = renderAll;
   renderAll();
+})();
+
+/* ===== Sales: demo tracker, questionnaire, personalized packages, call briefs, dashboard.
+   One record per business, shared by every section. Saved on this phone (localStorage).
+   Nothing sends or calls on its own: every text, email and call is a tap by Elijah.
+   Delivery and "viewed" are marked by hand, because a text or email link cannot confirm either. ===== */
+(function(){
+  var KEY='mh-sales-v1';
+  var host=document.getElementById('sales-list'); if(!host) return;
+  var bbox=document.getElementById('briefing-list'), bcard=null;
+  var IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  /* ---------- catalog ---------- */
+  var SV=[
+    ['website','Website development and maintenance','Without a clear site, people who search for you cannot easily call or ask for a quote.','A site built to turn searches into calls and quote requests.'],
+    ['chat','AI website chatbot','Visitors leave when no one answers their questions.','Questions answered at any hour, with the visitor\'s details captured.'],
+    ['recep','AI receptionist','Calls go unanswered when you are busy or closed.','Calls picked up and jobs booked instead of going to a competitor.'],
+    ['missed','Missed-call text-back and lead capture','A missed call is often a lost customer.','The caller gets an instant text and you keep the lead.'],
+    ['gbp','Google Business Profile optimization','An incomplete profile gets fewer views and fewer calls.','A complete, accurate profile that is easier to choose.'],
+    ['seo','Google Maps and local SEO','Customers search "near me" and find competitors first.','A better chance of showing up in local results over time.'],
+    ['reviews','Review generation and reputation management','Few or unanswered reviews cost trust and rankings.','More reviews and faster replies to the ones you get.'],
+    ['geo','GEO/AEO search visibility','AI assistants recommend the businesses whose information they can read clearly.','A better chance of being named when people ask AI for a local provider.'],
+    ['leads','Lead capture and automated follow-up','Leads go cold when follow-up is slow.','Faster follow-up and fewer lost inquiries.'],
+    ['book','Appointment booking','Back-and-forth scheduling costs bookings.','Customers book themselves at any hour.'],
+    ['social','Social media management','A quiet social page makes a business look inactive.','A steady presence without you running it.'],
+    ['content','Content creation and publishing','Search engines and customers reward fresh, useful content.','Regular posts and pages that support search visibility.']
+  ];
+  var SVM={}; SV.forEach(function(s){ SVM[s[0]]={id:s[0],name:s[1],problem:s[2],benefit:s[3]}; });
+  var PRI={
+    autorepair:['gbp','reviews','missed','seo','chat','leads','geo'],
+    autosales:['chat','leads','gbp','reviews','seo','missed','geo'],
+    emergency:['recep','missed','gbp','seo','reviews','leads','geo'],
+    medspa:['book','chat','reviews','social','content','gbp','seo'],
+    construction:['gbp','reviews','leads','seo','missed','chat','geo'],
+    promo:['leads','chat','seo','geo','content','reviews','social'],
+    other:['gbp','missed','reviews','seo','chat','leads','geo']
+  };
+  var CATLBL={autorepair:'auto repair and detailing',autosales:'auto sales',emergency:'emergency and storm services',medspa:'med spa and aesthetics',construction:'construction and trades',promo:'promotional products',other:'local service businesses'};
+  function catOf(b){
+    var n=(b.name+' '+b.niche).toLowerCase();
+    if(b.emergency||/plumb|hvac|restor|roof|hail|pdr|tow|lock/.test(n)) return 'emergency';
+    if(/med spa|aesthetic|spa\b/.test(n)) return 'medspa';
+    if(/auto sale|dealer/.test(n)) return 'autosales';
+    if(/auto|detail|body|repair/.test(n)) return 'autorepair';
+    if(/construct|paint|contract/.test(n)) return 'construction';
+    if(/promo/.test(n)) return 'promo';
+    return 'other';
+  }
+  var QDEF=[
+    'What is the biggest thing you want your website to accomplish: more calls, appointments, quote requests or sales?',
+    'How do you currently handle calls and messages when you are busy or unavailable?',
+    'Are you getting enough customers through Google searches and Google Maps?',
+    'Would automated review requests and customer follow-ups help your business?',
+    'What is the biggest improvement you would like to make to your online presence?'
+  ];
+  var QVAR={
+    emergency:[1,'How do you handle emergency and after-hours calls when no one can pick up?'],
+    autosales:[2,'How do you handle online inquiries about vehicles, trade-ins and financing today?'],
+    medspa:[1,'How do clients book today, and what happens to calls while you are with a client?']
+  };
+  var STAGES=['Ready to send','Sent','Delivered','Viewed','Awaiting response','Follow-up due','Won'];
+
+  /* ---------- helpers ---------- */
+  function el(t,c,txt){ var e=document.createElement(t); if(c) e.className=c; if(txt!=null) e.textContent=txt; return e; }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function z(n){ return String(n).padStart(2,'0'); }
+  function ymd(d){ return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()); }
+  function today(){ return ymd(new Date()); }
+  function addDays(n){ var d=new Date(); d.setDate(d.getDate()+n); return ymd(d); }
+  function dShort(t){ return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}); }
+  function tShort(t){ return new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
+  function nd(d){ if(!d) return ''; return d===today()?'Today':(d===addDays(1)?'Tomorrow':dShort(d+'T12:00:00')); }
+  function slug(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+  function first(s){ return String(s||'').trim().split(/\s+/)[0]; }
+  function money(n){ return '$'+Math.round(n).toLocaleString(); }
+
+  /* ---------- state ---------- */
+  var S, BASE=[], BY={};
+  function load(){
+    var raw=null; try{ raw=localStorage.getItem(KEY); }catch(e){}
+    if(raw){ try{ var d=JSON.parse(raw); if(d&&d.recs) return d; }catch(e){ try{ localStorage.setItem(KEY+'-corrupt-backup',raw); }catch(x){} } }
+    return {recs:{},cat:{website:{setup:'497',monthly:'297'}}};
+  }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ toast('Could not save on this phone'); } }
+  S=load(); if(!S.cat) S.cat={};
+
+  prospects.forEach(function(p){ if(/^\[/.test(p.name)) return; BASE.push({id:slug(p.name),name:p.name,niche:p.niche,phone:p.phone,email:p.email||'',demo:p.demo||'',smsBody:p.smsBody||'',emergency:!!p.emergency,warm:false}); });
+  warmLeads.forEach(function(p){ BASE.push({id:slug(p.name),name:p.name,niche:p.niche,phone:p.phone,email:p.email||'',demo:p.demo||'',smsBody:p.smsBody||'',emergency:false,warm:true}); });
+  BASE.forEach(function(b){ BY[b.id]=b; });
+
+  function R(id){
+    if(!S.recs[id]) S.recs[id]={contact:'',phone:'',email:'',demoUrl:'',created:'',sentAt:'',channel:'',delivery:'',viewed:false,responded:false,qSentAt:'',qs:[],qa:['','','','',''],notes:'',next:'',callAfter:0,log:[],proposed:'',tier:'better',won:false,lost:false,interested:false,setup:'',monthly:''};
+    return S.recs[id];
+  }
+  function phoneOf(id){ return (R(id).phone||BY[id].phone||'').replace(/[^\d+]/g,''); }
+  function emailOf(id){ return R(id).email||BY[id].email||''; }
+  function demoOf(id){ return R(id).demoUrl||BY[id].demo||''; }
+  function who(id){ return R(id).contact||first(BY[id].name.split('—')[0]); }
+  function logIt(r,x){ r.log.unshift({t:Date.now(),x:x}); r.log=r.log.slice(0,80); }
+  function called(r){ return r.log.some(function(e){ return /^Call:/.test(e.x) && (!r.sentAt || e.t>=new Date(r.sentAt).getTime()); }); }
+  function answered(r){ return r.qa.filter(function(a){return a.trim();}).length; }
+
+  /* ---------- stage logic ---------- */
+  function flags(id){
+    var r=R(id), t=today(), live=!r.won&&!r.lost;
+    return {
+      ready: !!demoOf(id)&&!r.sentAt&&live,
+      sent: !!r.sentAt,
+      delivered: r.delivery==='delivered',
+      viewed: r.viewed,
+      awaiting: !!r.sentAt&&!r.responded&&live,
+      due: !!r.next&&r.next<=t&&live,
+      won: r.won
+    };
+  }
+  function label(id){
+    var r=R(id), f=flags(id);
+    if(r.won) return 'Won'; if(r.lost) return 'Not interested'; if(f.due) return 'Follow-up due';
+    if(r.responded) return 'Responded'; if(r.viewed) return 'Viewed'; if(r.delivery==='delivered') return 'Delivered';
+    if(r.delivery==='failed') return 'Delivery failed'; if(r.sentAt) return 'Sent'; if(demoOf(id)) return 'Ready to send'; return 'No demo';
+  }
+  function pillCls(l){ return /Won/.test(l)?'ok':(/due|failed/.test(l)?'hot':(/Not int/.test(l)?'off':'')); }
+
+  /* ---------- recommendation ---------- */
+  function recommend(id){
+    var b=BY[id], r=R(id), cat=catOf(b), order=PRI[cat], sc={}, why={};
+    order.forEach(function(s,i){ sc[s]=10-i*1.2; why[s]=['Common need for '+CATLBL[cat]+'.']; });
+    function boost(ids,n,txt){ ids.forEach(function(s){ if(!sc[s]){ sc[s]=0; why[s]=[]; } sc[s]+=6; var a=r.qa[n].trim(); why[s].unshift('Their answer to question '+(n+1)+': "'+(a.length>70?a.slice(0,70)+'…':a)+'"'); }); }
+    var q=r.qa.map(function(a){return a.toLowerCase();});
+    if(q[0]){ if(/call/.test(q[0])) boost(['missed','recep'],0); if(/appoint|book|schedul/.test(q[0])) boost(['book'],0); if(/quote|lead|estimate/.test(q[0])) boost(['leads'],0); if(/sale/.test(q[0])) boost(['chat','leads'],0); }
+    if(q[1]&&/miss|voicemail|no one|nobody|busy|after.?hours|don.?t|can.?t|sometimes|text|machine/.test(q[1])) boost(['missed','recep'],1);
+    if(q[2]&&/\bno\b|not|few|little|struggl|slow|hardly|barely|need|could be/.test(q[2])) boost(['gbp','seo'],2);
+    if(q[3]&&/yes|yeah|sure|help|would|definitely|probably|absolutely/.test(q[3])) boost(['reviews','leads'],3);
+    if(q[4]){ if(/social|facebook|instagram/.test(q[4])) boost(['social'],4); if(/google|map|search|seo|rank/.test(q[4])) boost(['gbp','seo'],4); if(/review/.test(q[4])) boost(['reviews'],4); if(/book|schedul|appoint/.test(q[4])) boost(['book'],4); if(/chat|ai\b|answer/.test(q[4])) boost(['chat'],4); }
+    var list=Object.keys(sc).filter(function(s){return s!=='website';}).sort(function(a,b){return sc[b]-sc[a];});
+    return {cat:cat,list:list,why:why};
+  }
+  function tiers(rec){ var l=rec.list; return {good:['website'].concat(l.slice(0,1)),better:['website'].concat(l.slice(0,3)),premium:['website'].concat(l.slice(0,5))}; }
+  function price(s){ var c=S.cat[s]||{}; return {setup:parseFloat(c.setup),monthly:parseFloat(c.monthly)}; }
+  function totals(ids){ var su=0,mo=0,miss=0; ids.forEach(function(s){ var p=price(s); if(isNaN(p.setup)&&isNaN(p.monthly)) miss++; else { if(!isNaN(p.setup)) su+=p.setup; if(!isNaN(p.monthly)) mo+=p.monthly; } }); return {setup:su,monthly:mo,miss:miss}; }
+  function totTxt(t){ var s=t.setup||t.monthly?money(t.setup)+' setup + '+money(t.monthly)+'/mo':'Prices not set'; return s+(t.miss&&(t.setup||t.monthly)?' ('+t.miss+' service'+(t.miss>1?'s':'')+' without a price)':''); }
+
+  /* ---------- messages ---------- */
+  function smsHref(ph,body){ return ph?'sms:'+ph+(IOS?'&':'?')+'body='+encodeURIComponent(body):'#'; }
+  function mailHref(to,su,body){ return to?'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(body):'#'; }
+  function demoMsg(id){ var b=BY[id]; var u=demoOf(id); return (b.smsBody||('Hi '+who(id)+', this is Elijah with Mile High AI. I built a free sample website for '+b.name+'.'))+(u?' '+u:''); }
+  function qsOf(id){
+    var r=R(id); if(r.qs&&r.qs.length===5) return r.qs;
+    var q=QDEF.slice(), v=QVAR[catOf(BY[id])]; if(v) q[v[0]]=v[1]; return q;
+  }
+  function qMsg(id){ var q=qsOf(id); return 'Hi '+who(id)+', Elijah here. Five quick questions so what I suggest for '+BY[id].name+' fits what you actually need. Short answers are fine, no rush:\n\n'+q.map(function(x,i){return (i+1)+'. '+x;}).join('\n'); }
+
+  /* ---------- call brief ---------- */
+  function brief(id){
+    var b=BY[id], r=R(id), rec=recommend(id), t=tiers(rec), tier=r.tier||'better', ids=t[tier], tt=totals(ids);
+    var warm=r.viewed||r.responded||r.interested||b.warm, out=[];
+    var sentTxt=r.sentAt?('Sent by '+(r.channel||'text')+' on '+tShort(r.sentAt)+'. '+(r.delivery==='delivered'?'Marked delivered. ':r.delivery==='failed'?'Marked delivery failed. ':'Delivery not confirmed. ')+(r.viewed?'Marked viewed. ':'Not marked viewed. ')+(r.responded?'They responded.':'No response recorded.')):'Demo not sent yet.';
+    out.push(['Approach: '+(warm?'WARM LEAD':'COLD FOLLOW-UP'),warm?['Friendly consultation. They have seen the demo, responded or are a past client.','Ask what they liked, then move to what they need.']:['Short introduction. Say why you sent the demo and do not assume they opened it.','Offer to walk through it in two minutes.']]);
+    out.push(['Business',[b.name+' · '+b.niche,'Contact: '+(who(id)||'unknown')+(phoneOf(id)?' · '+phoneOf(id):'')]]);
+    out.push(['Website and Google situation',[r.notes.trim()?r.notes.trim():'No research notes recorded yet. Add what you found about their website, Google Maps listing and reviews before you call.']]);
+    out.push(['Demo and history',[(demoOf(id)||'No demo URL saved.'),sentTxt]]);
+    out.push(['Questionnaire',answered(r)?r.qa.map(function(a,i){return a.trim()?((i+1)+'. '+a.trim()):null;}).filter(Boolean):['No answers yet. Use the questions below on the call.']]);
+    out.push(['Recommended package ('+tier+')',ids.map(function(s){ var p=price(s); return SVM[s].name+(isNaN(p.setup)&&isNaN(p.monthly)?' (price not set)':' ('+(isNaN(p.setup)?'':money(p.setup)+' setup')+(isNaN(p.setup)||isNaN(p.monthly)?'':' + ')+(isNaN(p.monthly)?'':money(p.monthly)+'/mo')+')'); }).concat(['Total: '+totTxt(tt)])]);
+    out.push(['Three talking points',rec.list.slice(0,3).map(function(s){ return SVM[s].name+': '+SVM[s].problem+' '+SVM[s].benefit; })]);
+    var asks=[]; r.qa.forEach(function(a,i){ if(!a.trim()) asks.push(qsOf(id)[i]); });
+    out.push(['Questions to ask',asks.length?asks:['Which of these matters most to you right now?','What would a good result look like in 90 days?']]);
+    out.push(['Likely objections',[
+      '"Too expensive": Start from the free demo. Compare the monthly fee with what one extra job is worth to them.',
+      '"I already have a website": Ask how many calls it brought last month. Offer to compare it with the demo.',
+      '"Send me info": Agree, then ask which one thing they want to see so you send the right one.',
+      '"I need to think": Ask what they need to decide and book a specific follow-up date.'
+    ]]);
+    out.push(['Closing approach',warm?['Recap what they told you, propose the '+tier+' package, ask for the setup today.']:['Get permission to send the questionnaire or book a 10-minute call, then close on a next step, not the sale.']]);
+    var na=!r.sentAt?'Send the demo, then call 20 to 30 minutes later.':(r.won?'Onboarding.':(r.next?'Next follow-up: '+nd(r.next)+'.':'Call now and record the result.'));
+    out.push(['Next action',[na]]);
+    return out;
+  }
+  function briefText(id){ return brief(id).map(function(s){return s[0].toUpperCase()+'\n'+s[1].map(function(l){return '- '+l;}).join('\n');}).join('\n\n'); }
+
+  /* ---------- toast + copy ---------- */
+  var toastEl=el('div','w-toast'); document.body.appendChild(toastEl); var toastT;
+  function toast(m){ toastEl.textContent=m; toastEl.style.display='block'; clearTimeout(toastT); toastT=setTimeout(function(){toastEl.style.display='none';},2400); }
+  function copy(text){ try{ navigator.clipboard.writeText(text).then(function(){toast('Copied');},function(){toast('Press and hold the text to copy');}); }catch(e){ toast('Press and hold the text to copy'); } }
+
+  /* ---------- briefing numbers ---------- */
+  function stats(){
+    var s={created:0,sent:0,failed:0,responded:0,qdone:0,calls:0,due:0,proposed:0,won:0,mrr:0,setup:0,callsToMake:[],dueList:[],ready:[],pkgReady:0};
+    BASE.forEach(function(b){
+      var r=R(b.id), f=flags(b.id);
+      if(demoOf(b.id)) s.created++;
+      if(r.sentAt) s.sent++;
+      if(r.delivery==='failed') s.failed++;
+      if(r.responded) s.responded++;
+      if(answered(r)===5) s.qdone++;
+      s.calls+=r.log.filter(function(e){return /^Call:/.test(e.x);}).length;
+      if(f.due){ s.due++; s.dueList.push(b.id); }
+      if(r.proposed) s.proposed++;
+      if(r.won){ s.won++; s.mrr+=parseFloat(r.monthly)||0; s.setup+=parseFloat(r.setup)||0; }
+      if(r.sentAt&&!called(r)&&!r.won&&!r.lost&&Date.now()>=(r.callAfter||0)) s.callsToMake.push(b.id);
+      if(r.sentAt&&!r.proposed&&!r.won&&!r.lost) s.pkgReady++;
+      if(f.ready) s.ready.push(b.id);
+    });
+    var attn={}; s.dueList.concat(s.callsToMake).forEach(function(i){attn[i]=1;}); s.attn=Object.keys(attn).length;
+    var warmFirst=function(a,b){ var A=(R(a).viewed||R(a).responded||BY[a].warm)?1:0, B=(R(b).viewed||R(b).responded||BY[b].warm)?1:0; return B-A; };
+    var pick=s.dueList.slice().sort(warmFirst)[0]; var why='';
+    if(pick){ why='Follow-up due. '; } else { pick=s.callsToMake.slice().sort(warmFirst)[0]; if(pick) why='Demo sent, no call logged. '; }
+    if(pick){ var rc=recommend(pick); s.next='Call '+BY[pick].name+'. '+why+'Top fit: '+SVM[rc.list[0]].name+'.'; s.nextId=pick; }
+    else if(s.ready.length){ s.next='Text the demo to '+BY[s.ready[0]].name+', then call 20 to 30 minutes later.'; s.nextId=s.ready[0]; }
+    else s.next='Nothing waiting. Add a business or open a prospect.';
+    return s;
+  }
+
+  /* ---------- tab render ---------- */
+  var filter='all', openId=null;
+  var FILTERS=[['all','All demos'],['ready','Ready to send'],['sent','Sent'],['delivered','Delivered'],['viewed','Viewed'],['awaiting','Awaiting response'],['due','Follow-up due'],['won','Converted']];
+  function tile(n,l){ return '<div class="stat"><div class="n">'+n+'</div><div class="l">'+l+'</div></div>'; }
+  function render(){
+    var s=stats(), h='';
+    h+='<div class="card"><div class="b-h">Today\'s Sales Briefing</div>'
+      +'<div class="b-grid sl-g3">'+tile(s.attn,'Need attention')+tile(s.due,'Follow-ups due')+tile(s.callsToMake.length,'Calls to make')+'</div>'
+      +'<div class="b-row"><div class="b-txt"><div>Packages ready</div><div class="b-sub">Demo sent, no package proposed yet</div></div><b>'+s.pkgReady+'</b></div>'
+      +'<div class="c-lab">Your next best action</div><div class="sl-next">'+esc(s.next)+'</div>'
+      +(s.nextId?'<button class="c-copy" data-a="open" data-id="'+s.nextId+'" style="margin-top:10px">Open '+esc(BY[s.nextId].name)+'</button>':'')
+      +'</div>';
+    h+='<div class="card"><div class="b-h">Sales dashboard</div><div class="sl-dash">'
+      +tile(s.created,'Demos created')+tile(s.sent,'Demos sent')+tile(s.failed,'Delivery failures')+tile(s.responded,'Responded')+tile(s.qdone,'Questionnaires done')
+      +tile(s.calls,'Calls logged')+tile(s.due,'Follow-ups due')+tile(s.proposed,'Packages proposed')+tile(s.won,'Customers won')+tile(money(s.mrr),'Monthly recurring')
+      +'</div><div class="b-sub" style="margin-top:8px">Only what you record here. Delivery, viewed and responded are marked by hand. Setup fees collected: '+money(s.setup)+'.</div></div>';
+    h+='<div class="sl-fl">'+FILTERS.map(function(f){ var n=BASE.filter(function(b){return pass(b.id,f[0]);}).length; return '<button type="button" class="filter'+(filter===f[0]?' active':'')+'" data-a="flt" data-f="'+f[0]+'">'+f[1]+' '+n+'</button>'; }).join('')+'</div>';
+    var rows=BASE.filter(function(b){return pass(b.id,filter);});
+    h+=rows.length?rows.map(row).join(''):'<div class="card c-meta">Nothing here yet.</div>';
+    h+='<details class="card st-d" style="border-top:1px solid var(--card-border)"><summary>Service catalog and pricing</summary><div class="c-meta">Prices are yours to set. Only the $497 setup and $297/mo website price are filled in. Nothing else is assumed.</div>'
+      +SV.map(function(v){ var c=S.cat[v[0]]||{}; return '<div class="sl-svc"><div><b>'+esc(v[1])+'</b></div><div class="sl-two"><label>Setup $<input inputmode="decimal" data-cat="'+v[0]+'" data-k="setup" value="'+esc(c.setup||'')+'"></label><label>Monthly $<input inputmode="decimal" data-cat="'+v[0]+'" data-k="monthly" value="'+esc(c.monthly||'')+'"></label></div></div>'; }).join('')
+      +'</details>';
+    h+='<div class="b-sub" style="margin:4px 2px 16px">Nothing sends or calls by itself. Every text, email and call is your tap.</div>';
+    host.innerHTML=h;
+    renderBrief();
+  }
+  function pass(id,f){ var x=flags(id); if(f==='all') return !!demoOf(id); return !!x[f]; }
+  function row(b){
+    var r=R(b.id), l=label(b.id);
+    return '<div class="card sl-row" data-a="open" data-id="'+b.id+'" role="button" tabindex="0"><div class="card-top"><div><div class="biz-name">'+esc(b.name)+'</div><div class="niche">'+esc(b.niche)+'</div></div><div class="sl-pill '+pillCls(l)+'">'+l+'</div></div>'
+      +'<div class="c-meta">'+(r.sentAt?'Sent '+dShort(r.sentAt)+' by '+(r.channel||'text'):'Not sent')+(r.next?' · Next: '+nd(r.next):'')+(answered(r)?' · '+answered(r)+'/5 answers':'')+'</div></div>';
+  }
+
+  /* ---------- briefing-tab card ---------- */
+  function renderBrief(){
+    if(!bbox) return;
+    var s=stats();
+    if(!bcard){ bcard=el('div','card'); bbox.appendChild(bcard); }
+    bcard.innerHTML='';
+    bcard.appendChild(el('div','b-h','Today\'s Sales Briefing'));
+    var r=el('div','b-row'); var t=el('div','b-txt'); t.appendChild(el('div',null,s.attn+' need attention · '+s.due+' follow-up'+(s.due===1?'':'s')+' due · '+s.callsToMake.length+' call'+(s.callsToMake.length===1?'':'s')+' to make'));
+    t.appendChild(el('div','b-sub',s.next)); r.appendChild(t); bcard.appendChild(r);
+    var g=el('a','b-go','Open Sales'); g.href='#'; g.onclick=function(e){ e.preventDefault(); showView('sales'); }; bcard.appendChild(g);
+  }
+
+  /* ---------- record sheet ---------- */
+  var ov=el('div','sl-ov'); ov.hidden=true; document.body.appendChild(ov);
+  function fld(id,k,lb,type,ph){ return '<label class="sl-f">'+lb+'<input data-f="'+k+'" type="'+(type||'text')+'" value="'+esc(R(id)[k])+'" placeholder="'+(ph||'')+'"></label>'; }
+  function sheet(){
+    var id=openId, b=BY[id], r=R(id), ph=phoneOf(id), em=emailOf(id), du=demoOf(id), rec=recommend(id), t=tiers(rec), l=label(id);
+    var h='<div class="sl-in"><div class="sl-top"><button type="button" class="c-copy" data-a="close" style="width:auto;padding:0 18px">Close</button><span class="sl-pill '+pillCls(l)+'">'+l+'</span></div>'
+      +'<div class="b-hi" style="margin:10px 0 0">'+esc(b.name)+'</div><div class="niche" style="margin-bottom:10px">'+esc(b.niche)+'</div>';
+
+    h+='<div class="c-h">Contact</div><div class="card">'+fld(id,'contact','Contact name','text',first(b.name.split('—')[0]))+fld(id,'phone','Phone','tel',b.phone||'303-555-0100')+fld(id,'email','Email','email',b.email||'')+fld(id,'demoUrl','Demo URL','url',b.demo)+'</div>';
+
+    h+='<div class="c-h">Demo</div><div class="card">'
+      +(du?'<a class="st-go" href="'+esc(du)+'" target="_blank" rel="noopener">Preview demo</a>':'<div class="c-meta">Add a demo URL above.</div>')
+      +'<div class="st-row"><a class="st-go sl-send'+(ph&&du?'':' sl-off')+'" data-a="sent" data-ch="text" href="'+(ph&&du?smsHref(ph,demoMsg(id)):'#')+'">Send by text</a><a class="st-go sl-send'+(em&&du?'':' sl-off')+'" data-a="sent" data-ch="email" target="_blank" rel="noopener" href="'+(em&&du?mailHref(em,'Free demo website for '+b.name,demoMsg(id)):'#')+'">Send by email</a></div>'
+      +'<div class="st-how">Tapping Send opens your messaging app and records the demo as sent. Send the message there. If you do not send it, tap Undo sent.</div>'
+      +'<label class="sl-f">Date created<input type="date" data-f="created" value="'+esc(r.created)+'"></label>'
+      +(r.sentAt?'<div class="c-meta" style="margin-top:10px">Sent '+tShort(r.sentAt)+' by '+esc(r.channel||'text')+'. Call after '+new Date(r.callAfter||r.sentAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.</div>'
+        +'<div class="sl-tg"><button type="button" class="'+(r.delivery==='delivered'?'on':'')+'" data-a="deliv" data-v="delivered">Delivered</button><button type="button" class="'+(r.delivery==='failed'?'on':'')+'" data-a="deliv" data-v="failed">Failed</button><button type="button" class="'+(r.viewed?'on':'')+'" data-a="tog" data-k="viewed">Viewed</button><button type="button" class="'+(r.responded?'on':'')+'" data-a="tog" data-k="responded">Responded</button></div>'
+        +'<button type="button" class="c-copy" data-a="unsend" style="margin-top:8px">Undo sent</button>':'')
+      +'</div>';
+
+    h+='<div class="c-h">Research notes</div><div class="card"><textarea class="st-own" data-f="notes" placeholder="Their website, Google Maps listing, reviews, problems you found. Type only what you actually saw.">'+esc(r.notes)+'</textarea></div>';
+
+    var qs=qsOf(id);
+    h+='<div class="c-h">Questionnaire</div><div class="card"><div class="c-meta">Optional. You can make the sales call without any answers.</div>'
+      +'<div class="st-row"><a class="st-go sl-send'+(ph?'':' sl-off')+'" data-a="qsent" data-ch="text" href="'+(ph?smsHref(ph,qMsg(id)):'#')+'">Text the questions</a><a class="st-go sl-send'+(em?'':' sl-off')+'" data-a="qsent" data-ch="email" target="_blank" rel="noopener" href="'+(em?mailHref(em,'A few quick questions for '+b.name,qMsg(id)):'#')+'">Email the questions</a></div>'
+      +(r.qSentAt?'<div class="c-meta">Questions sent '+tShort(r.qSentAt)+'.</div>':'')
+      +qs.map(function(q,i){ return '<label class="sl-f">'+(i+1)+'. '+esc(q)+'<textarea class="st-own sl-q" data-qa="'+i+'" style="min-height:56px" placeholder="Their answer">'+esc(r.qa[i])+'</textarea></label>'; }).join('')
+      +'<button type="button" class="c-copy" data-a="refresh" style="margin-top:10px">Update package and call brief</button><details class="st-d"><summary>Customize the questions</summary>'+qs.map(function(q,i){ return '<label class="sl-f">Question '+(i+1)+'<textarea class="st-own" data-qs="'+i+'" style="min-height:56px">'+esc(q)+'</textarea></label>'; }).join('')+'<button type="button" class="c-copy" data-a="qreset" style="margin-top:8px">Reset to defaults</button></details></div>';
+
+    h+='<div class="c-h">Recommended package</div><div class="card"><div class="c-meta">Built from the business type'+(answered(r)?' and their answers':'')+'. Prices come from the catalog below.</div>'
+      +'<div class="sl-tg">'+['good','better','premium'].map(function(k){ return '<button type="button" class="'+((r.tier||'better')===k?'on':'')+'" data-a="tier" data-v="'+k+'">'+k[0].toUpperCase()+k.slice(1)+'</button>'; }).join('')+'</div>';
+    var ids=t[r.tier||'better'];
+    h+=ids.map(function(s){ var p=price(s); return '<div class="sl-svc"><b>'+esc(SVM[s].name)+'</b><div class="c-meta">'+(s==='website'?'Initial offer. The demo is free; production ownership, hosting and maintenance need agreed terms.':esc((rec.why[s]||[])[0]||''))+'</div>'
+      +(s==='website'?'':'<div class="st-how">Problem: '+esc(SVM[s].problem)+'<br>Aim: '+esc(SVM[s].benefit)+'</div>')
+      +'<div class="st-how">'+(isNaN(p.setup)&&isNaN(p.monthly)?'Price not set':(isNaN(p.setup)?'':money(p.setup)+' setup')+(isNaN(p.setup)||isNaN(p.monthly)?'':' + ')+(isNaN(p.monthly)?'':money(p.monthly)+'/mo'))+'</div></div>'; }).join('');
+    h+='<div class="sl-tot">'+esc(totTxt(totals(ids)))+'</div>'
+      +'<details class="st-d"><summary>Optional upgrades</summary>'+rec.list.filter(function(s){return ids.indexOf(s)<0;}).map(function(s){ return '<div class="sl-svc"><b>'+esc(SVM[s].name)+'</b><div class="st-how">'+esc(SVM[s].benefit)+'</div></div>'; }).join('')+'</details>'
+      +'<button type="button" class="c-copy" data-a="propose" style="margin-top:10px">'+(r.proposed?'Proposed '+dShort(r.proposed)+' · tap to re-mark':'Mark package proposed')+'</button></div>';
+
+    h+='<div class="c-h">Call brief</div><div class="card">'+brief(id).map(function(s){ return '<div class="c-lab">'+esc(s[0])+'</div><ul class="c-list">'+s[1].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'; }).join('')
+      +'<button type="button" class="c-copy" data-a="copybrief" style="margin-top:12px">Copy call brief</button>'
+      +(ph?'<a class="st-go" href="tel:'+ph+'" data-a="call" style="margin-top:8px;border-color:var(--red);color:var(--red)">CALL NOW · '+esc(ph)+'</a>':'<div class="c-meta" style="margin-top:8px">Add a phone number to call.</div>')+'</div>';
+
+    h+='<div class="c-h">Result of the call</div><div class="card"><div class="sl-tg sl-wrap">'
+      +[['Interested','int'],['Needs follow-up','fu'],['No response','nr'],['Appointment booked','appt'],['Customer won','won'],['Not interested','lost']].map(function(o){ return '<button type="button" data-a="out" data-v="'+o[1]+'">'+o[0]+'</button>'; }).join('')+'</div>'
+      +'<label class="sl-f">Next follow-up<input type="date" data-f="next" value="'+esc(r.next)+'"></label>'
+      +'<div class="sl-tg"><button type="button" data-a="nx" data-d="1">Tomorrow</button><button type="button" data-a="nx" data-d="3">+3 days</button><button type="button" data-a="nx" data-d="7">+1 week</button></div>'
+      +'<div class="sl-two"><label class="sl-f">Setup agreed $<input inputmode="decimal" data-f="setup" value="'+esc(r.setup)+'"></label><label class="sl-f">Monthly agreed $<input inputmode="decimal" data-f="monthly" value="'+esc(r.monthly)+'"></label></div>'
+      +(r.won?'<div class="c-meta">Won. Counted in monthly recurring revenue.</div>':'')+'</div>';
+
+    h+='<div class="c-h">History</div><div class="card">'+(r.log.length?r.log.map(function(e){ return '<div class="w-note"><span>'+tShort(e.t)+'</span>'+esc(e.x)+'</div>'; }).join(''):'<div class="c-meta">No activity yet.</div>')+'</div></div>';
+    var keep=ov.scrollTop; ov.innerHTML=h; ov.scrollTop=keep;
+  }
+  function openSheet(id){ openId=id; sheet(); ov.hidden=false; ov.scrollTop=0; document.body.style.overflow='hidden'; }
+  function closeSheet(){ ov.hidden=true; document.body.style.overflow=''; openId=null; render(); }
+
+  /* ---------- events ---------- */
+  function onClick(e){
+    var a=e.target.closest('[data-a]'); if(!a) return;
+    var act=a.getAttribute('data-a'), id=openId, r=id&&R(id);
+    if(act==='open'){ openSheet(a.getAttribute('data-id')); return; }
+    if(act==='flt'){ filter=a.getAttribute('data-f'); render(); return; }
+    if(act==='close'){ closeSheet(); return; }
+    if(!r) return;
+    if(act==='sent'){
+      if(a.classList.contains('sl-off')){ e.preventDefault(); toast('Add the '+(a.getAttribute('data-ch')==='email'?'email':'phone number')+' and demo URL first'); return; }
+      var ch=a.getAttribute('data-ch'); r.sentAt=new Date().toISOString(); r.channel=ch; r.callAfter=Date.now()+25*60000;
+      if(!r.created) r.created=today(); if(!r.next||r.next>today()) r.next=today();
+      logIt(r,'Demo '+ch+' opened to send to '+(ch==='email'?emailOf(id):phoneOf(id))); save(); setTimeout(sheet,300); return;
+    }
+    if(act==='unsend'){ r.sentAt=''; r.channel=''; r.delivery=''; r.callAfter=0; logIt(r,'Undid the sent mark'); save(); sheet(); return; }
+    if(act==='deliv'){ var v=a.getAttribute('data-v'); r.delivery=r.delivery===v?'':v; logIt(r,'Marked '+(r.delivery||'delivery cleared')); save(); sheet(); return; }
+    if(act==='tog'){ var k=a.getAttribute('data-k'); r[k]=!r[k]; logIt(r,(r[k]?'Marked ':'Unmarked ')+k); save(); sheet(); return; }
+    if(act==='qsent'){
+      var ph=a.getAttribute('data-ch')==='email'?emailOf(id):phoneOf(id);
+      if(a.classList.contains('sl-off')||!ph){ e.preventDefault(); toast('Add their '+(a.getAttribute('data-ch')==='email'?'email':'phone number')+' first'); return; }
+      r.qSentAt=new Date().toISOString(); logIt(r,'Questions opened to send by '+a.getAttribute('data-ch')); save(); setTimeout(sheet,300); return;
+    }
+    if(act==='refresh'){ sheet(); toast('Package and brief updated'); return; }
+    if(act==='qreset'){ r.qs=[]; save(); sheet(); return; }
+    if(act==='tier'){ r.tier=a.getAttribute('data-v'); save(); sheet(); return; }
+    if(act==='propose'){ r.proposed=new Date().toISOString(); logIt(r,'Proposed the '+(r.tier||'better')+' package: '+tiers(recommend(id))[r.tier||'better'].map(function(s){return SVM[s].name;}).join(', ')); save(); sheet(); toast('Marked proposed'); return; }
+    if(act==='copybrief'){ copy(briefText(id)); return; }
+    if(act==='call'){ logIt(r,'Call: dialed '+phoneOf(id)); save(); return; }
+    if(act==='nx'){ r.next=addDays(+a.getAttribute('data-d')); save(); sheet(); toast('Follow-up set for '+nd(r.next).toLowerCase()); return; }
+    if(act==='out'){
+      var o=a.getAttribute('data-v');
+      var M={int:['Interested',2,0],fu:['Needs follow-up',3,0],nr:['No response',3,0],appt:['Appointment booked',0,0],won:['Customer won',0,0],lost:['Not interested',0,0]}[o];
+      logIt(r,'Call: '+M[0]);
+      if(o==='int'){ r.interested=true; r.responded=true; r.lost=false; }
+      if(o==='won'){ r.won=true; r.lost=false; r.interested=true; r.responded=true; r.next=''; if(!r.setup||!r.monthly){ var tt=totals(tiers(recommend(id))[r.tier||'better']); if(!tt.miss){ r.setup=r.setup||String(tt.setup); r.monthly=r.monthly||String(tt.monthly); } } }
+      else if(o==='lost'){ r.lost=true; r.won=false; r.next=''; }
+      else if(o==='appt'){ r.lost=false; r.next=r.next&&r.next>today()?r.next:addDays(1); toast('Set the appointment date in Next follow-up'); }
+      else { r.lost=false; r.next=addDays(M[1]); }
+      save(); sheet(); if(o!=='appt') toast('Recorded: '+M[0]); return;
+    }
+  }
+  ov.addEventListener('click',onClick); host.addEventListener('click',onClick);
+  host.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('sl-row')){ e.preventDefault(); openSheet(e.target.getAttribute('data-id')); } });
+  function refreshLinks(){
+    var id=openId; if(!id) return; var b=BY[id], ph=phoneOf(id), em=emailOf(id), du=demoOf(id);
+    ov.querySelectorAll('[data-a="sent"],[data-a="qsent"]').forEach(function(a){
+      var email=a.getAttribute('data-ch')==='email', q=a.getAttribute('data-a')==='qsent', ok=(email?em:ph)&&(q||du);
+      a.classList.toggle('sl-off',!ok);
+      a.href=!ok?'#':(email?mailHref(em,q?'A few quick questions for '+b.name:'Free demo website for '+b.name,q?qMsg(id):demoMsg(id)):smsHref(ph,q?qMsg(id):demoMsg(id)));
+    });
+  }
+  ov.addEventListener('change',function(e){
+    var t=e.target, f=t.getAttribute('data-f'), r=openId&&R(openId); if(!r||!f) return;
+    r[f]=t.value; save(); refreshLinks();
+  });
+  ov.addEventListener('input',function(e){
+    var t=e.target, r=openId&&R(openId); if(!r) return;
+    if(t.hasAttribute('data-qa')){ r.qa[+t.getAttribute('data-qa')]=t.value; save(); }
+    else if(t.hasAttribute('data-qs')){ if(!r.qs.length) r.qs=qsOf(openId).slice(); r.qs[+t.getAttribute('data-qs')]=t.value; save(); }
+    else if(t.getAttribute('data-f')==='notes'){ r.notes=t.value; save(); }
+  });
+  host.addEventListener('input',function(e){ var t=e.target; if(t.hasAttribute('data-cat')){ var c=t.getAttribute('data-cat'); if(!S.cat[c]) S.cat[c]={}; S.cat[c][t.getAttribute('data-k')]=t.value; save(); } });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!ov.hidden) closeSheet(); });
+
+  window.mhSalesRender=render;
+  render();
 })();
 </script>
 
