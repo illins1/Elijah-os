@@ -1129,12 +1129,80 @@ showView('briefing');
   function row(b){
     var r=R(b.id), l=label(b.id);
     return '<div class="card sl-row" data-a="open" data-id="'+b.id+'" role="button" tabindex="0"><div class="card-top"><div><div class="biz-name">'+esc(b.name)+'</div><div class="niche">'+esc(b.niche)+'</div></div><div class="sl-pill '+pillCls(l)+'">'+l+'</div></div>'
-      +'<div class="c-meta">'+(r.sentAt?'Sent '+dShort(r.sentAt)+' by '+(r.channel||'text'):'Not sent')+(r.next?' · Next: '+nd(r.next):'')+(answered(r)?' · '+answered(r)+'/5 answers':'')+'</div></div>';
+      +'<div class="c-meta">Stage: '+stageOf(b.id)+' · '+(r.sentAt?'Sent '+dShort(r.sentAt)+' by '+(r.channel||'text'):'Not sent')+(r.next?' · Next: '+nd(r.next):'')+(answered(r)?' · '+answered(r)+'/5 answers':'')+'</div></div>';
+  }
+
+  /* ---------- derived pipeline stage (read-only: computed from existing records, never saved) ----------
+     New > Contacted > Demo Ready > Demo Sent > Interested > Closed > Payment Requested > Paid */
+  function payOf(id){ var o=[]; ((S.pay&&S.pay.reqs)||[]).forEach(function(d){ if(d.bid===id&&d.status!=='Cancelled') o.push(d); }); return o; }
+  function stageOf(id){
+    var r=R(id), reqs=payOf(id);
+    if(reqs.some(function(d){return d.status==='Paid';})) return 'Paid';
+    if(reqs.some(function(d){var x=pstat(d); return x==='Sent'||x==='Overdue';})) return 'Payment Requested';
+    if(r.won) return 'Closed';
+    if(r.responded||r.interested||r.viewed) return 'Interested';
+    if(r.sentAt) return 'Demo Sent';
+    if(demoOf(id)) return 'Demo Ready';
+    if(r.log.some(function(e){return /^Call:/.test(e.x);})) return 'Contacted';
+    return 'New';
+  }
+  function lastTouch(r){ var t=r.sentAt?new Date(r.sentAt).getTime():0; if(r.log.length&&r.log[0].t>t) t=r.log[0].t; return t; }
+
+  /* ---------- ranked top 3 actions (real records only; nothing is invented) ---------- */
+  function topActions(){
+    var c=[], t=today();
+    function add(id,score,kind,title,sub,rid){ c.push({id:id,score:score,kind:kind,title:title,sub:sub,rid:rid||''}); }
+    ((S.pay&&S.pay.reqs)||[]).forEach(function(d){
+      if(!BY[d.bid]) return; var st=pstat(d), tt=totalsOf(d);
+      if(st==='Overdue') add(d.bid,100+Math.min(tt.due/100,20),'pay','Collect '+amt(tt.due)+' from '+BY[d.bid].name,'Payment request overdue since '+nd(d.dueDate),d.id);
+      else if(st==='Sent') add(d.bid,60,'pay','Confirm '+amt(tt.due)+' from '+BY[d.bid].name,'Payment request sent, not marked paid yet',d.id);
+    });
+    BASE.forEach(function(b){
+      var id=b.id, r=R(id), f=flags(id), warm=!!(r.viewed||r.responded||r.interested||b.warm), live=!r.won&&!r.lost;
+      if(r.won&&!payOf(id).length) add(id,90,'newpay','Request payment from '+b.name,'Closed, no payment request yet');
+      if(f.due) add(id,80+(warm?10:0),'rec','Follow up with '+b.name,'Follow-up was due '+nd(r.next));
+      if(live&&(r.responded||r.interested)&&!r.next) add(id,70,'rec','Move '+b.name+' toward a close','Responded or interested, no next step set');
+      if(live&&r.sentAt&&!r.responded&&!r.next){
+        var days=Math.floor((Date.now()-lastTouch(r))/864e5);
+        if(days>=3) add(id,65+(warm?5:0),'rec',b.name+' has gone quiet','No contact for '+days+' days. Follow up today.');
+      }
+      if(live&&r.sentAt&&!called(r)&&Date.now()>=(r.callAfter||0)) add(id,50+(warm?10:0),'rec','Call '+b.name,'Demo sent, no call logged');
+      if(f.ready) add(id,30+(b.emergency?5:0),'rec','Send the demo to '+b.name,'Demo is ready, not sent yet');
+    });
+    c.sort(function(a,b){ return b.score-a.score; });
+    var seen={}, out=[];
+    c.forEach(function(x){ if(out.length<3&&!seen[x.id]){ seen[x.id]=1; out.push(x); } });
+    return out;
+  }
+  var tcard=null;
+  function renderTop(){
+    if(!bbox) return;
+    if(!tcard){
+      tcard=el('div','card'); var fl=bbox.querySelector('.flagship'); /* TAPSAG stays first; this sits right under it */
+      if(fl&&fl.parentNode) fl.parentNode.insertBefore(tcard,fl.nextSibling); else bbox.appendChild(tcard);
+      tcard.addEventListener('click',function(e){
+        var a=e.target.closest('[data-top]'); if(!a) return; var k=a.getAttribute('data-top'), id=a.getAttribute('data-id');
+        if(k==='pay') openPay(a.getAttribute('data-rid')); else if(k==='newpay') openPay(null,id); else openSheet(id);
+      });
+      tcard.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.hasAttribute&&e.target.hasAttribute('data-top')){ e.preventDefault(); e.target.click(); } });
+    }
+    tcard.innerHTML='';
+    tcard.appendChild(el('div','b-h','Top 3 sales actions today'));
+    var top=topActions();
+    if(!top.length){ tcard.appendChild(el('div','b-sub','Nothing urgent. Add a business or send a demo.')); return; }
+    top.forEach(function(x,i){
+      var r=el('div','b-row sl-row'); r.setAttribute('role','button'); r.tabIndex=0; r.setAttribute('data-top',x.kind); r.setAttribute('data-id',x.id); if(x.rid) r.setAttribute('data-rid',x.rid);
+      var n=el('div',null,String(i+1)); n.style.cssText='min-width:28px;height:28px;border-radius:99px;background:var(--gold);color:#1a1204;font-weight:800;display:flex;align-items:center;justify-content:center';
+      var t=el('div','b-txt'); t.appendChild(el('div',null,x.title)); t.appendChild(el('div','b-sub',x.sub));
+      r.appendChild(n); r.appendChild(t); var ch=el('span',null,'›'); ch.style.cssText='color:var(--gold);font-size:22px;font-weight:700;padding:0 4px'; r.appendChild(ch); tcard.appendChild(r);
+    });
+    tcard.appendChild(el('div','b-sub','Ranked from your saved records: payments first, then follow-ups, then calls, then demos to send. Tap to open.'));
   }
 
   /* ---------- briefing-tab card ---------- */
   function renderBrief(){
     if(!bbox) return;
+    renderTop();
     var s=stats();
     if(!bcard){ bcard=el('div','card'); bbox.appendChild(bcard); }
     bcard.innerHTML='';
