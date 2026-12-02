@@ -621,6 +621,73 @@ showView('briefing');
   build();
 })();
 
+/* ===== Brand lanes (Content tab): TAPSAG.shop, Snipe City and Mile High AI kept separate.
+   Your own production list, saved on this phone. Nothing posts from here: you publish in each app
+   (or Metricool) yourself and then mark the item Published. The Shorts Studio below is unchanged. ===== */
+(function(){
+  var host=document.getElementById('content-list'); if(!host) return;
+  var KEY='mh-brands-v1';
+  var BR=[
+    {id:'tapsag',name:'TAPSAG.shop',lane:'Scripture Shorts, gift demonstrations and social media.',types:['Scripture Short','Gift demo','Social post']},
+    {id:'snipe',name:'Snipe City',lane:'Animated entertainment and original characters.',types:['Episode','Character','Social clip']},
+    {id:'mhai',name:'Mile High AI',lane:'Client promo videos, business Reels, ads, thumbnails, banners and marketing content.',types:['Client video','Business Reel','Ad','Thumbnail','Banner','Marketing']}
+  ];
+  var ST=['Idea','In production','Ready to publish','Published'];
+  var D; try{ D=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+  if(!D||!D.items) D={cur:'tapsag',items:[]};
+  var confirmId=null;
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){} if(window.mhSalesRender) window.mhSalesRender(); }
+  function el(t,c,txt){ var e=document.createElement(t); if(c) e.className=c; if(txt!=null) e.textContent=txt; return e; }
+  var sty=document.createElement('style');
+  sty.textContent='.br-seg{display:flex;gap:6px;margin:6px 0 10px}.br-seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--card-border);background:transparent;color:var(--muted);font-weight:700;font-size:12px;padding:4px}.br-seg button.on{border-color:var(--gold);color:var(--gold)}'
+   +'.br-st{display:flex;gap:4px;margin-top:8px}.br-st button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--card-border);background:transparent;color:var(--muted);font-size:11px;font-weight:700;padding:2px}.br-st button.on{border-color:var(--gold);color:var(--gold)}.br-st button.past{border-color:var(--green);color:var(--green)}'
+   +'.br-add{display:flex;flex-direction:column;gap:8px;margin:10px 0}.br-add select,.br-add input{min-height:44px;border-radius:10px;border:1px solid var(--card-border);background:transparent;color:inherit;padding:0 12px;font-size:16px}.br-add button,.br-x{min-height:44px;border-radius:10px;border:1px solid var(--gold-dim);background:transparent;color:var(--gold);font-weight:700}.br-x{padding:0 12px;font-size:12px;color:var(--muted);border-color:var(--card-border)}';
+  document.head.appendChild(sty);
+  var card=el('div','card'); card.id='brand-lanes'; host.insertBefore(card,host.firstChild);
+  function studioPosted(){ var n=0; try{ var d=JSON.parse(localStorage.getItem('mh-studio-v1')); if(d&&d.st) Object.keys(d.st).forEach(function(k){ if(d.st[k]===4) n++; }); }catch(e){} return n; }
+  function draw(){
+    var b=BR.filter(function(x){return x.id===D.cur;})[0]||BR[0];
+    card.innerHTML=''; card.appendChild(el('div','b-h','Brand lanes'));
+    var seg=el('div','br-seg'); BR.forEach(function(x){ var n=D.items.filter(function(i){return i.brand===x.id&&i.st===2;}).length; var bt=el('button',x.id===b.id?'on':'',x.name+(n?' ('+n+')':'')); bt.type='button'; bt.setAttribute('data-brand-pick',x.id); seg.appendChild(bt); });
+    card.appendChild(seg);
+    card.appendChild(el('div','b-sub',b.lane));
+    if(b.id==='tapsag') card.appendChild(el('div','b-sub','Shorts Studio below: '+studioPosted()+' of 6 posted.'));
+    var form=el('div','br-add'); var sel=el('select'); sel.setAttribute('data-br','type'); b.types.forEach(function(t){ var o=el('option',null,t); o.value=t; sel.appendChild(o); });
+    var inp=el('input'); inp.setAttribute('data-br','title'); inp.maxLength=80; inp.placeholder=b.id==='mhai'?'Client and what it is (e.g. Old School PDR hail Reel)':'What is it?';
+    var add=el('button',null,'Add to '+b.name); add.type='button'; add.setAttribute('data-br-add','1');
+    form.appendChild(sel); form.appendChild(inp); form.appendChild(add); card.appendChild(form);
+    var items=D.items.filter(function(i){return i.brand===b.id;});
+    if(!items.length) card.appendChild(el('div','b-sub','Nothing here yet. Add what you are making.'));
+    items.forEach(function(it){
+      var row=el('div'); row.style.cssText='border-top:1px solid var(--card-border);padding:10px 0';
+      var top=el('div','b-row'); top.style.border='none'; var tx=el('div','b-txt'); tx.appendChild(el('div',null,it.title)); tx.appendChild(el('div','b-sub',it.type+' · '+ST[it.st]));
+      var rm=el('button','br-x','Remove'); rm.type='button'; rm.setAttribute('data-br-rm',it.id); top.appendChild(tx); top.appendChild(rm); row.appendChild(top);
+      var steps=el('div','br-st');
+      ST.forEach(function(s,k){
+        var label=(k===3&&confirmId===it.id)?'Tap again: I posted it':s;
+        var sb=el('button',k===it.st?'on':(k<it.st?'past':''),label); sb.type='button'; sb.setAttribute('data-br-st',it.id); sb.setAttribute('data-k',k); steps.appendChild(sb);
+      });
+      row.appendChild(steps); card.appendChild(row);
+    });
+    card.appendChild(el('div','b-sub','Posting happens in each app or in Metricool, after your approval. Live Metricool numbers are not connected here.'));
+    var mc=el('a','b-go','Open Metricool'); mc.href='https://app.metricool.com/'; mc.target='_blank'; mc.rel='noopener'; card.appendChild(mc);
+  }
+  card.addEventListener('click',function(e){
+    var p=e.target.closest('[data-brand-pick]'); if(p){ D.cur=p.getAttribute('data-brand-pick'); confirmId=null; save(); draw(); return; }
+    if(e.target.closest('[data-br-add]')){
+      var t=card.querySelector('[data-br=title]').value.trim(), ty=card.querySelector('[data-br=type]').value; if(!t) return;
+      D.items.unshift({id:'b'+Date.now().toString(36),brand:D.cur,type:ty,title:t,st:0}); save(); draw(); return;
+    }
+    var rm=e.target.closest('[data-br-rm]'); if(rm){ var id=rm.getAttribute('data-br-rm'); if(confirmId!=='rm'+id){ confirmId='rm'+id; rm.textContent='Tap again to remove'; return; } D.items=D.items.filter(function(i){return i.id!==id;}); confirmId=null; save(); draw(); return; }
+    var sb=e.target.closest('[data-br-st]'); if(sb){
+      var iid=sb.getAttribute('data-br-st'), k=+sb.getAttribute('data-k'), it=D.items.filter(function(i){return i.id===iid;})[0]; if(!it) return;
+      if(k===3&&it.st!==3){ if(confirmId!==iid){ confirmId=iid; draw(); return; } }
+      confirmId=null; it.st=(it.st===k&&k>0)?k-1:k; save(); draw();
+    }
+  });
+  draw();
+})();
+
 /* ===== Watchlist: a holding area for things worth remembering but not yet worth doing.
    Saved on this phone (localStorage). Promote to Task adds a line to today's "Do first today" list. ===== */
 (function(){
@@ -1149,8 +1216,8 @@ showView('briefing');
   function lastTouch(r){ var t=r.sentAt?new Date(r.sentAt).getTime():0; if(r.log.length&&r.log[0].t>t) t=r.log[0].t; return t; }
 
   /* ---------- ranked top 3 actions (real records only; nothing is invented) ---------- */
-  function topActions(){
-    var c=[], t=today();
+  function topActions(n){
+    var c=[], t=today(); n=n||3;
     function add(id,score,kind,title,sub,rid){ c.push({id:id,score:score,kind:kind,title:title,sub:sub,rid:rid||''}); }
     ((S.pay&&S.pay.reqs)||[]).forEach(function(d){
       if(!BY[d.bid]) return; var st=pstat(d), tt=totalsOf(d);
@@ -1171,7 +1238,7 @@ showView('briefing');
     });
     c.sort(function(a,b){ return b.score-a.score; });
     var seen={}, out=[];
-    c.forEach(function(x){ if(out.length<3&&!seen[x.id]){ seen[x.id]=1; out.push(x); } });
+    c.forEach(function(x){ if(out.length<n&&!seen[x.id]){ seen[x.id]=1; out.push(x); } });
     return out;
   }
   var tcard=null;
@@ -1199,10 +1266,132 @@ showView('briefing');
     tcard.appendChild(el('div','b-sub','Ranked from your saved records: payments first, then follow-ups, then calls, then demos to send. Tap to open.'));
   }
 
+  /* ---------- content numbers (read from the Content tab's saved lists; this tab never writes them) ---------- */
+  var BRN={tapsag:'TAPSAG.shop',snipe:'Snipe City',mhai:'Mile High AI'};
+  function brandItems(){ try{ var d=JSON.parse(localStorage.getItem('mh-brands-v1')); return (d&&d.items)||[]; }catch(e){ return []; } }
+  function studioCounts(){ var o={posted:0,edited:0}; try{ var d=JSON.parse(localStorage.getItem('mh-studio-v1')); if(d&&d.st) Object.keys(d.st).forEach(function(k){ if(d.st[k]===4) o.posted++; else if(d.st[k]===3) o.edited++; }); }catch(e){} return o; }
+  function contentReady(){ return brandItems().filter(function(x){return x.st===2;}).length+studioCounts().edited; }
+
+  /* ---------- "Since your last briefing": compares stages and money with the snapshot from your previous visit ---------- */
+  var SNAPK='mh-snap-v1', snapDone=false, snapPrev=null, scard=null;
+  function snapNow(){ var ps=pstats(), s={t:Date.now(),stages:{},pay:ps.await,paid:ps.paid,ready:contentReady()}; BASE.forEach(function(b){ s.stages[b.id]=stageOf(b.id); }); return s; }
+  function rotateSnap(){
+    if(snapDone) return; snapDone=true;
+    var d=null; try{ d=JSON.parse(localStorage.getItem(SNAPK)||'null'); }catch(e){}
+    var cur=snapNow(), prev=null;
+    if(d&&d.cur){ if(Date.now()-d.cur.t>6*36e5){ prev=d.cur; } else { prev=d.prev||null; cur=d.cur; } }
+    snapPrev=prev; try{ localStorage.setItem(SNAPK,JSON.stringify({prev:prev,cur:cur})); }catch(e){}
+  }
+  function renderSince(){
+    if(!bbox||!tcard) return; rotateSnap();
+    if(!scard){
+      scard=el('div','card'); tcard.parentNode.insertBefore(scard,tcard.nextSibling);
+      scard.addEventListener('click',function(e){ if(e.target.closest('[data-since="content"]')) showView('content'); });
+    }
+    scard.innerHTML=''; scard.appendChild(el('div','b-h','Since your last briefing'));
+    var cur=snapNow(), p=snapPrev, lines=[];
+    if(!p){ lines.push('First briefing saved on this phone. Changes will show here next time you open it.'); }
+    else {
+      BASE.forEach(function(b){ var a=p.stages[b.id], c=cur.stages[b.id]; if(a&&a!==c) lines.push(b.name+': '+a+' → '+c); });
+      if(cur.paid>p.paid) lines.push('Collected '+amt(cur.paid-p.paid)+' more');
+      if(cur.pay!==p.pay) lines.push('Payments awaiting: '+amt(p.pay)+' → '+amt(cur.pay));
+      if(cur.ready!==p.ready) lines.push('Content ready to publish: '+p.ready+' → '+cur.ready);
+      if(!lines.length) lines.push('No changes since '+tShort(p.t)+'.');
+      else scard.appendChild(el('div','b-sub','Compared with '+tShort(p.t)));
+    }
+    lines.slice(0,6).forEach(function(x){ var r=el('div','b-row'); r.appendChild(el('div','b-txt',x)); scard.appendChild(r); });
+    if(lines.length>6) scard.appendChild(el('div','b-sub','and '+(lines.length-6)+' more'));
+    var cr=el('div','b-row sl-row'); cr.setAttribute('role','button'); cr.tabIndex=0; cr.setAttribute('data-since','content');
+    var ct=el('div','b-txt'); ct.appendChild(el('div',null,'Content ready to publish: '+cur.ready)); ct.appendChild(el('div','b-sub','Tap to open the Content tab')); cr.appendChild(ct);
+    var ch=el('span',null,'›'); ch.style.cssText='color:var(--gold);font-size:22px;font-weight:700;padding:0 4px'; cr.appendChild(ch); scard.appendChild(cr);
+  }
+
+  /* ---------- Ask box: answers from saved records with fixed rules. It is not an AI chat, so it cannot invent anything. ---------- */
+  var ASKQ=[['Who should I contact today?','contact'],['Who hasn\'t responded to my demo?','noresp'],['Which businesses need websites?','sites'],['What follow-ups are overdue?','overdue'],['What money is expected?','money'],['What content needs publishing?','content'],['What should I work on next?','next']];
+  function intentOf(q){
+    q=q.toLowerCase();
+    if(/money|paid|payment|owe|revenue|income|expect/.test(q)) return 'money';
+    if(/respon|repl|hear back|heard|hasn.?t/.test(q)) return 'noresp';
+    if(/website|site/.test(q)) return 'sites';
+    if(/overdue|follow/.test(q)) return 'overdue';
+    if(/content|publish|post|short|reel/.test(q)) return 'content';
+    if(/next|work on|priorit|focus/.test(q)) return 'next';
+    if(/contact|call|who|reach/.test(q)) return 'contact';
+    return '';
+  }
+  function answer(k){
+    var o=[], t=today();
+    function L(x,id){ o.push({t:x,id:id||''}); }
+    function acts(n){ var a=topActions(n); if(!a.length) L('Nothing is waiting on you right now.'); a.forEach(function(x){ L(x.title+' — '+x.sub,x.id); }); }
+    if(k==='contact'){ acts(5); }
+    else if(k==='next'){ acts(3); }
+    else if(k==='noresp'){
+      var rows=BASE.filter(function(b){ var r=R(b.id); return r.sentAt&&!r.responded&&!r.won&&!r.lost; }).sort(function(a,b){ return new Date(R(a.id).sentAt)-new Date(R(b.id).sentAt); });
+      if(!rows.length) L('No sent demos are waiting for a reply.');
+      rows.forEach(function(b){ var d=Math.floor((Date.now()-new Date(R(b.id).sentAt).getTime())/864e5); L(b.name+' — sent '+dShort(R(b.id).sentAt)+' ('+d+' day'+(d===1?'':'s')+' ago)',b.id); });
+    }
+    else if(k==='sites'){
+      var no=BASE.filter(function(b){ return !demoOf(b.id); });
+      if(no.length) no.forEach(function(b){ L(b.name+' — no demo website built yet',b.id); });
+      else L('Every business in your pipeline already has a demo website built.');
+      var rdy=BASE.filter(function(b){ return flags(b.id).ready; });
+      if(rdy.length) L(rdy.length+' demo'+(rdy.length===1?'':'s')+' built but not sent yet.');
+      L('New businesses are not found automatically. Google Maps discovery is not connected.');
+    }
+    else if(k==='overdue'){
+      BASE.filter(function(b){ return flags(b.id).due; }).forEach(function(b){ L(b.name+' — follow-up was due '+nd(R(b.id).next),b.id); });
+      ((S.pay&&S.pay.reqs)||[]).forEach(function(d){ if(BY[d.bid]&&pstat(d)==='Overdue') L(BY[d.bid].name+' — payment of '+amt(totalsOf(d).due)+' overdue since '+nd(d.dueDate),d.bid); });
+      if(!o.length) L('No follow-ups or payments are overdue.');
+    }
+    else if(k==='money'){
+      var ps=pstats(), over=0; ((S.pay&&S.pay.reqs)||[]).forEach(function(d){ if(pstat(d)==='Overdue') over+=totalsOf(d).due; });
+      L('Awaiting payment: '+amt(ps.await)+' across '+ps.awaitN+' request'+(ps.awaitN===1?'':'s')+(over?' ('+amt(over)+' overdue)':''));
+      L('Collected so far: '+amt(ps.paid)+(ps.mrr?' · Monthly paid: '+amt(ps.mrr):''));
+      BASE.filter(function(b){ return R(b.id).won&&!payOf(b.id).length; }).forEach(function(b){ L(b.name+' — closed, no payment request created yet',b.id); });
+    }
+    else if(k==='content'){
+      brandItems().filter(function(x){return x.st===2;}).forEach(function(x){ L((BRN[x.brand]||'Brand')+': '+x.title+' — ready to publish'); });
+      var sc=studioCounts(); if(sc.edited) L(sc.edited+' TAPSAG Short'+(sc.edited===1?' is':'s are')+' edited and ready to post.');
+      var prod=brandItems().filter(function(x){return x.st===1;}).length; if(prod) L(prod+' item'+(prod===1?' is':'s are')+' in production.');
+      if(!o.length) L('Nothing is marked ready to publish. Mark items Ready in the Content tab.');
+    }
+    return o;
+  }
+  var acard=null;
+  function renderAsk(){
+    if(!bbox||!scard) return;
+    if(!acard){
+      acard=el('div','card'); scard.parentNode.insertBefore(acard,scard.nextSibling);
+      var h=el('div','b-h','Ask your Command Center'); acard.appendChild(h);
+      var chips=el('div'); chips.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px';
+      ASKQ.forEach(function(q){ var b=el('button','filter',q[0]); b.type='button'; b.setAttribute('data-ask',q[1]); b.style.cssText='min-height:44px;padding:8px 14px;text-align:left'; chips.appendChild(b); });
+      acard.appendChild(chips);
+      var form=el('div','b-add'); var inp=el('input'); inp.placeholder='Or type a question'; inp.maxLength=120; inp.setAttribute('data-askin','1');
+      var go=el('button',null,'Ask'); go.type='button'; go.setAttribute('data-askgo','1'); form.appendChild(inp); form.appendChild(go); acard.appendChild(form);
+      var out=el('div'); out.id='ask-out'; out.style.marginTop='10px'; acard.appendChild(out);
+      acard.appendChild(el('div','b-sub','Answers come only from what is saved in this app. Nothing is sent or changed.'));
+      function show(k){
+        out.innerHTML='';
+        if(!k){ out.appendChild(el('div','b-sub','I can answer the seven questions above. Tap one.')); return; }
+        answer(k).forEach(function(x){
+          var r=el('div','b-row'+(x.id?' sl-row':'')); r.appendChild(el('div','b-txt',x.t));
+          if(x.id){ r.setAttribute('role','button'); r.tabIndex=0; r.setAttribute('data-askopen',x.id); var ch=el('span',null,'›'); ch.style.cssText='color:var(--gold);font-size:22px;font-weight:700;padding:0 4px'; r.appendChild(ch); }
+          out.appendChild(r);
+        });
+      }
+      acard.addEventListener('click',function(e){
+        var c=e.target.closest('[data-ask]'); if(c){ show(c.getAttribute('data-ask')); return; }
+        if(e.target.closest('[data-askgo]')){ show(intentOf(inp.value)); return; }
+        var o=e.target.closest('[data-askopen]'); if(o) openSheet(o.getAttribute('data-askopen'));
+      });
+      inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); show(intentOf(inp.value)); } });
+    }
+  }
+
   /* ---------- briefing-tab card ---------- */
   function renderBrief(){
     if(!bbox) return;
-    renderTop();
+    renderTop(); renderSince(); renderAsk();
     var s=stats();
     if(!bcard){ bcard=el('div','card'); bbox.appendChild(bcard); }
     bcard.innerHTML='';
