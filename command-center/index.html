@@ -474,6 +474,9 @@ renderWarm();
       if(item.detail) c.appendChild(node('div','niche',item.detail));
       var meta=[item.who ? 'Who: '+item.who : '', item.updated ? 'Updated: '+new Date(item.updated).toLocaleString() : ''].filter(Boolean).join(' · ');
       if(meta) c.appendChild(node('div','b-sub',meta));
+      if(typeof item.url==='string' && item.url.indexOf('https://')===0){
+        var go=node('a','b-go',item.linkLabel || 'Open'); go.href=item.url; go.target='_blank'; go.rel='noopener'; c.appendChild(go);
+      }
       target.appendChild(c);
     });
     if(!Array.isArray(data.cards) || !data.cards.length) target.appendChild(node('div','b-sub','No shared cards yet.'));

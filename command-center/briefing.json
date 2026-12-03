@@ -1,7 +1,15 @@
 {
-  "updated": "2026-12-01T09:30:00-07:00",
-  "priority": "TAPSAG first: video gift test, Stripe test, first Short. Mile High AI: text demos in the morning, call in the afternoon.",
+  "updated": "2026-12-03T16:20:00-07:00",
+  "priority": "TAPSAG first: film 3-5 short videos and get Metricool publishing (Free plan). Mile High AI: text demos in the morning, call in the afternoon.",
   "cards": [
+    {
+      "title": "TAPSAG social launch (Metricool)",
+      "status": "doing",
+      "who": "Elijah",
+      "detail": "Film (15-30 sec) > Drive > Caption (OJ) > Approve (Elijah) > Schedule > Publish. Nothing publishes without your approval. First: rename TikTok to tapsagshop and reconnect it, and confirm the YouTube channel. Free plan: 20 posts a month, each network counts.",
+      "url": "https://app.metricool.com/",
+      "linkLabel": "Open Metricool"
+    },
     {
       "title": "Resend DNS",
       "status": "done",
