@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T16:20:00-07:00",
+  "updated": "2026-12-05T07:40:00-07:00",
   "priority": "TAPSAG first: film 3-5 short videos and get Metricool publishing (Free plan). Mile High AI: text demos in the morning, call in the afternoon.",
   "cards": [
     {
@@ -8,55 +8,64 @@
       "who": "Elijah",
       "detail": "Film (15-30 sec) > Drive > Caption (OJ) > Approve (Elijah) > Schedule > Publish. Nothing publishes without your approval. First: rename TikTok to tapsagshop and reconnect it, and confirm the YouTube channel. Free plan: 20 posts a month, each network counts.",
       "url": "https://app.metricool.com/",
-      "linkLabel": "Open Metricool"
+      "linkLabel": "Open Metricool",
+      "updated": "2026-12-03T16:20:00-07:00"
     },
     {
       "title": "Resend DNS",
       "status": "done",
       "detail": "tapsag.shop is verified in Resend. Production sender is TAPSAG <hello@tapsag.shop>. Email photo gift test passed.",
-      "who": "Elijah"
+      "who": "Elijah",
+      "updated": "2026-12-03T16:20:00-07:00"
     },
     {
       "title": "Video gift test",
       "status": "todo",
       "detail": "Send a real test gift with a 20-second video, Scripture and note. Check the review screen and the recipient link.",
-      "who": "Elijah"
+      "who": "Elijah",
+      "updated": "2026-12-03T16:20:00-07:00"
     },
     {
       "title": "Stripe end-to-end test",
       "status": "todo",
       "detail": "Run one real test through checkout and save-gift before the public launch.",
-      "who": "Elijah"
+      "who": "Elijah",
+      "updated": "2026-12-03T16:20:00-07:00"
     },
     {
       "title": "Image moderation key",
       "status": "todo",
       "detail": "Set OPENAI_API_KEY in Netlify so inappropriate images are blocked before launch.",
-      "who": "Elijah"
+      "who": "Elijah",
+      "updated": "2026-12-03T16:20:00-07:00"
     },
     {
       "title": "First TAPSAG Short",
       "status": "todo",
       "detail": "Branding comes first: same logo, bio and tapsag.shop link on Instagram and YouTube. Then record the screen-recording Short (Content tab, #6) and post it.",
-      "who": "Elijah"
+      "who": "Elijah",
+      "updated": "2026-12-03T16:20:00-07:00"
     },
     {
       "title": "Brand kit",
       "status": "done",
-      "detail": "Avatar, banner, bios, and 8 Shorts are ready.",
-      "who": "Claude"
+      "detail": "Avatar, banner and bios reported ready. The Content tab holds 6 Shorts scripts. An earlier brand kit listed 8; those files are not stored in this app.",
+      "who": "Claude",
+      "updated": "2026-12-05T07:40:00-07:00"
     },
     {
       "title": "SMS via Twilio",
       "status": "blocked",
       "detail": "Keep SMS labeled Coming Soon until Twilio is verified and the end-to-end test passes.",
-      "who": "Elijah"
+      "who": "Elijah",
+      "updated": "2026-12-03T16:20:00-07:00"
     },
     {
       "title": "Mile High AI pipeline",
       "status": "doing",
       "detail": "Pipeline tab: text the demo mid-morning, call the owner 20-30 minutes later or in the afternoon, log the result and next follow-up.",
-      "who": "Elijah"
+      "who": "Elijah",
+      "updated": "2026-12-03T16:20:00-07:00"
     },
     {
       "title": "Real Estate Investment Desk",
@@ -64,7 +73,8 @@
       "who": "Elijah",
       "detail": "Data checked 12/5. Next: call DPC leasing (303-796-8288) about a cart or pop-up spot at Englewood CityCenter. 340 W Hampden lease listing needs verification.",
       "url": "https://illins1.github.io/Elijah-os/command-center/real-estate/",
-      "linkLabel": "Open Desk"
+      "linkLabel": "Open Desk",
+      "updated": "2026-12-05T07:00:00-07:00"
     }
   ]
 }

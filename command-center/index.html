@@ -204,7 +204,6 @@
   .w-toast{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(150px + env(safe-area-inset-bottom)); background:#0c0e13; color:var(--text); border:1px solid var(--gold-dim); border-radius:12px; padding:10px 16px; font-size:13px; font-weight:600; z-index:70; display:none; max-width:90%; text-align:center; }
   .w-backup{ margin:16px 0 8px; font-size:12px; color:var(--muted); }
   .w-backup summary{ min-height:44px; display:flex; align-items:center; font-weight:600; }
-  .flag-mc .flag-txt span{ display:none; }
 </style>
 </head>
 <body>
@@ -223,7 +222,7 @@
 
 <a class="flag flag-mc" href="https://app.metricool.com/" target="_blank" rel="noopener">
   <span class="flag-star">📣</span>
-  <span class="flag-txt"><b>METRICOOL — SOCIAL MEDIA CONTROL ROOM</b><span>Manage TAPSAG social accounts, schedule posts, organize content, and review performance.</span></span>
+  <span class="flag-txt"><b>METRICOOL — SOCIAL MEDIA CONTROL ROOM</b><span>Opens Metricool. Its numbers are not connected to this app.</span></span>
   <span class="flag-go">Open ›</span>
 </a>
 
@@ -250,10 +249,12 @@
 <div class="list" id="sales-list" style="display:none;"></div>
 
 <nav>
-  <a href="#" class="active" data-view="briefing">Today</a>
-  <a href="#" data-view="pipeline">Money</a>
-  <a href="#" data-view="content">Create</a>
-  <a href="#" data-view="watch">Opportunities</a>
+  <a href="#" class="active" data-view="briefing">Briefing</a>
+  <a href="#" data-view="pipeline">Pipeline</a>
+  <a href="#" data-view="sales">Sales</a>
+  <a href="#" data-view="warm">Warm Leads</a>
+  <a href="#" data-view="content">Content</a>
+  <a href="#" data-view="watch">Watch</a>
 </nav>
 
 <script>
@@ -333,9 +334,8 @@ document.querySelectorAll('.filter').forEach(f => {
 });
 
 function showView(view){
-  var GROUP = {briefing:'briefing',pipeline:'pipeline',sales:'pipeline',warm:'pipeline',content:'content',watch:'watch'};
-  document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('active', x.dataset.view === GROUP[view]));
-  var SUB = {pipeline:[['pipeline','Pipeline'],['sales','Sales'],['warm','Warm Leads']], watch:[['watch','Watch'],['./real-estate/','Real Estate'],['./street-market/','Street Market']]}[GROUP[view]];
+  document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('active', x.dataset.view === view));
+  var SUB = view === 'watch' ? [['watch','Watchlist'],['./real-estate/','Real Estate'],['./street-market/','Street Market']] : null;
   var sn = document.getElementById('subnav');
   sn.style.display = SUB ? 'flex' : 'none';
   sn.innerHTML = (SUB||[]).map(function(i){ var link=i[0].charAt(0)==='.'; return '<a class="filter'+(i[0]===view?' active':'')+'" style="display:flex;align-items:center;min-height:44px;text-decoration:none" href="'+(link?i[0]:'#')+'"'+(link?'':' data-sub="'+i[0]+'"')+'>'+i[1]+'</a>'; }).join('');
@@ -430,12 +430,12 @@ renderWarm();
     var s=el('div','stat'); s.appendChild(el('div','n',String(x[0]))); s.appendChild(el('div','l',x[1])); g.appendChild(s);
   });
   c3.appendChild(g);
-  c3.appendChild(el('div','b-sub','Contacted: 0 recorded. Replies and deals are not tracked here yet.'));
+  c3.appendChild(el('div','b-sub','Replies, deals and payments are recorded by hand in Sales.'));
 
   /* 4. Tapsag status. Hand-set and dated; only the site check is live. */
   var c4 = card("Tapsag.shop");
   var siteRow = row('Website','Checking…','b-off','…'); c4.appendChild(siteRow);
-  c4.appendChild(row('Email delivery','Verify tapsag.shop domain in Resend before customer delivery','b-wait','Verify Resend'));
+  c4.appendChild(row('Email delivery','Resend domain verified and photo gift test passed (set by hand, Nov 29)','b-ok','Verified'));
   c4.appendChild(row('SMS Text','Locked as Coming Soon on Nov 24 while Twilio is finished','b-wait','Coming Soon'));
   c4.appendChild(row('Stripe checkout','Not tested end to end','b-wait','Untested'));
   c4.appendChild(row('Background lock','Needs OWNER_KEY set in Netlify','b-wait','Set key'));
@@ -452,7 +452,7 @@ renderWarm();
   var c5 = card("Not connected yet");
   c5.appendChild(row('Fiverr / Upwork / LinkedIn requests','No feed connected','b-off','Empty'));
   c5.appendChild(row('Google Maps business discovery','No feed connected','b-off','Empty'));
-  c5.appendChild(row('Revenue and customers','None recorded','b-off','Empty'));
+  var d5=el('details'); var s5=el('summary','b-sub','Show feeds'); s5.style.cssText='min-height:44px;display:flex;align-items:center'; d5.appendChild(s5); while(c5.children.length>1) d5.appendChild(c5.children[1]); c5.appendChild(d5);
 
   box.appendChild(el('div','b-note','Real data only. Pipeline numbers come from this app’s records. Tapsag statuses are set by hand and change when you tell Claude something changed. Your checklist is saved on this phone, one list per day.'));
 })();
@@ -677,11 +677,34 @@ showView('briefing');
         var label=(k===3&&confirmId===it.id)?'Tap again: I posted it':s;
         var sb=el('button',k===it.st?'on':(k<it.st?'past':''),label); sb.type='button'; sb.setAttribute('data-br-st',it.id); sb.setAttribute('data-k',k); steps.appendChild(sb);
       });
-      row.appendChild(steps); card.appendChild(row);
+      row.appendChild(steps);
+      if(it.st>=2){
+        var ok=el('label'); ok.style.cssText='display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px';
+        var cb=el('input'); cb.type='checkbox'; cb.checked=!!it.ok; cb.setAttribute('data-br-ok',it.id); cb.style.cssText='width:22px;height:22px'; ok.appendChild(cb); ok.appendChild(el('span',null,'Approved by Elijah')); row.appendChild(ok);
+        var dl=el('label','b-sub','Scheduled for (you schedule it in Metricool)'); var dt=el('input'); dt.type='date'; dt.value=it.date||''; dt.setAttribute('data-br-date',it.id); dt.style.cssText='display:block;width:100%;min-height:44px;font-size:16px;background:#12151c;color:var(--text);border:1px solid var(--card-border);border-radius:10px;padding:0 10px'; dl.appendChild(dt); row.appendChild(dl);
+      }
+      card.appendChild(row);
     });
     card.appendChild(el('div','b-sub','Posting happens in each app or in Metricool, after your approval. Live Metricool numbers are not connected here.'));
     var mc=el('a','b-go','Open Metricool'); mc.href='https://app.metricool.com/'; mc.target='_blank'; mc.rel='noopener'; card.appendChild(mc);
   }
+  card.addEventListener('change',function(e){
+    var t=e.target, id=t.getAttribute('data-br-ok')||t.getAttribute('data-br-date'); if(!id) return;
+    var it=D.items.filter(function(i){return i.id===id;})[0]; if(!it) return;
+    if(t.hasAttribute('data-br-ok')) it.ok=t.checked; else it.date=t.value; save();
+  });
+  /* Brand asset links, pasted by hand and saved on this phone */
+  var assets=el('div','card'); host.insertBefore(assets,card.nextSibling);
+  var AK='mh-assets-v1', A={}; try{ A=JSON.parse(localStorage.getItem(AK)||'{}')||{}; }catch(e){}
+  assets.appendChild(el('div','b-h','TAPSAG brand assets'));
+  assets.appendChild(el('div','b-sub','Paste a Drive or Canva link for each. The files are not stored in this app.'));
+  [['avatar','Profile picture'],['banner','Banner'],['thumbs','Thumbnails'],['clips','Finished Shorts']].forEach(function(f){
+    var l=el('label','b-sub',f[1]); var i=el('input'); i.type='url'; i.value=A[f[0]]||''; i.placeholder='https://'; i.style.cssText='display:block;width:100%;min-height:44px;font-size:16px;background:#12151c;color:var(--text);border:1px solid var(--card-border);border-radius:10px;padding:0 10px';
+    var go=el('a','b-go','Open '+f[1].toLowerCase()); go.target='_blank'; go.rel='noopener';
+    function sync(){ var ok=/^https:\/\//.test(i.value.trim()); go.style.display=ok?'':'none'; if(ok) go.href=i.value.trim(); }
+    i.addEventListener('input',function(){ A[f[0]]=i.value.trim(); try{ localStorage.setItem(AK,JSON.stringify(A)); }catch(e){} sync(); });
+    l.appendChild(i); assets.appendChild(l); assets.appendChild(go); sync();
+  });
   card.addEventListener('click',function(e){
     var p=e.target.closest('[data-brand-pick]'); if(p){ D.cur=p.getAttribute('data-brand-pick'); confirmId=null; save(); draw(); return; }
     if(e.target.closest('[data-br-add]')){
