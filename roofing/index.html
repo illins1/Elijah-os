@@ -20,13 +20,19 @@ input{font:inherit;min-height:52px;border-radius:10px;border:1px solid rgba(128,
 ul,ol{list-style:none;display:flex;flex-direction:column;gap:10px}
 li{background:var(--card);border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:14px 16px;font-weight:600}
 .small{font-size:13px;opacity:.75}
+.msg{max-width:85%;padding:11px 14px;border-radius:16px;font-size:15px}
+.bot{align-self:flex-start;background:var(--bg);border:1px solid rgba(128,128,128,.35);border-bottom-left-radius:4px}
+.me{align-self:flex-end;background:var(--acc);color:var(--ink);border-bottom-right-radius:4px}
+.see{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--text);font-weight:800;margin-top:8px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid rgba(128,128,128,.35);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;max-width:430px;margin:auto}
 </style></head><body>
 <div class="ribbon">PREVIEW by Mile High AI · not live yet</div>
 <main>
 <header><div class="kick">Roofing</div><h1>Storm damage on your roof?</h1><div class="kick">[Roofing Company Name]</div>
-<p style="margin-top:18px"><span class="offer" data-offer>Free roof inspection</span></p><p class="small">Example offer</p>
+<p style="margin-top:18px"><span class="offer" data-offer>Free roof inspection</span></p><p class="small">Example offer</p><a class="see" href="#ai">See: never miss a call ↓</a>
 <form id="lead"><h2>Claim your offer</h2><input aria-label="Your name" placeholder="Your name" autocomplete="name"><input aria-label="Phone" type="tel" placeholder="Phone number" autocomplete="tel"><input aria-label="Email (optional)" type="email" placeholder="Email (optional)" autocomplete="email"><button class="btn">Send my request</button><p id="done" class="small" role="status">Preview form. Nothing is sent or saved yet.</p></form></header>
+<section id="ai"><h2>Never miss a call</h2><p>See how an AI text assistant could answer when you can't pick up.</p>
+<div class="box chat"><p class="small">Example conversation · not live</p><p class="msg bot">Sorry we missed your call. This is the assistant for [Roofing Company Name]. How can we help?</p><p class="msg me">The storm hit my roof. Can someone look at it?</p><p class="msg bot">I can pass that to the team. What is your name, and when is a good time to call you back?</p><p class="msg me">Alex. This afternoon works.</p><p class="msg bot">Thanks, Alex. I'll note that you'd like a call this afternoon.</p><p class="small">Owner gets: Alex · call back this afternoon</p></div></section>
 
 <section><h2>How it works</h2><ol><li>1. Send your name and number, or call.</li><li>2. Talk through what you need.</li><li>3. Pick a time that works.</li></ol></section>
 <section><h2>Owners: try your offer</h2><div class="box"><input id="mine" maxlength="60" aria-label="Your offer" placeholder="Type your own offer"><p class="small">Changes this preview on your screen only.</p></div></section>
