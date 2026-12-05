@@ -452,6 +452,10 @@ renderWarm();
   c4.classList.add('flagship');
   box.insertBefore(c4, c1); /* Tapsag.shop is always the first card */
 
+  var cn = card("Automation plan");
+  cn.appendChild(el('div','b-sub','Outreach, follow-up, warm leads and A/B test. Waiting for your approval.'));
+  var gn = el('a','b-go','Read Notes for Elijah'); gn.href='./notes-for-elijah.html'; cn.appendChild(gn);
+
   /* 5. Not connected yet (shown honestly, no made-up numbers) */
   var c5 = card("Not connected yet");
   c5.appendChild(row('Fiverr / Upwork / LinkedIn requests','No feed connected','b-off','Empty'));
