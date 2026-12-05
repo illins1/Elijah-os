@@ -57,6 +57,14 @@
       "status": "doing",
       "detail": "Pipeline tab: text the demo mid-morning, call the owner 20-30 minutes later or in the afternoon, log the result and next follow-up.",
       "who": "Elijah"
+    },
+    {
+      "title": "Real Estate Investment Desk",
+      "status": "todo",
+      "who": "Elijah",
+      "detail": "Data checked 12/5. Next: call DPC leasing (303-796-8288) about a cart or pop-up spot at Englewood CityCenter. 340 W Hampden lease listing needs verification.",
+      "url": "https://illins1.github.io/Elijah-os/command-center/real-estate/",
+      "linkLabel": "Open Desk"
     }
   ]
 }

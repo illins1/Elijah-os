@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111318">
+<title>Real Estate Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111318;--card:#1B1E26;--line:#2A2E38;--gold:#F2A93B;--sky:#4FA8D8;--text:#EDEEF2;--muted:#9BA0AA;--green:#4CAF6D;--red:#E3584B;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:430px;background:var(--bg);color:var(--text);font:400 15px/1.5 'Inter',system-ui,sans-serif;padding-bottom:96px;min-height:100vh}
+header{padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+header a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);text-decoration:none;font-weight:700}
+h1,h2,.big{font-family:'Barlow Condensed',sans-serif;margin:0;line-height:1.15}
+h1{font-size:28px}h2{font-size:22px;color:var(--gold);margin:18px 0 8px}
+main{padding:4px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.card b.t{display:block;font-size:17px}
+.sub{font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:2px 9px;margin:6px 4px 2px 0}
+.pill.ok{border-color:var(--green);color:var(--green)}.pill.bad{border-color:var(--red);color:var(--red)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row span:first-child{color:var(--muted)}.row span:last-child{text-align:right;font-weight:600}
+button,.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:8px;padding:8px 12px;border-radius:12px;border:1px solid #8a6420;background:transparent;color:var(--gold);font:700 15px 'Inter',sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+button.solid,.btn.solid{background:var(--gold);color:#1a1300;border-color:var(--gold)}
+.big{display:block;font-size:24px}
+button.nc{display:block;text-align:left;background:var(--card);color:var(--text);border-color:var(--gold);padding:18px;margin:12px 0}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:10px}
+input,select,textarea{width:100%;min-height:48px;margin-top:4px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0c0e13;color:var(--text);font:400 16px 'Inter',sans-serif}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--text);font-size:14px;font-weight:400;margin:0}
+.chk input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--gold)}
+details summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--sky);cursor:pointer}
+a{color:var(--sky)}
+.src a{display:block;padding:10px 0;font-size:13px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:flex;background:#161822;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;margin:0;color:var(--muted);font-size:13px}nav button.on{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+<a href="https://illins1.github.io/Elijah-os/command-center/">‹ Command Center</a>
+<h1>REAL ESTATE INVESTMENT DESK</h1>
+<div class="sub" id="fresh"></div>
+</header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div id="msg" role="status" hidden style="position:fixed;left:16px;right:16px;bottom:90px;max-width:398px;margin:auto;background:#0c0e13;border:1px solid var(--gold);border-radius:12px;padding:12px;text-align:center"></div>
+<script>
+var CHECKED='2026-12-05';
+var KEY='eos-realestate-v1';
+var S={hold:[],stage:{},notes:{},cmp:{},mine:[],deals:{},chk:{}};
+try{var x=JSON.parse(localStorage.getItem(KEY));if(x)S=Object.assign(S,x)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){say('This browser blocked saving. Use Copy backup.')}}
+function say(m){var t=document.getElementById('msg');t.textContent=m;t.hidden=false;clearTimeout(say.x);say.x=setTimeout(function(){t.hidden=true},4000)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function $(n){return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function row(a,b){return '<div class="row"><span>'+a+'</span><span>'+b+'</span></div>'}
+function src(l){return '<div class="src">'+l.map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+' ↗</a>'}).join('')+'</div>'}
+
+var REITS={
+SCHH:{name:'SCHH — Schwab U.S. REIT ETF',price:23.50,asOf:'prior close shown on Schwab page, early Dec 2026',annual:0.6784,basis:'sum of last 4 distributions (Dec 2025–Sep 2026)',rows:[
+['What you own','A fund of many REITs'],['Expense ratio','0.07% a year'],['Pays','Quarterly'],['Recent payments','$0.1732 (9/23/26) · $0.1683 (6/24/26) · $0.1147 (3/25/26) · $0.2222 (12/10/25)'],['30-day SEC yield','3.41% (12/2/26)'],['Trailing yield','2.94% (10/31/26)'],['Return to 10/31/26','1-yr +12.86% · 5-yr +1.79%/yr · 10-yr +4.32%/yr'],['Top holdings','Welltower 10.52% · Prologis 8.17% · Simon 4.94%'],['Property sub-sector split','Not collected']],
+risk:'Share price moves daily and can fall. Dividends vary. Concentrated in real estate and sensitive to interest rates. Sells like a stock on market days.',
+src:[['Schwab fund page','https://www.schwabassetmanagement.com/products/schh']]},
+O:{name:'O — Realty Income',price:60.10,asOf:'intraday 12/4/26, 1:54 PM ET',annual:3.288,basis:'$0.274 monthly × 12 (not guaranteed)',rows:[
+['What you own','Stock in one REIT company'],['Fund fee','None (single stock)'],['Pays','Monthly'],['Latest declared','$0.274, payable 12/15/26 (ex-date 11/30 has passed)'],['Earlier 2026','$0.270 to $0.2715 per month'],['52-week range','$53.15 – $67.94'],['Rent by type, Q3 26','Retail 77% · Industrial 17% · Gaming 3.1% · Data 1% · Other 1.9%'],['Occupancy','98.8% (9/30/26)'],['Top clients','Dollar General 3.3% · 7-Eleven 3.0% · Walgreens 2.9%'],['5 / 10-year return','Not collected']],
+risk:'One company, so less diversified than a fund. Mostly retail tenants. Interest rates, tenant trouble and debt ($26.5B notes payable) matter. Dividend can be cut.',
+src:[['Price (Motley Fool, 12/4)','https://www.fool.com/investing/2026/12/04/realty-income-stock-up-more-than-10-since-october-climb-could-continue/'],['Dividend (StockAnalysis)','https://stockanalysis.com/stocks/o/'],['Q3 supplement (SEC)','https://www.sec.gov/Archives/edgar/data/0000726728/000072672826000056/realtyincomeq32026supple.htm'],['10-Q (SEC)','https://www.sec.gov/Archives/edgar/data/0000726728/000072672826000059/o-20260930.htm']]}};
+
+var STAGES=['New discovery','Researching','Worth investigating','Contact owner or broker','Financing research','Potential acquisition','Rejected'];
+var LEADS=[
+{id:'h340',t:'340 W Hampden Ave, Englewood',type:'Retail suites FOR LEASE',status:'Listed "Active", listing undated: verify',monthly:2083,rows:[['Suite 328','1,000 sq ft ≈ $2,083/mo'],['Suite 330','1,400 sq ft ≈ $2,917/mo'],['Rate','$25/sq ft, read as per year'],['NNN, deposit, utilities','Unknown'],['Listing brokerage','Legacy Realty Group · MLS 4903372'],['Old $1.7M sale lead','Not confirmed. Pages found show lease only']],next:'Call the listing broker. Ask if a suite is open and if they allow a cart out front.',src:[['Listing','https://www.explorefrontrange.com/listing-detail/1174623808/340-W-Hampden-AVE-Englewood-CO']]},
+{id:'cc',t:'Englewood CityCenter (by the library)',type:'Storefronts / outdoor space to ask about',status:'No vacant unit or vending spot verified',monthly:null,vend:1,tel:'3037968288',mail:'information@dpccompanies.com',who:'DPC leasing team',rows:[['Redevelopment group','New Englewood LLC (Ogilvie + DPC)'],['City owns since 2/5/26','Western ArtWalk retail spaces and old 24 Hour Fitness'],['City contact','Terry Ware, tware@englewoodco.gov'],['Library building','Not part of the redevelopment'],['Interim uses','CitySpark program and a startup incubator being explored'],['Rent','Unknown']],next:'Ask DPC and Terry Ware who can approve a cart or pop-up, and on which parcel.',src:[['City redevelopment page','https://www.engaged.englewoodco.gov/citycenter-redevelopment'],['DPC property page','https://dpccompanies.com/retail-property/englewood-citycenter?section=retail']]},
+{id:'ev',t:'Englewood city events (food vendor)',type:'Hot dog cart at events',status:'City program page found; fees per event',monthly:null,vend:1,tel:'3037622490',mail:'events@englewoodco.gov',who:'City events team',rows:[['Needs','Event application, city sales tax license, insurance naming the city, county health certificate, fire permit'],['Fire inspection','Food trucks: 21+ days before event'],['Fees','Listed on the application, not collected']],next:'Call and ask which upcoming events take a hot dog cart and the fee.',src:[['Vendor opportunities','https://www.englewoodco.gov/our-city/events/sponsors-vendors/vendor-opportunities']]},
+{id:'b3818',t:'3818 S Broadway, Englewood',type:'Commercial (old sale lead, ~$725,000)',status:'Unverified: no current listing found',monthly:null,rows:[['Old price','~$725,000, NOT verified'],['Note','A directory shows a State Farm agent at this address; may be occupied']],next:'Verify with county records or a broker before spending time.',src:[['Directory entry','https://www.mapquest.com/us/colorado/rick-hayes-state-farm-insurance-agent-9941226']]},
+{id:'saf',t:'Former Safeway, 201 E Jefferson Ave',type:'Large vacant retail',status:'Reported vacant and marketed (article undated)',monthly:null,rows:[['Closed','By Nov 7, 2025'],['Price / rent','Unknown'],['Broker','Unknown']],next:'Find the listing broker.',src:[['Westword','https://www.westword.com/news/englewood-to-fill-vacant-businesses-hopes-to-attract-aldi-40839229/'],['Closure notice','https://www.littletonindependent.net/news/article_7a5a5cc2-730a-4c2d-9429-d3661418fc8c.html']]},
+{id:'sbx',t:'Former Starbucks, 4298 S Broadway',type:'Vacant retail pad',status:'Reported vacant; Zillow and Compass show off market',monthly:null,rows:[['Price / rent','Unknown'],['Lease page','Crexi page exists but could not be opened']],next:'Open the Crexi page and get the broker name.',src:[['Crexi','https://www.crexi.com/lease/properties/1074786/colorado-4298-s-broadway'],['Westword','https://www.westword.com/news/englewood-to-fill-vacant-businesses-hopes-to-attract-aldi-40839229/']]}];
+function allLeads(){return LEADS.concat(S.mine)}
+
+var CHECKS=['Written permission from property owner or manager','Private property or public right-of-way confirmed','City of Englewood zoning, sign and vending approval for this address','Arapahoe County health license, commissary, handwashing, waste','Fire inspection','Liability insurance','City sales and use tax license'];
+
+var view='home',sort='stage';
+var NAV=[['home','Desk'],['reit','REITs'],['prop','Property'],['calc','Deal calc']];
+function go(v){view=v;draw();scrollTo(0,0)}
+
+function home(){
+return '<button class="nc" data-go="reit"><span class="big">REIT INVESTING ›</span><span class="sub">Small-dollar research · dividend tracking · comparisons</span></button>'+
+'<button class="nc" data-go="prop"><span class="big">PROPERTY OPPORTUNITIES ›</span><span class="sub">Discoveries · pipeline · rental analysis · deal calculator</span></button>'+
+'<div class="card"><b class="t">REIT ≠ a spot to rent</b><div class="sub">A REIT share is a small investment in real estate companies. It gives you no right to rent a storefront or park a cart. For a hot dog stand you need the owner\'s written OK plus permits.</div></div>'+
+'<h2>Hot dog stand: known costs</h2><div class="card">'+row('City business license application','$25')+row('State mobile food license, full service (2026)','$481/yr')+row('Same, prepackaged only','$338/yr')+row('Cart, commissary, insurance, fire, food','Quote required')+row('Spot rent','Unknown')+'<div class="sub">Confirm with Arapahoe County which license a cart needs. Total startup is unknown and is more than $25.</div>'+src([['City business licensing','https://www.englewoodco.gov/government/city-departments/finance/business-licensing'],['State fee statute 25-4-1607','https://law.counselstack.com/statute/co/25/25-4-1607'],['City vendor bill notice, first reading 2024 (confirm final)','https://englewoodco.gov/home/showpublisheddocument/33686/638664123621270000']])+'</div>'+
+'<h2>Do next</h2><div class="card">1. Call DPC leasing about CityCenter.<br>2. Call city events about cart vending.<br>3. Ask the 340 W Hampden broker about frontage.<button class="solid" data-go="prop">Open the leads</button></div>'+backup()}
+
+function reit(){
+var h='<h2>Starting budget</h2><div class="card"><label>Dollars to research<input id="bud" type="number" inputmode="decimal" value="'+(S.bud||25)+'"></label><div id="budout"></div><div class="sub">Fractional shares: Schwab says stocks and ETFs from $1. Other brokers differ, so check yours. Estimates ignore taxes and price changes. <a href="https://www.schwab.com/fractional-shares" target="_blank" rel="noopener">Source ↗</a></div></div>';
+Object.keys(REITS).forEach(function(k){var r=REITS[k];h+='<div class="card"><b class="t">'+r.name+'</b>'+row('Price',$(r.price))+'<div class="sub">'+r.asOf+'</div>'+r.rows.map(function(a){return row(a[0],a[1])}).join('')+'<p class="sub"><b>Risks:</b> '+r.risk+'</p>'+src(r.src)+'</div>'});
+h+='<h2>My holdings (tracking only)</h2><div class="card"><label>Fund<select id="hk"><option>SCHH</option><option>O</option></select></label><label>Type<select id="hty"><option value="buy">I bought shares</option><option value="div">Dividend received</option><option value="re">Dividend reinvested</option></select></label><label>Dollars<input id="hd" type="number" inputmode="decimal"></label><label>Shares (buy or reinvest)<input id="hs" type="number" inputmode="decimal"></label><button class="solid" data-a="addh">Save entry</button></div>';
+Object.keys(REITS).forEach(function(k){var l=S.hold.filter(function(e){return e.k===k});if(!l.length)return;var sh=0,inv=0,dv=0;l.forEach(function(e){sh+=e.s;if(e.ty==='buy')inv+=e.d;else dv+=e.d});h+='<div class="card"><b class="t">'+k+'</b>'+row('Shares',sh.toFixed(4))+row('Money put in',$(inv))+row('Dividends logged',$(dv))+row('Value at checked price',$(sh*REITS[k].price))+row('Est. yearly dividends',$(sh*REITS[k].annual))+'<details><summary>Entries</summary>'+l.map(function(e){return '<button data-a="delh" data-id="'+e.id+'">'+e.date+' · '+e.ty+' · '+$(e.d)+' · tap to delete</button>'}).join('')+'</details></div>'});
+return h}
+function budget(){var o=document.getElementById('budout');if(!o)return;var b=Math.max(0,+document.getElementById('bud').value||0);o.innerHTML=Object.keys(REITS).map(function(k){var r=REITS[k],s=b/r.price;return row(k+' shares',s.toFixed(3)+(s<1?' (needs fractional)':''))+row(k+' est. dividends/yr',$(s*r.annual))}).join('')}
+
+function prop(){
+var l=allLeads().slice();
+if(sort==='cost')l.sort(function(a,b){return (a.monthly==null?1e12:a.monthly)-(b.monthly==null?1e12:b.monthly)});
+else l.sort(function(a,b){return STAGES.indexOf(stage(b))%6-STAGES.indexOf(stage(a))%6});
+var h='<label>Sort<select id="sort"><option value="stage">Furthest along first</option><option value="cost"'+(sort==='cost'?' selected':'')+'>Lowest known monthly rent first (unknown last)</option></select></label>';
+var c=allLeads().filter(function(p){return S.cmp[p.id]});
+if(c.length>1)h+='<h2>Compare</h2><div class="card scroll"><table><tr><th>Property</th><th>Stage</th><th>Rent/mo</th><th>Calc cash flow</th></tr>'+c.map(function(p){var r=S.deals[p.id]?calc(S.deals[p.id]):null;return '<tr><td>'+esc(p.t)+'</td><td>'+stage(p)+'</td><td>'+(p.monthly==null?'Unknown':$(p.monthly))+'</td><td>'+(r&&r.flow!=null?$(r.flow):'Incomplete')+'</td></tr>'}).join('')+'</table></div>';
+l.forEach(function(p){var id=p.id;h+='<div class="card"><b class="t">'+esc(p.t)+'</b><div class="sub">'+esc(p.type)+'</div><span class="pill bad">'+esc(p.status)+'</span><span class="pill">'+(p.monthly==null?'Cost unknown':'From '+$(p.monthly)+'/mo + unknowns')+'</span><label>Stage<select data-stage="'+id+'">'+STAGES.map(function(s){return '<option'+(s===stage(p)?' selected':'')+'>'+s+'</option>'}).join('')+'</select></label>'+
+'<details><summary>Details, contact, notes</summary>'+(p.rows||[]).map(function(a){return row(a[0],a[1])}).join('')+(p.next?'<p><b>Next:</b> '+p.next+'</p>':'')+
+(p.tel?'<a class="btn solid" href="tel:'+p.tel+'">Call '+p.who+' · '+p.tel.replace(/(...)(...)(....)/,'$1-$2-$3')+'</a>':'')+(p.mail?'<a class="btn" href="mailto:'+p.mail+'">Email '+p.mail+'</a>':'')+
+'<p class="sub"><b>Script:</b> "Hi, this is Elijah, I\'m local. Is space at '+esc(p.t)+' available? Who can approve a small food cart or pop-up? Would you try a short-term deal? What are rent, deposit, utilities, insurance and rules?"</p>'+
+(p.vend?'':'<label class="chk"><input type="checkbox" data-chk="'+id+':v"'+(S.chk[id+':v']?' checked':'')+'>I plan outdoor vending here</label>')+
+((p.vend||S.chk[id+':v'])?'<b>Verify with authority</b>'+CHECKS.map(function(t,i){return '<label class="chk"><input type="checkbox" data-chk="'+id+':'+i+'"'+(S.chk[id+':'+i]?' checked':'')+'>'+t+'</label>'}).join(''):'')+
+'<label>My notes<textarea data-note="'+id+'" rows="3">'+esc(S.notes[id])+'</textarea></label>'+src(p.src||[])+'</details>'+
+'<label class="chk"><input type="checkbox" data-cmp="'+id+'"'+(S.cmp[id]?' checked':'')+'>Compare</label><button data-a="deal" data-id="'+id+'">Analyze this deal</button></div>'});
+h+='<h2>Add a property</h2><div class="card"><label>Address or name<input id="nt"></label><label>Type<input id="ny" placeholder="Vacant, duplex, seller finance..."></label><label>Listing link<input id="nu" type="url"></label><button class="solid" data-a="addp">Save as new discovery</button></div>';
+return h}
+function stage(p){return S.stage[p.id]||STAGES[p.vend||p.id==='h340'?1:0]}
+
+var F=[['price','Asking price ($)'],['sqft','Square footage'],['repair','Repair costs ($)'],['closing','Closing costs ($)'],['tax','Property taxes per year ($)'],['ins','Insurance per year ($)'],['rent','Rental income per month ($)'],['vac','Vacancy allowance (%)'],['opx','Other monthly expenses ($)'],['down','Down payment (%)'],['rate','Loan interest rate (%)'],['years','Loan years']];
+var cur='h340';
+function calc(d){
+function n(k){var v=d[k];return v&&v.v!==''&&v.v!=null&&!isNaN(v.v)?+v.v:null}
+function has(a){return a.every(function(k){return n(k)!=null})}
+var o={total:null,opex:null,noi:null,debt:null,flow:null,cash:null,coc:null,cap:null};
+if(has(['price','repair','closing']))o.total=n('price')+n('repair')+n('closing');
+if(has(['tax','ins','opx']))o.opex=(n('tax')+n('ins'))/12+n('opx');
+if(o.opex!=null&&has(['rent','vac']))o.noi=(n('rent')*(1-n('vac')/100)-o.opex)*12;
+if(has(['price','down','rate','years'])){var L=n('price')*(1-n('down')/100),r=n('rate')/1200,m=n('years')*12;o.debt=L<=0?0:m<=0?null:r?L*r/(1-Math.pow(1+r,-m)):L/m}
+if(has(['price','down','repair','closing']))o.cash=n('price')*n('down')/100+n('repair')+n('closing');
+if(o.noi!=null&&o.debt!=null)o.flow=o.noi/12-o.debt;
+if(o.flow!=null&&o.cash>0)o.coc=o.flow*12/o.cash*100;
+if(o.noi!=null&&o.total>0)o.cap=o.noi/o.total*100;
+return o}
+function deal(){
+var d=S.deals[cur]||{};
+return '<h2>Deal calculator</h2><label>Property<select id="dp">'+allLeads().map(function(p){return '<option value="'+p.id+'"'+(p.id===cur?' selected':'')+'>'+esc(p.t)+'</option>'}).join('')+'</select></label><div class="card"><div class="sub">Blank means unknown, so enter 0 only when it really is zero. Every number is an estimate until you tick Verified. Property type and address are on the lead card.</div>'+F.map(function(f){var v=d[f[0]]||{};return '<label>'+f[1]+'<input type="number" inputmode="decimal" data-f="'+f[0]+'" value="'+esc(v.v)+'"></label><label class="chk"><input type="checkbox" data-v="'+f[0]+'"'+(v.ok?' checked':'')+'>Verified</label>'}).join('')+'<label>Risks and open questions<textarea data-note="'+cur+':risk" rows="3">'+esc(S.notes[cur+':risk'])+'</textarea></label></div><div class="card" id="out"></div>'}
+function out(){var el=document.getElementById('out');if(!el)return;var d=S.deals[cur]||{},o=calc(d);function m(v){return v==null?'Needs inputs':$(v)}function p(v){return v==null?'Needs inputs':v.toFixed(1)+'%'}
+var est=F.filter(function(f){return d[f[0]]&&d[f[0]].v!==''&&!d[f[0]].ok}).length;
+el.innerHTML='<span class="pill'+(est?'':' ok')+'">'+(est?est+' estimated inputs':'No unverified inputs entered')+'</span>'+row('Total acquisition cost',m(o.total))+row('Monthly operating expenses',m(o.opex))+row('Net operating income / yr',m(o.noi))+row('Loan payment / mo',m(o.debt))+row('Cash flow after financing / mo',m(o.flow))+row('Cash required to acquire',m(o.cash))+row('Cap rate on total cost',p(o.cap))+row('Cash-on-cash return',p(o.coc))}
+
+function backup(){return '<details><summary>Backup and restore</summary><div class="sub">Your entries save only in this browser.</div><button data-a="copy">Copy backup</button><label>Paste backup<textarea id="rs"></textarea></label><button data-a="restore">Restore (replaces entries)</button></details>'}
+
+function draw(){
+document.getElementById('main').innerHTML={home:home,reit:reit,prop:prop,calc:deal}[view]();
+document.getElementById('nav').innerHTML=NAV.map(function(n){return '<button data-go="'+n[0]+'" class="'+(view===n[0]?'on':'')+'">'+n[1]+'</button>'}).join('');
+budget();out()}
+
+var age=Math.floor((Date.now()-new Date(CHECKED+'T12:00:00-07:00'))/864e5);
+document.getElementById('fresh').innerHTML='Data checked '+CHECKED+' · manual refresh, no automatic scan · research only, no trades or messages sent'+(age>7?' <span class="pill bad">Stale: '+age+' days old, re-verify</span>':'');
+
+document.addEventListener('click',function(e){var b=e.target.closest('[data-go],[data-a]');if(!b)return;
+if(b.dataset.go)return go(b.dataset.go);var a=b.dataset.a,v=function(i){return document.getElementById(i).value.trim()};
+if(a==='deal'){cur=b.dataset.id;return go('calc')}
+if(a==='addh'){var ty=v('hty'),d=+v('hd')||0,s=ty==='div'?0:+v('hs')||0;if(d<=0||(ty!=='div'&&s<=0))return say('Enter dollars, and shares for a buy or reinvestment.');S.hold.push({id:String(Date.now()),date:new Date().toLocaleDateString(),k:v('hk'),ty:ty,d:d,s:s})}
+if(a==='delh'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete';return}S.hold=S.hold.filter(function(x){return x.id!==b.dataset.id})}
+if(a==='addp'){if(!v('nt'))return say('Add an address or name.');var u=v('nu');S.mine.push({id:'m'+Date.now(),t:v('nt'),type:v('ny')||'Property',status:'Added by you: unverified',monthly:null,src:/^https?:\/\/[^"<> ]+$/.test(u)?[['Listing',esc(u)]]:[]})}
+if(a==='copy'){var t=JSON.stringify(S);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied'},function(){var m=document.getElementById('rs');m.value=t;m.select();say('Select the text in the box and copy it.')});return}
+if(a==='restore'){try{var r=JSON.parse(v('rs'));if(!Array.isArray(r.mine)||!Array.isArray(r.hold))throw 0;S=Object.assign(S,r)}catch(x){return say('Not a valid backup.')}}
+save();draw()});
+document.addEventListener('input',function(e){var t=e.target,k=t.dataset;
+if(t.id==='bud'){S.bud=t.value;save();budget()}
+if(k.note){S.notes[k.note]=t.value;save()}
+if(k.f){var d=S.deals[cur]=S.deals[cur]||{};d[k.f]={v:t.value,ok:false};document.querySelector('[data-v="'+k.f+'"]').checked=false;save();out()}});
+document.addEventListener('change',function(e){var t=e.target,k=t.dataset;
+if(t.id==='sort'){sort=t.value;draw()}
+if(t.id==='dp'){cur=t.value;draw()}
+if(k.stage){S.stage[k.stage]=t.value;save()}
+if(k.cmp){S.cmp[k.cmp]=t.checked;save();draw()}
+if(k.chk){S.chk[k.chk]=t.checked;save();if(/:v$/.test(k.chk))draw()}
+if(k.v){var d=S.deals[cur]=S.deals[cur]||{};d[k.v]=d[k.v]||{v:''};d[k.v].ok=t.checked;save();out()}});
+draw();
+</script>
+</body>
+</html>
