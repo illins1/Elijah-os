@@ -204,6 +204,7 @@
   .w-toast{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(150px + env(safe-area-inset-bottom)); background:#0c0e13; color:var(--text); border:1px solid var(--gold-dim); border-radius:12px; padding:10px 16px; font-size:13px; font-weight:600; z-index:70; display:none; max-width:90%; text-align:center; }
   .w-backup{ margin:16px 0 8px; font-size:12px; color:var(--muted); }
   .w-backup summary{ min-height:44px; display:flex; align-items:center; font-weight:600; }
+  .flag-mc .flag-txt span{ display:none; }
 </style>
 </head>
 <body>
@@ -226,11 +227,7 @@
   <span class="flag-go">Open ›</span>
 </a>
 
-<a class="flag flag-mc" href="./real-estate/">
-  <span class="flag-star">🏢</span>
-  <span class="flag-txt"><b>REAL ESTATE INVESTMENT DESK</b><span>REIT investing · Property opportunities · Deal calculator</span></span>
-  <span class="flag-go">Open ›</span>
-</a>
+<div class="filters" id="subnav" style="display:none"></div>
 
 <div class="stats" id="stats">
   <div class="stat"><div class="n" id="stat-new">–</div><div class="l">New</div></div>
@@ -253,12 +250,10 @@
 <div class="list" id="sales-list" style="display:none;"></div>
 
 <nav>
-  <a href="#" class="active" data-view="briefing">Briefing</a>
-  <a href="#" data-view="pipeline">Pipeline</a>
-  <a href="#" data-view="sales">Sales</a>
-  <a href="#" data-view="warm">Warm Leads</a>
-  <a href="#" data-view="content">Content</a>
-  <a href="#" data-view="watch">Watch</a>
+  <a href="#" class="active" data-view="briefing">Today</a>
+  <a href="#" data-view="pipeline">Money</a>
+  <a href="#" data-view="content">Create</a>
+  <a href="#" data-view="watch">Opportunities</a>
 </nav>
 
 <script>
@@ -338,7 +333,12 @@ document.querySelectorAll('.filter').forEach(f => {
 });
 
 function showView(view){
-  document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('active', x.dataset.view === view));
+  var GROUP = {briefing:'briefing',pipeline:'pipeline',sales:'pipeline',warm:'pipeline',content:'content',watch:'watch'};
+  document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('active', x.dataset.view === GROUP[view]));
+  var SUB = {pipeline:[['pipeline','Pipeline'],['sales','Sales'],['warm','Warm Leads']], watch:[['watch','Watch'],['./real-estate/','Real Estate'],['./street-market/','Street Market']]}[GROUP[view]];
+  var sn = document.getElementById('subnav');
+  sn.style.display = SUB ? 'flex' : 'none';
+  sn.innerHTML = (SUB||[]).map(function(i){ var link=i[0].charAt(0)==='.'; return '<a class="filter'+(i[0]===view?' active':'')+'" style="display:flex;align-items:center;min-height:44px;text-decoration:none" href="'+(link?i[0]:'#')+'"'+(link?'':' data-sub="'+i[0]+'"')+'>'+i[1]+'</a>'; }).join('');
   document.getElementById('briefing-list').style.display = view === 'briefing' ? '' : 'none';
   document.getElementById('stats').style.display = (view === 'briefing' || view === 'watch' || view === 'sales') ? 'none' : '';
   document.getElementById('list').style.display = view === 'pipeline' ? '' : 'none';
@@ -351,6 +351,7 @@ function showView(view){
   if(view === 'watch' && window.mhWatchRender) window.mhWatchRender();
   window.scrollTo(0,0);
 }
+document.getElementById('subnav').addEventListener('click', function(e){ var a=e.target.closest('[data-sub]'); if(a){ e.preventDefault(); showView(a.dataset.sub); } });
 document.querySelectorAll('nav a').forEach(a => {
   a.addEventListener('click', (e) => { e.preventDefault(); showView(a.dataset.view); });
 });
