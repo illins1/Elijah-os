@@ -1,0 +1,33 @@
+TAPSAG BRAND KIT (made Dec 5, 2026)
+
+NAME: Tapsag
+HANDLE: tapsagshop (Instagram already uses it; Metricool still shows TikTok as doas496)
+LINK: tapsag.shop
+ACCOUNTS: Instagram, TikTok, YouTube (Facebook left off for now)
+
+COLORS
+Background #211F3A | Card #2B2849 | Gold #D8B656 | Light gold #F0D580 | Cream #F6F1E3
+FONTS (free, Google Fonts): Cormorant Garamond for headlines, Inter for text
+
+BIO (all accounts)
+Share a verse of inspiration with someone you love.
+Take a photo or video, add scripture, send it as a gift.
+tapsag.shop
+
+FILES
+avatar-1080x1080.png                 profile picture, all accounts
+youtube-banner-2560x1440.png         YouTube banner
+post-1080x1080.png                   square post
+story-and-short-cover-1080x1920.png  story or Short cover
+video-frame-template-1080x1920.png   layout guide for videos
+
+INSTRUCTIONS FOR CHATGPT
+- Check what you can actually do in Metricool before promising it.
+- Draft captions and a posting plan using this kit.
+- Metricool Free plan: stay within its monthly post limit.
+- Nothing publishes without Elijah's approval.
+- No account disconnects, ownership changes or subscriptions without approval.
+- SMS is "Coming Soon". Don't advertise it as working.
+- Faith-based, clean content only.
+- List for Elijah only the steps he must do himself, such as profile photo,
+  banner, bio and username changes inside each app.
