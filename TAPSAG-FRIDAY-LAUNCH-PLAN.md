@@ -23,9 +23,9 @@ Launch the Scripture Edition first: send a photo or video with a Scripture verse
 2. Prepare five short-form scripts, captions, platform-specific descriptions and hashtags. Faith-based, clean content only.
 3. Prepare a consistent profile checklist for Instagram, TikTok and YouTube: avatar, bio, tapsag.shop link, correct handle/channel.
 4. Keep the Metricool Free plan limit in view: 20 posts/month total; each network placement counts separately.
-5. Review the share-preview issue reported by Elijah: older TAPSAG imagery appears when sharing gift links to X. Inspect page metadata and social preview behavior before changing anything.
-6. Review Stripe checkout and save-gift flow; run a controlled test before public promotion.
-7. Inspect Netlify environment configuration for `OPENAI_API_KEY` moderation and `OWNER_KEY`. Never expose, copy, or commit secret values.
+5. Root index had no Open Graph/Twitter card metadata. Add consistent TAPSAG share title, description and current brand-kit image metadata. Gift-link-specific previews still need a real X test; social platforms may cache old cards, so refresh/re-scrape after deployment.
+6. Code review shows Stripe checkout is specifically the paid SMS-delivery path and is server-disabled unless SMS_ENABLED=true. Keep SMS Coming Soon; do not enable it before Twilio and payment/webhook tests. This is not the normal free email-gift flow.
+7. Verify Netlify `OPENAI_API_KEY` moderation and `OWNER_KEY`. Important: code currently allows moderation checks to be skipped when OPENAI_API_KEY is absent. Treat a confirmed moderation key as a launch gate before accepting public uploads. Never expose, copy, or commit secret values.
 8. Confirm public launch pages, email delivery, recipient view, and mobile experience. Photo/video success already reported; only investigate regressions.
 9. Keep the old Dec 6 Metricool draft unpublished. On Friday, review its creative and update its date/media/caption only after Elijah approves.
 
@@ -46,8 +46,8 @@ Build a separate storefront experience using the same TAPSAG design system, typo
 - TikTok public handle/account alignment.
 - Confirm YouTube channel is the intended TAPSAG channel.
 - Replace/repair old social share-preview imagery where it still appears.
-- Stripe end-to-end checkout verification.
-- Verify moderation key and owner lock configuration in Netlify.
+- Stripe/Twilio checkout is for the currently disabled SMS path; keep disabled until SMS is ready.
+- Verify moderation key and owner lock configuration in Netlify; missing OPENAI_API_KEY currently causes moderation to be skipped.
 - Final review of current Metricool draft and new Short assets on Friday.
 - Twilio/SMS stays Coming Soon.
 
