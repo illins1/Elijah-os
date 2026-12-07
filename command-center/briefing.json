@@ -1,80 +1,96 @@
 {
-  "updated": "2026-12-05T07:40:00-07:00",
-  "priority": "TAPSAG first: film 3-5 short videos and get Metricool publishing (Free plan). Mile High AI: text demos in the morning, call in the afternoon.",
+  "updated": "2026-12-06T20:30:00-07:00",
+  "priority": "TAPSAG first. Friday, Dec 11, 2026 at 9:00 AM Denver time is the target for approved Scripture Edition Shorts/social rollout. Prepare assets and captions before then; no publishing without Elijah approval. E-commerce is the separate follow-on phase.",
   "cards": [
     {
-      "title": "TAPSAG social launch (Metricool)",
+      "title": "TAPSAG Friday launch session",
       "status": "doing",
-      "who": "Elijah",
-      "detail": "Film (15-30 sec) > Drive > Caption (OJ) > Approve (Elijah) > Schedule > Publish. Nothing publishes without your approval. First: rename TikTok to tapsagshop and reconnect it, and confirm the YouTube channel. Free plan: 20 posts a month, each network counts.",
+      "who": "Elijah + OJ",
+      "detail": "Target Friday Dec 11 at 9:00 AM America/Denver. Prepare 3-5 vertical Shorts, captions and platform versions. Review all placements in Metricool and schedule only after Elijah approves each. No auto-publishing without approval.",
       "url": "https://app.metricool.com/",
       "linkLabel": "Open Metricool",
-      "updated": "2026-12-03T16:20:00-07:00"
+      "updated": "2026-12-06T20:30:00-07:00"
     },
     {
-      "title": "Resend DNS",
-      "status": "done",
-      "detail": "tapsag.shop is verified in Resend. Production sender is TAPSAG <hello@tapsag.shop>. Email photo gift test passed.",
+      "title": "Metricool connections and draft",
+      "status": "doing",
       "who": "Elijah",
-      "updated": "2026-12-03T16:20:00-07:00"
-    },
-    {
-      "title": "Video gift test",
-      "status": "todo",
-      "detail": "Send a real test gift with a 20-second video, Scripture and note. Check the review screen and the recipient link.",
-      "who": "Elijah",
-      "updated": "2026-12-03T16:20:00-07:00"
-    },
-    {
-      "title": "Stripe end-to-end test",
-      "status": "todo",
-      "detail": "Run one real test through checkout and save-gift before the public launch.",
-      "who": "Elijah",
-      "updated": "2026-12-03T16:20:00-07:00"
-    },
-    {
-      "title": "Image moderation key",
-      "status": "todo",
-      "detail": "Set OPENAI_API_KEY in Netlify so inappropriate images are blocked before launch.",
-      "who": "Elijah",
-      "updated": "2026-12-03T16:20:00-07:00"
-    },
-    {
-      "title": "First TAPSAG Short",
-      "status": "todo",
-      "detail": "Branding comes first: same logo, bio and tapsag.shop link on Instagram and YouTube. Then record the screen-recording Short (Content tab, #6) and post it.",
-      "who": "Elijah",
-      "updated": "2026-12-03T16:20:00-07:00"
+      "detail": "Brand Tapsag.shop; Instagram tapsagshop; TikTok currently doas496; YouTube channel ID connected but identity must be confirmed. Existing Instagram post is a draft dated Dec 6 10:00 AM, now past; auto-publish is off. Review/reschedule Friday only after approval. Free plan limit: 20 network placements/month.",
+      "url": "https://app.metricool.com/",
+      "linkLabel": "Open Metricool",
+      "updated": "2026-12-06T20:30:00-07:00"
     },
     {
       "title": "Brand kit",
       "status": "done",
-      "detail": "Avatar, banner and bios reported ready. The Content tab holds 6 Shorts scripts. An earlier brand kit listed 8; those files are not stored in this app.",
       "who": "Claude",
-      "updated": "2026-12-05T07:40:00-07:00"
+      "detail": "Brand kit files and ZIP are present in tapsag-brand-kit: avatar, square post, vertical Story/Short cover, vertical video-frame template and YouTube banner. Colors #211F3A, #2B2849, #D8B656, #F0D580, #F6F1E3; Cormorant Garamond + Inter. Preserve existing brand.",
+      "url": "https://github.com/illins1/Elijah-os/tree/main/tapsag-brand-kit",
+      "linkLabel": "Open brand kit",
+      "updated": "2026-12-06T20:30:00-07:00"
+    },
+    {
+      "title": "Photo and video gift tests",
+      "status": "done",
+      "who": "Elijah",
+      "detail": "Elijah reports both photo and video gift end-to-end tests passed, including success page, email and recipient link. Do not repeat unless a regression is reported.",
+      "updated": "2026-12-06T20:30:00-07:00"
+    },
+    {
+      "title": "Resend email delivery",
+      "status": "done",
+      "who": "Elijah",
+      "detail": "Resend verified; production sender TAPSAG <hello@tapsag.shop>; email delivery test passed.",
+      "updated": "2026-12-06T20:30:00-07:00"
+    },
+    {
+      "title": "Stripe end-to-end test",
+      "status": "todo",
+      "who": "Elijah",
+      "detail": "Verify checkout, webhook and save-gift path before broad public promotion.",
+      "updated": "2026-12-06T20:30:00-07:00"
+    },
+    {
+      "title": "Image moderation and owner lock",
+      "status": "todo",
+      "who": "Elijah",
+      "detail": "Verify OPENAI_API_KEY moderation and OWNER_KEY protection in Netlify. Never put secret values in GitHub or public files.",
+      "updated": "2026-12-06T20:30:00-07:00"
+    },
+    {
+      "title": "Social share preview cleanup",
+      "status": "todo",
+      "who": "OJ + Claude",
+      "detail": "Investigate old TAPSAG imagery shown in X/social previews. Inspect metadata and share preview source; preserve approved branding.",
+      "updated": "2026-12-06T20:30:00-07:00"
+    },
+    {
+      "title": "Instagram/TikTok/YouTube profiles",
+      "status": "todo",
+      "who": "Elijah",
+      "detail": "Resolve Instagram security/verification issue, align TikTok public handle with tapsagshop if approved, and confirm intended YouTube channel. No account disconnect or ownership change without approval.",
+      "updated": "2026-12-06T20:30:00-07:00"
     },
     {
       "title": "SMS via Twilio",
       "status": "blocked",
-      "detail": "Keep SMS labeled Coming Soon until Twilio is verified and the end-to-end test passes.",
       "who": "Elijah",
-      "updated": "2026-12-03T16:20:00-07:00"
+      "detail": "Keep SMS labeled Coming Soon until Twilio is verified and end-to-end test passes.",
+      "updated": "2026-12-06T20:30:00-07:00"
+    },
+    {
+      "title": "E-commerce storefront",
+      "status": "todo",
+      "who": "Elijah + Claude",
+      "detail": "Separate follow-on project. Reuse TAPSAG design system exactly; primary difference is clickable product cards, catalog, cart and checkout. Digital products first. Do not risk existing gift flow or delay Scripture Edition launch.",
+      "updated": "2026-12-06T20:30:00-07:00"
     },
     {
       "title": "Mile High AI pipeline",
       "status": "doing",
-      "detail": "Pipeline tab: text the demo mid-morning, call the owner 20-30 minutes later or in the afternoon, log the result and next follow-up.",
       "who": "Elijah",
-      "updated": "2026-12-03T16:20:00-07:00"
-    },
-    {
-      "title": "Real Estate Investment Desk",
-      "status": "todo",
-      "who": "Elijah",
-      "detail": "Data checked 12/5. Next: call DPC leasing (303-796-8288) about a cart or pop-up spot at Englewood CityCenter. 340 W Hampden lease listing needs verification.",
-      "url": "https://illins1.github.io/Elijah-os/command-center/real-estate/",
-      "linkLabel": "Open Desk",
-      "updated": "2026-12-05T07:00:00-07:00"
+      "detail": "Separate from TAPSAG. Text demos in the morning, call in the afternoon, log follow-ups.",
+      "updated": "2026-12-06T20:30:00-07:00"
     }
   ]
 }
