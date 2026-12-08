@@ -129,6 +129,12 @@
   .sl-bl b{ text-align:right; white-space:nowrap; }
   .sl-due{ font-size:17px; border-bottom:0; color:var(--gold); }
 
+  /* ---- AI team quick links ---- */
+  .ai-team{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 18px 0; }
+  .ai-team a{ display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:8px 4px; border:1px solid var(--card-border); border-radius:11px; background:var(--card); color:var(--text); text-decoration:none; font-size:12px; font-weight:700; white-space:nowrap; }
+  .ai-team a:first-child{ border-color:var(--gold-dim); color:var(--gold); }
+  .ai-team-label{ margin:12px 18px 0; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+
   /* ---- Flagship bar: Tapsag.shop is always first, on every tab ---- */
   .flag{ display:flex; align-items:center; gap:12px; margin:12px 18px 0; min-height:56px; padding:8px 14px; border-radius:14px; border:1px solid var(--gold); background:linear-gradient(135deg,rgba(242,169,59,.18),rgba(242,169,59,.05)); text-decoration:none; color:var(--text); }
   .flag-star{ font-size:22px; color:var(--gold); }
@@ -217,6 +223,13 @@
   <h1>Command Center</h1>
   <div class="elevation"><span class="num">5,280</span> ft — Front Range prospect pipeline</div>
 </header>
+<div class="ai-team-label">AI team · quick access</div>
+<div class="ai-team" aria-label="AI team quick links">
+  <a href="https://chatgpt.com/" target="_blank" rel="noopener">OJ · ChatGPT ↗</a>
+  <a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a>
+  <a href="https://www.perplexity.ai/" target="_blank" rel="noopener">Perplexity ↗</a>
+</div>
+
 
 <a class="flag" href="https://tapsag.shop" target="_blank" rel="noopener">
   <span class="flag-star">★</span>
