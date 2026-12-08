@@ -1,7 +1,16 @@
 {
-  "updated": "2026-12-06T20:30:00-07:00",
+  "updated": "2026-12-08T08:19:00-07:00",
   "priority": "TAPSAG first. Friday, Dec 11, 2026 at 9:00 AM Denver time is the target for approved Scripture Edition Shorts/social rollout. Prepare assets and captions before then; no publishing without Elijah approval. E-commerce is the separate follow-on phase.",
   "cards": [
+    {
+      "title": "Ask OJ — ChatGPT",
+      "status": "done",
+      "who": "Elijah + OJ",
+      "detail": "Open ChatGPT directly for TAPSAG strategy, Shorts scripts, captions, research and planning. This opens ChatGPT; return to this conversation from chat history when needed.",
+      "url": "https://chatgpt.com/",
+      "linkLabel": "Open ChatGPT",
+      "updated": "2026-12-08T08:19:00-07:00"
+    },
     {
       "title": "TAPSAG Friday launch session",
       "status": "doing",
