@@ -30,8 +30,36 @@ These assistants do **not** automatically share chats or memory. This document i
 - Do not claim an open item is complete without a fresh test or explicit confirmation from Elijah.
 - Netlify site previously identified as profound-bunny-f537d5; deploys from the main branch. Avoid paid services unless Elijah approves.
 
+### Scripture Library — immediate content priority
+- Elijah's immediate priority is compiling a structured, searchable Scripture library and its associated messages/content. The five launch Shorts are the first content batch, not the whole library.
+- Prior planning proposed starting with about 100 curated Scriptures, growing to 200–300, and eventually hundreds or thousands. Treat these as planning targets, not completed content.
+- Proposed starter categories: Peace & Comfort; Hope & Encouragement; Faith & Trust; Love & Relationships; Gratitude & Praise; Wisdom & Guidance.
+- Each Scripture record should include: exact text; book, chapter and verse; Bible translation/version; one or more categories; relevant search keywords/topics. Add a short message or reflection only where intended and clearly distinguish it from the Bible text.
+- Search should support Scripture text and meaningful words/topics/keywords so visitors can find a verse by the idea or situation they have in mind.
+- Respect translation copyright and licensing. Do not bulk-copy a translation unless its use is permitted; identify the chosen translation before building a large dataset.
+- Technical first step for Claude: inspect the existing repository and determine where the current Scripture entries live (code, file, or database). Extend the existing implementation; do not create a disconnected second library or replace working behavior.
+- Preserve the current TAPSAG Scripture Edition experience: find Scripture, choose photo/video, add a personal message, send encouragement; recipient sees Scripture, media, and message and can respond/send another gift.
+- OJ coordinates content taxonomy, verse selection, messages, and content QA; Claude inspects/builds the data structure and search; Perplexity checks source/licensing information; Elijah approves translation and final content choices.
+
+### Separate future workstream — TAPSAG Digital Store / E-commerce
+- This is a separate storefront/workstream from the Scripture Edition gift flow, but it should preserve the same TAPSAG visual identity and clean, familiar design. Do not redesign the flagship Scripture site.
+- Elijah wants a YouTube-like product-card browsing experience: compact cards, ideally three across on wider screens; use two across on narrow phone screens if three would be too cramped. Keep cards scrollable vertically like the existing Scripture browsing experience.
+- Each card should show enough of the product/print to recognize it, with a short title/description and a clear “View details” action. Opening a card should show a larger product image/preview, fuller description and details, and a smooth path to add it to a cart or proceed toward purchase.
+- Include a search bar so visitors can search for print/product ideas using words or themes they have in mind.
+- Product ideas include printable wall art, 2027 Scripture calendars, prayer journals, planners, ebooks, and bundles. Prefer original or properly commercially licensed material.
+- Prior planning included indicative digital product price concepts (wall art $3–5; calendars $5–7; planners/journals around $7; bundles $12–19); these are ideas only, not approved final prices.
+- Timing: Elijah's intended sequence is to get the Scripture Edition soft launch/content ready first, then bring the e-commerce version online a couple of days later if feasible. Friday, December 11, 2026 is the current target date discussed for the soft-launch push; confirm readiness rather than assuming launch has occurred.
+- Claude should first inspect current site structure and propose the smallest safe way to create this as a separate storefront/route or companion experience. Do not implement, connect payments, or deploy without Elijah's approval. Keep checkout/cart and digital delivery status explicit; never present a demo cart as a live payment system.
+
 ### Social content and publishing
 - First content theme: Psalm 118:24 — “Today Is a Gift From God.”
+- Five proposed launch Shorts:
+  1. Psalm 118:24 — Today Is a Gift From God.
+  2. Proverbs 3:5–6 — Trust the Path Ahead.
+  3. Isaiah 41:10 — You Are Not Alone.
+  4. Philippians 4:6–7 — Let Your Heart Find Peace.
+  5. Romans 15:13 — Never Lose Hope.
+- These are the proposed five-video set; verify translation text and Elijah's approval before publishing.
 - Short-form videos: 15–30 seconds, vertical, clean Scripture-centered messaging, link to https://tapsag.shop.
 - Initial plan is to create five Shorts, then publish one at a time rather than dumping all five at once.
 - Target platforms: Instagram, TikTok, and YouTube Shorts. X and LinkedIn may be considered later.
