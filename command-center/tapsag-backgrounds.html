@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111318"><title>TAPSAG Background Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111318;--card:#1b1e26;--line:#2a2e38;--gold:#f2a93b;--text:#edeef2;--muted:#969aa4;--green:#4caf6d;--red:#e3584b}
+*{box-sizing:border-box}body{margin:0 auto;max-width:600px;min-height:100vh;background:var(--bg);color:var(--text);font:14px Inter,Arial,sans-serif;padding-bottom:40px}
+header{padding:20px 18px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#111318f2;backdrop-filter:blur(12px);z-index:4}
+a{color:var(--gold);text-decoration:none}.eyebrow{font-size:10px;letter-spacing:.16em;color:var(--gold);font-weight:700;margin-top:12px}
+h1{font:800 30px 'Barlow Condensed';margin:2px 0}.sub{color:var(--muted);font-size:12px;line-height:1.5}
+main{padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin:0 0 12px}
+h2{font:700 21px 'Barlow Condensed';color:var(--gold);margin:0 0 8px}
+label{display:block;color:var(--muted);font-size:11px;font-weight:700;margin:12px 0 5px}
+input,select,button{font:14px Inter;width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:#12151c;color:var(--text);padding:10px}
+input[type=file]{padding:9px}button{cursor:pointer;font-weight:700}
+.primary{background:var(--gold);color:#1a1300;border-color:var(--gold);margin-top:10px}
+.secondary{margin-top:8px;color:var(--gold);border-color:#8a6420;background:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.preview{min-height:180px;border:1px dashed #5a4b2b;border-radius:12px;background:linear-gradient(135deg,#282544,#171526);background-position:center;background-size:cover;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:18px;text-shadow:0 1px 6px #000}
+.status{font-size:12px;line-height:1.5;color:var(--muted);margin-top:10px;min-height:18px}.good{color:var(--green)}.bad{color:var(--red)}
+.note{font-size:11px;color:var(--muted);line-height:1.55;margin-top:10px}
+</style></head><body>
+<header><a href="./index.html">← COMMAND CENTER</a><div class="eyebrow">ELIJAH-OS · PRIVATE MANAGEMENT</div><h1>TAPSAG BACKGROUND STUDIO</h1><div class="sub">Manage the images visitors see. Background controls are kept here, not on the public TAPSAG homepage.</div></header>
+<main>
+<section class="card"><h2>1 · Owner access</h2>
+<label for="ownerKey">Private OWNER_KEY</label><input id="ownerKey" type="password" autocomplete="current-password" placeholder="Enter your Netlify OWNER_KEY">
+<div class="note">The key is used only for requests from this page. It is not stored in the website code. If Netlify OWNER_KEY has not been configured, saving will be rejected.</div>
+</section>
+<section class="card"><h2>2 · Choose the destination</h2>
+<label for="slug">Background destination</label><select id="slug"><option value="default">Main TAPSAG homepage</option><option value="church">Church</option><option value="ministry">Ministry</option><option value="organization">Organization</option><option value="business">Business</option></select>
+<label for="customSlug">Or enter a custom slug (letters, numbers, hyphens)</label><input id="customSlug" maxlength="40" placeholder="e.g. new-life-church">
+<div class="note">Each destination saves independently. The main homepage uses “default”; organization backgrounds can use their own slug, such as tapsag.shop/c/new-life-church.</div>
+</section>
+<section class="card"><h2>3 · Upload and save an image</h2>
+<label for="image">Choose an image from your phone or computer</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp">
+<div class="preview" id="preview">Your selected background preview appears here.</div>
+<div class="row"><button class="primary" id="save">Save background</button><button class="secondary" id="load">Load saved image</button></div>
+<button class="secondary" id="clear">Reset this background</button>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+</section>
+<section class="card"><h2>Open TAPSAG</h2><p class="sub">Check the public result after saving. Visitors see the image, not these controls.</p><a href="https://tapsag.shop/" target="_blank" rel="noopener">Open TAPSAG homepage ↗</a></section>
+</main>
+<script>
+(function(){
+ const API='https://tapsag.shop/.netlify/functions/';
+ const $=id=>document.getElementById(id);
+ let selectedData='', selectedName='';
+ function slug(){const custom=$('customSlug').value.trim().toLowerCase();return custom||$('slug').value;}
+ function key(){return $('ownerKey').value.trim();}
+ function say(msg,kind){$('status').textContent=msg;$('status').className='status '+(kind||'');}
+ function preview(src){$('preview').style.backgroundImage=src?'url('+src+')':'linear-gradient(135deg,#282544,#171526)';$('preview').textContent=src?'Saved background preview':'Your selected background preview appears here.';}
+ function shrink(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{let w=Math.min(1400,img.width),q=.82,out='';for(let n=0;n<7;n++){const c=document.createElement('canvas');c.width=w;c.height=Math.round(img.height*w/img.width);c.getContext('2d').drawImage(img,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<850000)break;w=Math.round(w*.8);q=Math.max(.55,q-.05);}URL.revokeObjectURL(url);out.length<900000?resolve(out):reject(new Error('Image is too large. Choose a smaller image.'));};img.onerror=()=>reject(new Error('Could not read that image.'));img.src=url;});}
+ async function request(slugValue,method,body){const headers={};if(method==='POST'){headers['Content-Type']='application/json';headers['X-Owner-Key']=key();}const url=API+(method==='GET'?'get-theme?slug='+encodeURIComponent(slugValue):'set-theme');const r=await fetch(url,{method,headers,body:body?JSON.stringify(body):undefined});let data={};try{data=await r.json();}catch(_){}if(!r.ok)throw new Error(data.error||('Request failed ('+r.status+')'));return data;}
+ $('image').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{selectedData=await shrink(f);selectedName=f.name.slice(0,60);preview(selectedData);say('Image ready. Tap Save background when ready.','good');}catch(err){say(err.message,'bad');}});
+ $('load').onclick=async()=>{try{say('Loading saved background…');const d=await request(slug(),'GET');selectedData=d.bg||'';selectedName=d.name||'';preview(selectedData);say(selectedData?'Saved background loaded.':'No saved background for this destination yet.',selectedData?'good':'');}catch(e){say(e.message,'bad');}};
+ $('save').onclick=async()=>{if(!key()){say('Enter your private OWNER_KEY first.','bad');return;}if(!selectedData){say('Choose an image first.','bad');return;}try{say('Saving…');await request(slug(),'POST',{slug:slug(),bg:selectedData,name:selectedName});say('Saved. The public page will now show this image.','good');}catch(e){say(e.message==='Not allowed'?'Access denied. Check OWNER_KEY in Netlify and try again.':e.message,'bad');}};
+ $('clear').onclick=async()=>{if(!key()){say('Enter your private OWNER_KEY first.','bad');return;}if(!confirm('Reset the saved background for '+slug()+'?'))return;try{say('Resetting…');await request(slug(),'POST',{slug:slug(),clear:true});selectedData='';preview('');say('Background reset for this destination.','good');}catch(e){say(e.message,'bad');}};
+})();
+</script></body></html>
