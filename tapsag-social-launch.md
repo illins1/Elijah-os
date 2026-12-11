@@ -27,6 +27,39 @@ Send a gift: https://tapsag.shop
 - [ ] Check public profile from a logged-out view.
 - [ ] Confirm old legacy imagery is replaced where controllable.
 
+## Visual identity, banners, covers and thumbnails — required launch assets
+
+The social launch is not complete until the channel/profile visuals and video covers are aligned. Preserve the existing TAPSAG brand kit and do not redesign the logo.
+
+### Master art direction
+- Premium, confident, high-contrast indigo/navy and gold; consistent T-ring mark.
+- Cormorant Garamond for expressive headline moments; Inter for supporting copy.
+- Headlines must be LARGE, BOLD, short (ideally 3–5 words), and readable at phone size.
+- Use one clear focal point per cover (a meaningful photo, expressive face, or product/gift visual); avoid clutter, tiny text, multiple competing messages, and unnecessary decorative elements.
+- Keep critical words and the T-ring inside each platform's safe display area; make separate crops/layouts where platform previews differ.
+- Use the same visual system across all platforms, but never stretch one banner or thumbnail into every format.
+
+### Required assets by platform
+- YouTube: channel banner with TAPSAG.shop, T-ring, and “TAKE A PICTURE. SEND A GIFT.”; matching profile avatar; a custom, bold cover/thumbnail for each of the first five videos.
+- Instagram: matching avatar; polished profile bio/link; coordinated Reel cover designs and first-grid appearance. Instagram does not use a traditional channel banner, so use the profile grid and Reel covers as the branded storefront.
+- TikTok: matching avatar; polished profile bio; coordinated video covers. TikTok does not use a traditional channel banner, so make the profile header and video-cover grid feel like the same brand.
+
+### First five cover headline directions
+1. TODAY IS A GIFT
+2. TAKE A PICTURE. SEND A GIFT.
+3. TURN A PHOTO INTO A GIFT
+4. LET THEM HEAR IT FROM YOU
+5. SOMEBODY NEEDS TO KNOW
+
+### Final visual QA
+- [ ] Review banner on desktop and mobile crop before publishing.
+- [ ] Check every cover at small phone-screen size; headline must be instantly readable.
+- [ ] Keep logo visible but secondary to the headline.
+- [ ] Ensure captions/cover text do not cover faces or important product details.
+- [ ] Export platform-specific covers in the correct aspect ratio and file requirements at upload time.
+- [ ] Check that all three profiles look like one company, not three unrelated accounts.
+- [ ] Elijah approves the final banner, avatar, and each of the five covers before upload.
+
 ## Master video export
 Use one clean vertical master for all three channels:
 - 1080 × 1920, 9:16, MP4 (H.264 video + AAC audio).
