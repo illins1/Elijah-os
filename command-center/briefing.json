@@ -1,7 +1,41 @@
 {
-  "updated": "2026-12-08T08:19:00-07:00",
-  "priority": "TAPSAG first. Friday, Dec 11, 2026 at 9:00 AM Denver time is the target for approved Scripture Edition Shorts/social rollout. Prepare assets and captions before then; no publishing without Elijah approval. E-commerce is the separate follow-on phase.",
+  "updated": "2026-12-13T10:55:00-07:00",
+  "priority": "TAPSAG first. Today (Sun Dec 13): 1) Stripe checkout test 2) Cash App receiving + payout check 3) Twilio SMS setup and test 4) Social publishing via Metricool. SMS stays Coming Soon until a real text is delivered. Nothing publishes, spends or deploys without Elijah's approval.",
   "cards": [
+    {
+      "title": "1. Stripe checkout test",
+      "status": "blocked",
+      "who": "Elijah + Claude",
+      "detail": "NOT tested. Stripe key and webhook secret are set in Netlify production; test vs live mode not confirmed. No checkout or webhook calls seen in the last day. Current code only opens checkout once Twilio is configured. A small owner-only test patch is prepared and awaits Elijah's approval.",
+      "url": "https://dashboard.stripe.com/",
+      "linkLabel": "Open Stripe",
+      "updated": "2026-12-13T10:55:00-07:00"
+    },
+    {
+      "title": "2. Cash App receiving + payouts",
+      "status": "todo",
+      "who": "Elijah",
+      "detail": "Not verified. The site links to $tapsag1. In the Cash App app confirm: that $tapsag1 is yours, identity verified, bank or debit card linked, limits and holds, one small receive and cash out.",
+      "updated": "2026-12-13T10:55:00-07:00"
+    },
+    {
+      "title": "3. Twilio SMS",
+      "status": "blocked",
+      "who": "Elijah + Claude",
+      "detail": "Missing in Netlify: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER, SMS_ENABLED. US carrier registration needed. Ask Twilio first: its policy requires consent from the recipient, and today the sender types the number. Tab stays Coming Soon.",
+      "url": "https://console.twilio.com/",
+      "linkLabel": "Open Twilio",
+      "updated": "2026-12-13T10:55:00-07:00"
+    },
+    {
+      "title": "4. Social publishing",
+      "status": "doing",
+      "who": "OJ + Elijah",
+      "detail": "Psalm 118:24 video published Dec 12 to Instagram, TikTok (@doas496) and YouTube. Nothing upcoming is scheduled. Two old drafts (Dec 4, Dec 6) are past due. Next in the series: Proverbs 3:5-6.",
+      "url": "https://app.metricool.com/",
+      "linkLabel": "Open Metricool",
+      "updated": "2026-12-13T10:55:00-07:00"
+    },
     {
       "title": "Ask OJ — ChatGPT",
       "status": "done",
@@ -12,22 +46,25 @@
       "updated": "2026-12-08T08:19:00-07:00"
     },
     {
-      "title": "TAPSAG Friday launch session",
-      "status": "doing",
-      "who": "Elijah + OJ",
-      "detail": "Target Friday Dec 11 at 9:00 AM America/Denver. Prepare 3-5 vertical Shorts, captions and platform versions. Review all placements in Metricool and schedule only after Elijah approves each. No auto-publishing without approval.",
-      "url": "https://app.metricool.com/",
-      "linkLabel": "Open Metricool",
-      "updated": "2026-12-06T20:30:00-07:00"
+      "title": "Email gift delivery",
+      "status": "done",
+      "who": "Claude",
+      "detail": "Production logs, last day: gift save and email send calls ran with no errors.",
+      "updated": "2026-12-13T10:55:00-07:00"
     },
     {
-      "title": "Metricool connections and draft",
+      "title": "Moderation and owner keys",
       "status": "doing",
+      "who": "Claude",
+      "detail": "OPENAI_API_KEY and OWNER_KEY are present in Netlify production. Live behavior not re-tested.",
+      "updated": "2026-12-13T10:55:00-07:00"
+    },
+    {
+      "title": "hello@tapsag.shop inbox",
+      "status": "todo",
       "who": "Elijah",
-      "detail": "Brand Tapsag.shop; Instagram tapsagshop; TikTok currently doas496; YouTube channel ID connected but identity must be confirmed. Existing Instagram post is a draft dated Dec 6 10:00 AM, now past; auto-publish is off. Review/reschedule Friday only after approval. Free plan limit: 20 network placements/month.",
-      "url": "https://app.metricool.com/",
-      "linkLabel": "Open Metricool",
-      "updated": "2026-12-06T20:30:00-07:00"
+      "detail": "Sends gifts, but a Dec 12 test showed it cannot receive mail. Public contact stays tapsag1940@gmail.com.",
+      "updated": "2026-12-13T10:55:00-07:00"
     },
     {
       "title": "Brand kit",
@@ -46,27 +83,6 @@
       "updated": "2026-12-06T20:30:00-07:00"
     },
     {
-      "title": "Resend email delivery",
-      "status": "done",
-      "who": "Elijah",
-      "detail": "Resend verified; production sender TAPSAG <hello@tapsag.shop>; email delivery test passed.",
-      "updated": "2026-12-06T20:30:00-07:00"
-    },
-    {
-      "title": "Stripe end-to-end test",
-      "status": "todo",
-      "who": "Elijah",
-      "detail": "Verify checkout, webhook and save-gift path before broad public promotion.",
-      "updated": "2026-12-06T20:30:00-07:00"
-    },
-    {
-      "title": "Image moderation and owner lock",
-      "status": "todo",
-      "who": "Elijah",
-      "detail": "Verify OPENAI_API_KEY moderation and OWNER_KEY protection in Netlify. Never put secret values in GitHub or public files.",
-      "updated": "2026-12-06T20:30:00-07:00"
-    },
-    {
       "title": "Social share preview cleanup",
       "status": "todo",
       "who": "OJ + Claude",
@@ -78,13 +94,6 @@
       "status": "todo",
       "who": "Elijah",
       "detail": "Resolve Instagram security/verification issue, align TikTok public handle with tapsagshop if approved, and confirm intended YouTube channel. No account disconnect or ownership change without approval.",
-      "updated": "2026-12-06T20:30:00-07:00"
-    },
-    {
-      "title": "SMS via Twilio",
-      "status": "blocked",
-      "who": "Elijah",
-      "detail": "Keep SMS labeled Coming Soon until Twilio is verified and end-to-end test passes.",
       "updated": "2026-12-06T20:30:00-07:00"
     },
     {

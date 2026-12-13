@@ -21,6 +21,23 @@ Elijah approved this order for today's work:
 
 Elijah remains final approver. No publishing, production changes, payments, spend, or deployments without explicit approval. Report verified completion separately from planned or pending work.
 
+## Verified status — Dec 13, 2026, 10:55 AM Denver (Claude)
+Checked: tapsag-shop code and production deploy (commit 5f8b190), Netlify variable names and last-day function counts, Metricool, and one connected Gmail inbox. Not checked: Stripe, Twilio and Cash App dashboards, or a fresh live test in a browser.
+
+| Item | Status | What is true | Next |
+|---|---|---|---|
+| Stripe checkout | Not tested | Secret key and webhook secret present in production; test/live mode unknown; no checkout or webhook calls in the last day | Elijah approves the owner-only test patch; confirms mode and webhook endpoint in Stripe |
+| Cash App $tapsag1 | Not verified | Link is in the site code | Elijah checks in the app |
+| Twilio SMS | Blocked, locked | TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER and SMS_ENABLED are absent | Resolve recipient-consent question with Twilio before spending |
+| Social | Resumed | Psalm 118:24 published Dec 12 to Instagram, TikTok (@doas496), YouTube; nothing upcoming scheduled | OJ prepares Proverbs 3:5-6; Elijah approves |
+| Email gifts | Working | Save and send calls with no errors in the last day | None |
+| OPENAI_API_KEY, OWNER_KEY | Present | In Netlify production; behavior not re-tested | Live moderation test |
+| hello@tapsag.shop | Send only | Inbound test bounced Dec 12 | Contact stays tapsag1940@gmail.com |
+
+**SMS design risk:** Twilio's messaging policy asks for consent from the message recipient and says third-party consent is not acceptable (https://www.twilio.com/en-us/legal/messaging-policy). TAPSAG texts a number typed by the sender, so approval is doubtful as designed. The free "Text" share button (sends from the sender's own phone) needs no Twilio.
+
+**Order note:** Stripe cannot be tested in the current code while SMS is closed, because checkout requires Twilio settings. The prepared patch removes that dependency for the owner only.
+
 ## Priority 1 — TAPSAG.shop
 **Website:** https://tapsag.shop  
 **Meaning:** Take A Picture, Send A Gift.  
@@ -37,7 +54,7 @@ Elijah remains final approver. No publishing, production changes, payments, spen
 - Video-gift flow, recipient page, success page, email, and share link have been reported working.
 - Resend sender is verified: TAPSAG <hello@tapsag.shop>.
 - Cash App payment link shown on the gift page: $tapsag1.
-- Still-open or not yet confirmed: Stripe end-to-end test; Netlify OPENAI_API_KEY / image-moderation setup; OWNER_KEY / owner-only background controls; Twilio A2P and phone/SMS setup. SMS is intentionally marked “Coming Soon” until approved and ready.
+- Still-open or not yet confirmed: Stripe end-to-end test; live moderation test; owner-only background controls; Twilio A2P and phone/SMS setup (see Verified status above). SMS is intentionally marked “Coming Soon” until approved and ready.
 - Do not claim an open item is complete without a fresh test or explicit confirmation from Elijah.
 - Netlify site previously identified as profound-bunny-f537d5; deploys from the main branch. Avoid paid services unless Elijah approves.
 
