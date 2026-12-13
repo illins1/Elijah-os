@@ -1,5 +1,5 @@
 # Elijah-os — Shared AI Team Briefing
-**Last updated:** December 8, 2026  
+**Last updated:** December 13, 2026  
 **Owner / final decision-maker:** Elijah
 
 ## How the team works
@@ -9,6 +9,17 @@
 - **Elijah:** owns the projects and makes final decisions. Nothing is published, deployed to production, spent, or sent on Elijah's behalf without his explicit approval.
 
 These assistants do **not** automatically share chats or memory. This document is the shared project context. At the start of a new assistant session, Elijah should paste this briefing or the relevant sections and ask the assistant to read it before proposing changes. After important decisions, update this file so the team stays aligned. Do not assume another assistant has seen a conversation unless Elijah says so.
+
+## Today's execution brief — Sunday, December 13, 2026 (Denver)
+
+Elijah approved this order for today's work:
+1. Finish Stripe checkout verification end to end. Confirm account/live-mode readiness, the correct TAPSAG checkout amount and product, payment confirmation, return/success page, and refund/test cleanup as appropriate. Do not expose secret keys or make a real charge without Elijah's approval.
+2. Verify Cash App receiving and payout setup for the displayed destination $tapsag1. Confirm the account identity, receiving capability, linked bank/debit destination, and any account limits or verification holds. Do not claim payouts are ready until the account itself confirms.
+3. Complete Twilio/SMS readiness. The previously reported blocker was missing Twilio Account SID, Auth Token, and sending phone number in Netlify. Check Twilio account/A2P requirements and Netlify production variables; keep SMS locked until a real end-to-end send and payment flow passes.
+4. Resume social publishing through Metricool. Current Metricool brand lookup (Dec 13) confirms brand "Tapsag.shop", brand ID 6841557, timezone America/Denver, Instagram connection label "tapsagshop", TikTok connection label "doas496", and YouTube channel ID UCSbg3zxT5kVK-RJQlBKFmEA. These are connected identifiers, not proof that each is the intended public account. Metricool returned zero scheduled posts for Dec 13–14, 2026. Verify account destinations and content with Elijah before scheduling or publishing.
+5. Keep the Command Center's shared AI team briefing current. OJ can update this file in GitHub; Claude must read the latest main-branch version at the start of its session. GitHub is the shared handoff/source of truth, not a live chat bridge.
+
+Elijah remains final approver. No publishing, production changes, payments, spend, or deployments without explicit approval. Report verified completion separately from planned or pending work.
 
 ## Priority 1 — TAPSAG.shop
 **Website:** https://tapsag.shop  
