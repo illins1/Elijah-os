@@ -157,3 +157,9 @@ Effective immediately, every TAPSAG post published on the three launch platforms
 - Before scheduling or publishing, verify the website destination, profile link, caption/description, and CTA on all three platforms. If a required link is missing or broken, stop and fix it before publishing.
 - Nothing publishes without Elijah's approval. OJ owns messaging/captions/CTA; Claude handles technical/social workflow; Elijah makes final approval.
 
+## Operating agreement — keep TAPSAG simple, clean, and aligned
+- Elijah's confirmed paid SMS price is **$1.99 per delivery**. Customer pays through Stripe; proceeds go to Elijah's Stripe account. The SMS delivery cost is ordinary overhead already accounted for in the price. Do not reopen pricing, propose revenue splits, or add fees unless Elijah asks.
+- Keep the product and launch straightforward. Prioritize a clean customer experience, reliable delivery, and protecting the sender, recipient, and TAPSAG. Do not add complexity or over-engineer.
+- Treat Elijah's explicit decisions as settled requirements. OJ, Claude, Perplexity, and any other helper should refer to this shared briefing as the source of truth when available; do not reinterpret or renegotiate settled decisions.
+- No production deployment, paid spend, public publishing, or unlocking paid SMS without Elijah's approval. Preserve recipient consent and applicable messaging requirements.
+
