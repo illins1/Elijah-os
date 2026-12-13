@@ -38,6 +38,23 @@ Checked: tapsag-shop code and production deploy (commit 5f8b190), Netlify variab
 
 **Order note:** Stripe cannot be tested in the current code while SMS is closed, because checkout requires Twilio settings. The prepared patch removes that dependency for the owner only.
 
+## Elijah's product decision — paid $1.99 SMS stays in scope (Dec 13, 2026)
+
+Elijah explicitly wants to preserve and finish the paid $1.99 SMS gift-delivery feature. Do not treat the free native phone-share option as a replacement for the paid TAPSAG SMS product. They are separate:
+- Free share: opens the sender's own messaging app; no TAPSAG SMS charge.
+- Paid SMS: TAPSAG sends one gift text through its messaging provider after checkout, with clear delivery status.
+
+Do not remove, quietly hide, or abandon the paid SMS feature. Keep it visibly "Coming Soon" until provider approval, recipient-consent controls, registration/verification, payment and delivery are all tested. Do not charge customers while SMS is unavailable.
+
+### Required technical/compliance investigation for Claude
+- Review the current Twilio Messaging Policy and the current Toll-Free Verification requirements, not only the generic A2P 10DLC route.
+- Twilio's current Toll-Free Verification guidance describes a possible consumer-driven, individually selected, one-time message use case, but requires the sender to affirm that the recipient has already given prior consent; it also requires clear sender identity/purpose and disclosures. Investigate whether this exact TAPSAG gift flow qualifies and get confirmation from Twilio before buying/registering a number or enabling sends.
+- Do not assume the sender's phone-number entry alone equals recipient consent. Do not design around unsolicited surprise texts. If the sender cannot truthfully confirm prior recipient permission, block the paid SMS send and offer the free native share instead.
+- Assess whether a verified toll-free number is a better fit than 10DLC for this one-time consumer-initiated gift message; compare costs, approval requirements and expected time. No purchase/spend without Elijah's approval.
+- If a permitted route exists, design an explicit unchecked sender attestation that they have the recipient's prior consent for this one-time TAPSAG gift text; identify TAPSAG and the sender in the message; include required HELP/STOP, message/data-rate and privacy/terms disclosures; retain consent evidence; implement opt-out and abuse controls. Validate exact language and flow with Twilio before release.
+- Keep the $1.99 price/checkout product in the product plan, but separate Stripe checkout testing from Twilio availability using an owner-only, test-mode-only path. Never make a real charge for the owner test without Elijah's explicit approval. A successful Stripe test must not send a real SMS.
+- Preserve the free email gift and free native phone-share paths regardless of paid SMS status.
+
 ## Priority 1 — TAPSAG.shop
 **Website:** https://tapsag.shop  
 **Meaning:** Take A Picture, Send A Gift.  
