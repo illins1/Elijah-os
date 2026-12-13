@@ -145,3 +145,15 @@ Purpose: phone-first home-screen briefing and lightweight control center.
 7. When doing research, provide current sources and dates; separate sourced facts from opinion.
 8. After a material decision or completed task, provide a short update that Elijah can add to this shared briefing. Do not claim other assistants have been notified automatically.
 9. If instructions conflict, ask Elijah. His latest explicit decision takes precedence.
+
+## TAPSAG social publishing standard — website destination required
+Effective immediately, every TAPSAG post published on the three launch platforms (YouTube, Instagram, TikTok) must include a clear, working path to https://tapsag.shop. This is a required publishing checklist item, not optional.
+
+- YouTube: put https://tapsag.shop in the video description, preferably near the top; add a pinned comment with the link when appropriate. Confirm the description link is clickable.
+- Instagram: keep https://tapsag.shop in the profile website link; captions should clearly say "Visit the link in our bio" (or equivalent). Check that the profile link is present and correct before publishing.
+- TikTok: keep https://tapsag.shop in the profile website link when the account's profile-link feature is available; captions/on-screen CTA should direct viewers to the profile link. If the account cannot display a clickable website link yet, do not imply the caption URL is clickable—use a clear profile/search instruction and flag the limitation to Elijah.
+- Every video/caption/description must explain the offer in plain language: "Send a photo or video, add Scripture and a personal note, and give someone a meaningful gift." Adapt wording to fit the platform and creative, but retain the meaning.
+- Include a direct call to action such as "Create your gift at tapsag.shop." Keep the site URL visible/readable in YouTube descriptions and wherever clickable links are supported.
+- Before scheduling or publishing, verify the website destination, profile link, caption/description, and CTA on all three platforms. If a required link is missing or broken, stop and fix it before publishing.
+- Nothing publishes without Elijah's approval. OJ owns messaging/captions/CTA; Claude handles technical/social workflow; Elijah makes final approval.
+
