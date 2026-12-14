@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#111318">
+<title>TAPSAG Product Discovery — Command Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111318;--card:#1B1E26;--line:#2A2E38;--gold:#F2A93B;--gold-dim:#8a6420;--sky:#4FA8D8;--text:#EDEEF2;--muted:#9BA0AA;--green:#4CAF6D;--red:#E3584B;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0 auto;max-width:760px;min-height:100vh;padding:0 0 100px;background:var(--bg);color:var(--text);font:400 15px/1.5 Inter,system-ui,sans-serif}
+header{padding:14px 16px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(17,19,24,.97);z-index:5}
+header a{color:var(--gold);text-decoration:none;font-weight:700;display:inline-flex;min-height:38px;align-items:center}
+h1,h2,.big{font-family:'Barlow Condensed',sans-serif;margin:0;line-height:1.12}
+h1{font-size:30px}h2{font-size:23px;color:var(--gold);margin:20px 0 8px}
+.sub{color:var(--muted);font-size:12px}
+main{padding:14px 16px}
+.hero{padding:16px;border:1px solid var(--gold-dim);border-radius:16px;background:linear-gradient(135deg,rgba(242,169,59,.12),var(--card))}
+.hero strong{color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}
+.stat{text-align:center}.stat b{display:block;font:700 25px 'Barlow Condensed';color:var(--gold)}.stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;border:1px solid var(--gold-dim);border-radius:10px;background:transparent;color:var(--gold);font:700 13px Inter,sans-serif;text-decoration:none;cursor:pointer}
+button.primary,.btn.primary{background:var(--gold);border-color:var(--gold);color:#1a1300}
+button.danger{border-color:#783c37;color:#ff9b91}
+input,select,textarea{width:100%;min-height:44px;margin-top:5px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#0c0e13;color:var(--text);font:400 15px Inter,sans-serif}
+textarea{min-height:100px;resize:vertical}
+label{display:block;margin:10px 0 0;color:var(--muted);font-size:12px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.source{display:flex;align-items:center;gap:9px;min-height:54px;padding:10px;border:1px solid var(--line);border-radius:11px;color:var(--text);text-decoration:none;background:var(--card);font-size:13px;font-weight:600}
+.source span{color:var(--gold);font-size:18px}
+.product{margin:10px 0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.product-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.product-title{font-weight:700;font-size:16px}
+.pill{display:inline-block;padding:3px 8px;border:1px solid var(--gold-dim);border-radius:99px;color:var(--gold);font-size:10px;font-weight:700;text-transform:uppercase}
+.pill.good{border-color:var(--green);color:var(--green)}
+.pill.hold{border-color:#8b8f98;color:#b6bbc4}
+.product p{margin:8px 0;color:var(--muted);font-size:13px}
+.product-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.product-actions button{flex:1}
+.empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.note{padding:12px;border-left:3px solid var(--sky);background:rgba(79,168,216,.08);border-radius:8px;color:#cbd8e2;font-size:12px}
+.range{display:flex;align-items:center;gap:10px}.range input{flex:1}
+footer{padding:0 16px;color:var(--muted);font-size:11px}
+@media(min-width:600px){main{padding:18px 22px}.sources{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><a href="../">‹ Command Center</a><div class="sub">TAPSAG · RESEARCH & CURATION</div><h1>PRODUCT DISCOVERY</h1><div class="sub">Find it · Validate it · Curate it · Build it</div></header>
+<main>
+<section class="hero">
+ <strong>Faith and meaningful gifts lead.</strong> Keep looking broadly, too: digital prints, calendars, planners, journals, business templates, family resources, artwork, ebooks and other useful downloads for everyday people, churches and businesses.
+ <div class="sub" style="margin-top:8px">Research can suggest. Elijah decides. Nothing is listed or published from this workspace.</div>
+</section>
+<div class="stats">
+ <div class="stat"><b id="count-all">0</b><span>Saved ideas</span></div>
+ <div class="stat"><b id="count-review">0</b><span>To review</span></div>
+ <div class="stat"><b id="count-approved">0</b><span>Approved to create</span></div>
+</div>
+
+<h2>1 · Research sources</h2>
+<p class="sub">Open a source, investigate a category, then save promising candidates below. Check actual listings and dates; don't treat ad longevity, search interest or marketplace estimates as proof of sales.</p>
+<div class="sources">
+ <a class="source" href="https://trends.google.com/trends/" target="_blank" rel="noopener"><span>↗</span>Google Trends</a>
+ <a class="source" href="https://www.etsy.com/" target="_blank" rel="noopener"><span>↗</span>Etsy marketplace</a>
+ <a class="source" href="https://www.facebook.com/ads/library/" target="_blank" rel="noopener"><span>↗</span>Meta Ad Library</a>
+ <a class="source" href="https://www.reddit.com/search/" target="_blank" rel="noopener"><span>↗</span>Reddit search</a>
+ <a class="source" href="https://gumroad.com/discover" target="_blank" rel="noopener"><span>↗</span>Gumroad Discover</a>
+ <a class="source" href="https://www.youtube.com/" target="_blank" rel="noopener"><span>↗</span>YouTube research</a>
+</div>
+<div class="card" style="margin-top:10px">
+ <label>Research focus
+  <select id="focus">
+   <option>Faith, Scripture and meaningful gifts (priority)</option>
+   <option>Digital prints, wall art and calendars</option>
+   <option>Planners, journals and personal organization</option>
+   <option>Business templates and productivity tools</option>
+   <option>Family, education and children's activities</option>
+   <option>Broad discovery across all categories</option>
+  </select>
+ </label>
+ <div class="row" style="margin-top:10px"><button class="primary" id="copy-prompt">Copy research brief</button><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a></div>
+ <p class="sub">The brief asks for evidence, direct source links, date checked, competition, licensing and TAPSAG fit. It does not run a background scan.</p>
+</div>
+
+<h2>2 · Add an opportunity</h2>
+<div class="card">
+ <label>Product or opportunity name<input id="name" placeholder="e.g. 2027 Scripture wall calendar"></label>
+ <div class="grid2">
+  <label>Category<select id="category"><option>Faith & Scripture</option><option>Meaningful gifts</option><option>Digital prints & wall art</option><option>Calendars</option><option>Planners & journals</option><option>Business templates</option><option>Family & education</option><option>Ebooks & guides</option><option>Other digital products</option></select></label>
+  <label>Audience<select id="audience"><option>Individuals</option><option>Families</option><option>Churches & ministries</option><option>Small businesses</option><option>Creators & professionals</option><option>General audience</option></select></label>
+ </div>
+ <label>Source URL<input id="source" type="url" placeholder="https://..."></label>
+ <label>What evidence did you find?<textarea id="evidence" placeholder="Sales evidence if verifiable, reviews, trend direction, recurring complaints, ad activity, listing age..."></textarea></label>
+ <div class="grid2">
+  <label>Demand (0–2)<select id="demand"><option value="0">Not checked</option><option value="1">Some evidence</option><option value="2">Strong evidence</option></select></label>
+  <label>Growth (0–2)<select id="growth"><option value="0">Not checked</option><option value="1">Some evidence</option><option value="2">Strong evidence</option></select></label>
+  <label>Opportunity (0–2)<select id="competition"><option value="0">Not checked</option><option value="1">Some gap</option><option value="2">Clear gap</option></select></label>
+  <label>TAPSAG fit (0–2)<select id="fit"><option value="0">Not checked</option><option value="1">Possible fit</option><option value="2">Strong fit</option></select></label>
+  <label>Original quality potential (0–2)<select id="quality"><option value="0">Not checked</option><option value="1">Possible</option><option value="2">Strong</option></select></label>
+  <label>Estimated price (optional)<input id="price" inputmode="decimal" placeholder="$"></label>
+ </div>
+ <label>Risks, rights or next verification step<textarea id="risks" placeholder="Check commercial-use rights, fonts, artwork, trademarks, source reliability, delivery format..."></textarea></label>
+ <div class="row" style="margin-top:12px"><button class="primary" id="save-product">Save opportunity</button><button id="clear-form">Clear</button></div>
+</div>
+
+<h2>3 · Your review queue</h2>
+<div class="row" id="filters" style="margin-bottom:10px">
+ <button data-filter="all" class="primary">All</button><button data-filter="Review">To review</button><button data-filter="Approved to create">Approved</button><button data-filter="Hold">Hold</button>
+</div>
+<div id="products"><div class="empty">No opportunities saved yet. Add the first one above.</div></div>
+
+<h2>4 · Backup and handoff</h2>
+<div class="card">
+ <p class="sub">Saved opportunities stay in this browser on this device. Export a backup before changing phones or clearing browser data.</p>
+ <div class="row"><button id="export">Export backup</button><button id="import">Import backup</button><button class="danger" id="clear-all">Clear all</button></div>
+ <input type="file" id="import-file" accept="application/json" hidden>
+</div>
+<div class="note">Important limitation: this first release is a phone-friendly research and curation workspace. Marketplace connectors, scheduled background scans, shared cloud sync and automatic store publishing are not connected yet. The saved queue is local to this browser. We should add authenticated shared storage and scheduled research only after choosing the sources and permissions.</div>
+</main>
+<footer>Command Center · TAPSAG first · Human approval required before product creation or publication.</footer>
+<script>
+(function(){
+const KEY='tapsag-product-discovery-v1';let items=[];let filter='all';
+try{items=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(items))items=[]}catch(e){items=[]}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const score=p=>['demand','growth','competition','fit','quality'].reduce((n,k)=>n+(Number(p[k])||0),0);
+function persist(){localStorage.setItem(KEY,JSON.stringify(items))}
+function draw(){
+ $('count-all').textContent=items.length;
+ $('count-review').textContent=items.filter(p=>p.status==='Review').length;
+ $('count-approved').textContent=items.filter(p=>p.status==='Approved to create').length;
+ const shown=items.filter(p=>filter==='all'||p.status===filter);
+ $('products').innerHTML=shown.length?shown.slice().reverse().map(p=>'<article class="product"><div class="product-head"><div><div class="product-title">'+esc(p.name)+'</div><div class="sub">'+esc(p.category)+' · '+esc(p.audience)+' · '+esc(p.date)+'</div></div><span class="pill '+(p.status==='Approved to create'?'good':p.status==='Hold'?'hold':'')+'">'+esc(p.status)+'</span></div><div class="row" style="align-items:center;margin-top:8px"><b class="big">'+score(p)+'/10</b><span class="sub">Research score · '+esc(p.price||'Price not set')+'</span></div><p>'+esc(p.evidence||'No evidence notes yet.')+'</p>'+(p.source?'<a href="'+esc(p.source)+'" target="_blank" rel="noopener">Open source listing ↗</a>':'')+(p.risks?'<p><b>Risks / next step:</b> '+esc(p.risks)+'</p>':'')+'<div class="product-actions"><button data-action="Approved to create" data-id="'+esc(p.id)+'">Approve to create</button><button data-action="Hold" data-id="'+esc(p.id)+'">Hold</button><button class="danger" data-action="Rejected" data-id="'+esc(p.id)+'">Reject</button><button data-action="Review" data-id="'+esc(p.id)+'">Needs review</button></div></article>').join(''):'<div class="empty">Nothing in this view yet.</div>';
+ document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('primary',b.dataset.filter===filter));
+}
+function clearForm(){['name','source','evidence','price','risks'].forEach(id=>$(id).value='');['demand','growth','competition','fit','quality'].forEach(id=>$(id).value='0')}
+$('save-product').addEventListener('click',()=>{
+ const name=$('name').value.trim();if(!name){$('name').focus();return}
+ const p={id:String(Date.now())+'-'+Math.random().toString(36).slice(2,7),name,category:$('category').value,audience:$('audience').value,source:$('source').value.trim(),evidence:$('evidence').value.trim(),demand:$('demand').value,growth:$('growth').value,competition:$('competition').value,fit:$('fit').value,quality:$('quality').value,price:$('price').value.trim(),risks:$('risks').value.trim(),status:'Review',date:new Date().toLocaleDateString()};
+ items.push(p);persist();clearForm();filter='all';draw();$('products').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('clear-form').addEventListener('click',clearForm);
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;draw()}});
+$('products').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const p=items.find(x=>x.id===b.dataset.id);if(p){p.status=b.dataset.action;persist();draw()}});
+const prompt=()=>`Research digital product opportunities for TAPSAG. Priority: faith, Scripture and meaningful gifts, while also searching broadly for digital prints, wall art, calendars, planners, journals, business templates, family resources, educational printables, ebooks and useful downloads for individuals, churches and businesses. Focus: ${$('focus').value}. Use Etsy, Google Trends, Meta Ad Library, Reddit, Gumroad and YouTube where accessible. Return 5-10 candidates with direct source URLs and date checked. For each, separate verified facts from estimates; report sales only when a source exposes them, listing age, reviews, competition, trend direction, recurring customer complaints, evidence of sustained ads, audience, possible price range, creation effort, differentiation, commercial-use/licensing risks and fit with TAPSAG. Score demand, growth, competitive opportunity, TAPSAG fit and ability to create an original quality product from 0-2 each. Do not copy competitors' artwork, text, templates or protected assets. Do not invent sales figures or claim access to blocked data. Recommend only candidates worth manual verification. Nothing is approved for production or publication until Elijah decides.`;
+$('copy-prompt').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(prompt());$('copy-prompt').textContent='Copied research brief'}catch(e){window.prompt('Copy this research brief:',prompt())}});
+$('export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),items},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tapsag-product-discovery-backup.json';a.click();URL.revokeObjectURL(a.href)});
+$('import').addEventListener('click',()=>$('import-file').click());
+$('import-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());const incoming=Array.isArray(data)?data:data.items;if(!Array.isArray(incoming))throw new Error('Invalid backup');items=incoming.filter(p=>p&&p.name).map(p=>({...p,id:p.id||String(Date.now()+Math.random())}));persist();draw();alert('Backup imported.')}catch(err){alert('That backup could not be read.')}e.target.value=''});
+$('clear-all').addEventListener('click',()=>{if(confirm('Delete every saved opportunity from this browser? Export a backup first if needed.')){items=[];persist();draw()}});
+draw();
+})();
+</script>
+</body>
+</html>
