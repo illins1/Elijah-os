@@ -72,6 +72,29 @@ a{color:var(--gold)}header{padding:8px 0 18px;border-bottom:1px solid var(--line
 <div class="warning" style="margin-top:12px">We never promise that a business will be recommended or cited by an AI answer engine. We can improve crawl access, source quality and factual consistency; the platforms decide what they show.</div>
 </section>
 
+<section class="card" id="field-desk">
+<h2>Field Capture &amp; Research Desk</h2>
+<p>Spot something worth remembering? Capture it here. Add a photo, record what you're thinking, paste the website/video link, and save it as a research lead. Entries and attachments stay in this browser on this device.</p>
+<div class="grid">
+<div class="platform"><strong>Scripture &amp; faith research</strong><p>Study passages, compare translations, discover ministry topics and supporting references.</p><a href="https://www.biblegateway.com/" target="_blank" rel="noopener">Bible Gateway →</a><br><a href="https://www.biblehub.com/" target="_blank" rel="noopener">Bible Hub →</a><br><a href="https://www.youversion.com/" target="_blank" rel="noopener">YouVersion →</a></div>
+<div class="platform"><strong>Business &amp; market research</strong><p>Explore local businesses, customer needs, trends and potential improvements.</p><a href="https://trends.google.com/" target="_blank" rel="noopener">Google Trends →</a><br><a href="https://www.google.com/maps" target="_blank" rel="noopener">Google Maps →</a><br><a href="https://www.yelp.com/" target="_blank" rel="noopener">Yelp →</a></div>
+<div class="platform"><strong>Unique niches &amp; new ideas</strong><p>Find creators, unusual products, small communities and emerging concepts.</p><a href="https://www.producthunt.com/" target="_blank" rel="noopener">Product Hunt →</a><br><a href="https://www.indiehackers.com/" target="_blank" rel="noopener">Indie Hackers →</a><br><a href="https://www.kickstarter.com/" target="_blank" rel="noopener">Kickstarter →</a><br><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube →</a><br><a href="https://vimeo.com/" target="_blank" rel="noopener">Vimeo →</a></div>
+</div>
+<div style="margin-top:14px">
+<label for="leadType"><b>What kind of lead is this?</b></label>
+<select id="leadType" style="width:100%;padding:12px;margin:6px 0 12px;border-radius:9px;background:#151821;color:var(--text);border:1px solid var(--line)">
+<option>Business opportunity</option><option>Local business to improve</option><option>Scripture / faith research</option><option>Unique niche / creator</option><option>Website / video to study</option><option>Client idea</option><option>General observation</option></select>
+<label for="leadTitle"><b>Short title / business name</b></label><input id="leadTitle" placeholder="Example: Family-owned shop on Broadway" style="width:100%;padding:12px;margin:6px 0 12px;border-radius:9px;background:#151821;color:var(--text);border:1px solid var(--line)">
+<label for="leadUrl"><b>Website, video or map link (optional)</b></label><input id="leadUrl" type="url" placeholder="https://" style="width:100%;padding:12px;margin:6px 0 12px;border-radius:9px;background:#151821;color:var(--text);border:1px solid var(--line)">
+<label for="leadNotes"><b>What did you notice? What could we do?</b></label><textarea id="leadNotes" rows="4" placeholder="Speak or type your idea here. Example: Their website is hard to use on a phone. They could use a simple menu, better photos and a missed-call follow-up..." style="width:100%;padding:12px;margin:6px 0 12px;border-radius:9px;background:#151821;color:var(--text);border:1px solid var(--line);font:inherit"></textarea>
+<div class="grid">
+<div class="platform"><strong>📷 Take a picture</strong><p>Opens your phone camera. Choose the photo to attach to this lead.</p><input id="leadPhoto" type="file" accept="image/*" capture="environment" style="width:100%;font-size:12px"></div>
+<div class="platform"><strong>🎙 Record a voice note</strong><p>Record your thoughts right here. Tap stop when finished.</p><div class="row"><button id="recordStart" class="link" type="button">Start recording</button><button id="recordStop" class="link" type="button" disabled>Stop</button></div><div id="recordStatus" class="muted" style="margin-top:8px">No recording yet.</div></div></div>
+<div id="photoPreview" style="margin-top:10px"></div>
+<div class="row" style="margin-top:14px"><button id="saveLead" class="link" type="button" style="border-color:var(--gold);color:var(--gold)">Save research lead</button><span id="saveStatus" class="muted" aria-live="polite"></span></div></div>
+<div style="border-top:1px solid var(--line);margin-top:18px;padding-top:14px"><div class="row"><h2 style="margin:0">Saved field notes</h2><span id="leadCount" class="tag">0 saved</span></div><div id="savedLeads" style="margin-top:10px"><p>No notes saved yet.</p></div></div>
+</section>
+
 <section class="card">
 <h2>4 · Repeatable client onboarding checklist</h2>
 <p>Check off progress on this device. This checklist is a local working aid, not a connected verification system.</p>
@@ -109,4 +132,27 @@ document.getElementById('reset').addEventListener('click',()=>{if(confirm('Reset
 render();
 })();
 </script>
-</body></html>
+<script>
+(function(){
+const DB='mhai-field-research',STORE='leads';let db,photoFile=null,audioBlob=null,recorder=null,chunks=[];
+const $=id=>document.getElementById(id);
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
+function store(mode){return db.transaction(STORE,mode).objectStore(STORE)}
+function all(){return new Promise((resolve,reject)=>{const r=store('readonly').getAll();r.onsuccess=()=>resolve(r.result.reverse());r.onerror=()=>reject(r.error)})}
+function save(item){return new Promise((resolve,reject)=>{const r=store('readwrite').add(item);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function remove(id){return new Promise((resolve,reject)=>{const r=store('readwrite').delete(id);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+function objurl(blob){return URL.createObjectURL(blob)}
+function render(items){$('leadCount').textContent=items.length+' saved';const root=$('savedLeads');root.innerHTML='';if(!items.length){root.innerHTML='<p>No notes saved yet. Your next observation can start here.</p>';return}
+items.forEach(item=>{const card=document.createElement('div');card.className='platform';card.style.marginBottom='10px';const title=document.createElement('strong');title.textContent=item.title||item.type;const meta=document.createElement('div');meta.className='muted';meta.textContent=item.type+' · '+new Date(item.date).toLocaleString();const note=document.createElement('p');note.style.whiteSpace='pre-wrap';note.textContent=item.notes||'No written notes.';card.append(title,meta,note);
+if(item.url){const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener';link.textContent='Open source link →';card.append(link)}
+if(item.photo){const src=objurl(item.photo),img=document.createElement('img');img.src=src;img.alt='Captured field photo';img.style.cssText='display:block;width:100%;max-height:260px;object-fit:contain;border-radius:8px;margin-top:10px';card.append(img);const dl=document.createElement('a');dl.href=src;dl.download='field-photo-'+item.id;dl.textContent='Download photo';dl.style.display='block';card.append(dl)}
+if(item.audio){const src=objurl(item.audio),audio=document.createElement('audio');audio.controls=true;audio.src=src;audio.style.cssText='width:100%;margin-top:10px';card.append(audio);const dl=document.createElement('a');dl.href=src;dl.download='voice-note-'+item.id+'.webm';dl.textContent='Download voice note';dl.style.display='block';card.append(dl)}
+const del=document.createElement('button');del.className='link';del.type='button';del.textContent='Delete note';del.style.marginTop='10px';del.addEventListener('click',async()=>{if(confirm('Delete this saved field note and its attachments?')){await remove(item.id);refresh()}});card.append(del);root.append(card)})}
+async function refresh(){render(await all())}
+$('leadPhoto').addEventListener('change',e=>{photoFile=e.target.files&&e.target.files[0]||null;$('photoPreview').innerHTML='';if(photoFile){const img=document.createElement('img');img.src=objurl(photoFile);img.alt='Photo selected for this note';img.style.cssText='max-width:100%;max-height:220px;border-radius:10px';$('photoPreview').append(img);const cap=document.createElement('div');cap.className='muted';cap.textContent='Photo ready to save: '+photoFile.name;$('photoPreview').append(cap)}});
+$('recordStart').addEventListener('click',async()=>{try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw new Error('Audio recording is not supported in this browser. Try the phone browser on the secure Command Center page.');const stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];const mime=MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?'audio/webm;codecs=opus':'';recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{audioBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});stream.getTracks().forEach(t=>t.stop());$('recordStatus').textContent='Voice note ready. It will be saved with your research lead.'};recorder.start();$('recordStart').disabled=true;$('recordStop').disabled=false;$('recordStatus').textContent='Recording… speak your observation.'}catch(e){$('recordStatus').textContent=e.message||'Could not start microphone. Check browser permission.'}});
+$('recordStop').addEventListener('click',()=>{if(recorder&&recorder.state!=='inactive'){recorder.stop();$('recordStart').disabled=false;$('recordStop').disabled=true}});
+$('saveLead').addEventListener('click',async()=>{const title=$('leadTitle').value.trim(),notes=$('leadNotes').value.trim(),url=$('leadUrl').value.trim();if(!title&&!notes&&!photoFile&&!audioBlob){$('saveStatus').textContent='Add a title, note, photo or voice recording first.';return}try{await save({type:$('leadType').value,title,notes,url,photo:photoFile,audio:audioBlob,date:Date.now()});$('leadTitle').value='';$('leadUrl').value='';$('leadNotes').value='';$('leadPhoto').value='';$('photoPreview').innerHTML='';photoFile=null;audioBlob=null;$('recordStatus').textContent='No recording yet.';$('saveStatus').textContent='Saved on this device.';await refresh()}catch(e){$('saveStatus').textContent='Could not save. Check available device storage.'}});
+openDB().then(refresh).catch(()=>$('savedLeads').textContent='Local storage is unavailable in this browser. Check browser settings and try again.');
+})();
+</script>\n</body></html>
