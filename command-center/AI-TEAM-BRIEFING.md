@@ -38,6 +38,25 @@ Checked: tapsag-shop code and production deploy (commit 5f8b190), Netlify variab
 
 **Order note:** Stripe cannot be tested in the current code while SMS is closed, because checkout requires Twilio settings. The prepared patch removes that dependency for the owner only.
 
+## Reciprocal gift + private SMS test — Dec 14, 2026 (Claude): built, NOT deployed
+Awaiting Elijah's approval. Live tapsag.shop is unchanged.
+- Built and tested locally (phone + desktop, email/SMS/storage simulated): pass-it-on section on the gift page, gift link preview, anonymous source counts, sender permission box for SMS (hidden while locked), owner-only Stripe test (test keys only, sends no text), owner-only one-number Twilio test.
+- Not tested: real email from the new build, real Twilio send, real Stripe test, link previews on real apps.
+- Needs from Elijah: deploy approval; Stripe test key + test webhook secret; Twilio account, number and test number in Netlify. Do not set SMS_ENABLED.
+- Open: written confirmation from Twilio that a sender-attested gift text is allowed. Its policy rejects third-party consent, so the permission box alone may not qualify.
+
+### Social links (use in bios and descriptions; show tapsag.shop on screen in videos)
+| Platform | Link |
+|---|---|
+| Instagram | https://tapsag.shop/?src=instagram |
+| TikTok | https://tapsag.shop/?src=tiktok |
+| YouTube | https://tapsag.shop/?src=youtube |
+| Facebook | https://tapsag.shop/?src=facebook |
+| X | https://tapsag.shop/?src=x |
+| LinkedIn | https://tapsag.shop/?src=linkedin |
+
+Tracking tags count only after deploy. Each intro video: one verse, show the gift being made, end on "Create your gift at tapsag.shop".
+
 ## Elijah's product decision — paid $1.99 SMS stays in scope (Dec 13, 2026)
 
 Elijah explicitly wants to preserve and finish the paid $1.99 SMS gift-delivery feature. Do not treat the free native phone-share option as a replacement for the paid TAPSAG SMS product. They are separate:
