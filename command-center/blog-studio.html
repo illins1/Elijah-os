@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111318"><title>Blog Studio — Command Center</title>
+<style>
+:root{--bg:#111318;--card:#1B1E26;--line:#2A2E38;--gold:#F2A93B;--sky:#4FA8D8;--text:#EDEEF2;--muted:#9A9EAA;--green:#4CAF6D}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif;max-width:760px;margin:auto;padding:0 14px 50px}
+header{padding:18px 2px 12px;border-bottom:1px solid var(--line)}a{color:var(--sky)}h1{font-size:26px;margin:3px 0}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin:14px 0}
+h2{font-size:18px;color:var(--gold);margin:0 0 10px}.hint{color:var(--muted);font-size:12px}
+label{display:block;color:var(--muted);font-size:12px;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;background:#12151c;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;min-height:44px}
+textarea{min-height:150px;resize:vertical}button{min-height:44px;border:1px solid var(--gold);border-radius:10px;background:transparent;color:var(--gold);padding:9px 13px;font-weight:800;font-size:13px}
+button.primary{background:var(--gold);color:#17120a}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#drafts button{width:100%;text-align:left;margin:4px 0;border-color:var(--line);color:var(--text)}
+.notice{border-left:3px solid var(--sky);padding:9px 11px;background:#121923;color:var(--muted);font-size:12px;border-radius:7px}
+#preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#12151c;padding:12px;border-radius:10px;font-size:13px;max-height:360px;overflow:auto}
+@media(max-width:520px){.grid{grid-template-columns:1fr}body{padding-bottom:35px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Mile High AI · Command Center</div><h1>Multi-Site Blog Studio</h1><div class="hint">Create, optimize, review and package articles for TAPSAG, Mile High AI and client websites.</div><p><a href="./index.html">← Back to Command Center</a></p></header>
+<div class="card">
+<h2>1 · Choose the publication</h2>
+<label for="lane">Publication</label><select id="lane"><option value="tapsag">TAPSAG.shop — Scripture Edition</option><option value="mhai">Mile High AI — Denver / Front Range</option><option value="client">Client business website</option></select>
+<div id="clientFields" hidden><label for="clientName">Business / website name</label><input id="clientName" placeholder="Business name"><label for="siteUrl">Website URL</label><input id="siteUrl" placeholder="https://business.com"></div>
+<div class="notice" style="margin-top:12px">Each article belongs to one publication. Client articles must be published on that client's own website or approved blog location—not on TAPSAG or Mile High AI unless that is the intended publisher.</div>
+</div>
+<div class="card">
+<h2>2 · Write the article</h2>
+<label for="title">Article title</label><input id="title" placeholder="A clear title that answers a real question">
+<div class="grid"><div><label for="slug">URL slug</label><input id="slug" placeholder="helpful-article-title"></div><div><label for="keyword">Primary search phrase</label><input id="keyword" placeholder="Denver local business SEO"></div></div>
+<label for="location">City / service area (if relevant)</label><input id="location" placeholder="Denver, Englewood, Front Range">
+<label for="summary">Short description / search snippet</label><textarea id="summary" style="min-height:75px" maxlength="300" placeholder="A useful, accurate summary of the article."></textarea>
+<label for="scripture">Scripture reference (TAPSAG only, optional)</label><input id="scripture" placeholder="Psalm 118:24">
+<label for="body">Article body</label><textarea id="body" placeholder="Write helpful, original content. Use a blank line between paragraphs. Add clear headings on separate lines, prefixed with ##."></textarea>
+<label for="faq">FAQ (optional — one question and answer per line, separated by |)</label><textarea id="faq" style="min-height:85px" placeholder="How does it work? | Explain the process clearly."></textarea>
+<label for="cta">Call to action</label><input id="cta" placeholder="Learn more / contact us / send a Scripture gift">
+<label for="ctaUrl">Call-to-action link</label><input id="ctaUrl" placeholder="https://...">
+<div class="grid"><div><label for="author">Author / publisher name</label><input id="author" placeholder="TAPSAG or Mile High AI"></div><div><label for="status">Workflow status</label><select id="status"><option>Draft</option><option>Needs review</option><option>Approved by Elijah</option><option>Published externally</option></select></div></div>
+<div class="actions"><button class="primary" id="save">Save draft</button><button id="previewBtn">Preview / build HTML</button><button id="promptBtn">Copy AI writing brief</button></div>
+</div>
+<div class="card">
+<h2>3 · Article output</h2><div class="hint">Generates a portable HTML article with title, description, canonical URL (when supplied), Article structured data, and FAQs. Add it to the target website's actual blog/front page through that site's publishing system.</div>
+<label for="canonical">Final article URL (when known)</label><input id="canonical" placeholder="https://yourdomain.com/blog/article-slug">
+<pre id="preview">Your article preview and HTML package will appear here.</pre>
+<div class="actions"><button class="primary" id="copyHtml">Copy HTML</button><button id="download">Download HTML</button><button id="copyText">Copy article text</button></div>
+</div>
+<div class="card">
+<h2>4 · Saved articles on this device</h2><div class="hint">Saved in this browser on this device. Export backups before clearing browser data or switching devices.</div><div id="drafts"></div>
+<div class="actions"><button id="export">Export backup</button><button id="import">Import backup</button><input id="importFile" type="file" accept="application/json" hidden></div>
+</div>
+<div class="card">
+<h2>Search visibility checklist</h2>
+<ul class="hint">
+<li>One useful, original article answering a real audience question.</li><li>Accurate title, concise description and one main topic.</li><li>Relevant internal links and a clear author/publisher.</li><li>Local articles use accurate service areas and real business details—no invented addresses, reviews or claims.</li><li>Publish on the actual target domain; update that domain's sitemap and submit it to search tools.</li><li>Request indexing where available, then monitor. No tool guarantees rankings or AI citations.</li>
+</ul>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id), KEY='mhai-blog-studio-v1';
+const fields=['lane','clientName','siteUrl','title','slug','keyword','location','summary','scripture','body','faq','cta','ctaUrl','author','status','canonical'];
+let current=null, htmlOut='';
+function val(id){return $(id).value.trim()}
+function slugify(s){return s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function data(){const d={};fields.forEach(k=>d[k]=val(k));if(!d.slug)d.slug=slugify(d.title);return d}
+function load(d){fields.forEach(k=>$(k).value=d[k]||'');$('clientFields').hidden=$('lane').value!=='client';current=d.id||null;build()}
+function all(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function store(a){localStorage.setItem(KEY,JSON.stringify(a));draw()}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function bodyHtml(s){return s.split(/\n\s*\n/).map(p=>{p=p.trim();if(!p)return '';if(p.startsWith('## '))return '<h2>'+esc(p.slice(3))+'</h2>';return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>'}).join('\n')}
+function build(){
+const d=data();if(!d.title||!d.body){$('preview').textContent='Add an article title and body, then choose Preview / build HTML.';htmlOut='';return}
+const site=d.lane==='tapsag'?'https://tapsag.shop/':d.lane==='mhai'?'https://illins1.github.io/Elijah-os/':d.siteUrl;
+const canonical=d.canonical|| (site?site.replace(/\/$/,'')+'/blog/'+d.slug:'');
+const faqs=d.faq.split('\n').map(x=>x.split('|')).filter(x=>x.length>=2);
+const faqHtml=faqs.length?'<section><h2>Frequently asked questions</h2>'+faqs.map(x=>'<h3>'+esc(x[0])+'</h3><p>'+esc(x.slice(1).join('|'))+'</p>').join('')+'</section>':'';
+const schema={'@context':'https://schema.org','@type':'Article','headline':d.title,'description':d.summary,'author':{'@type':'Organization','name':d.author|| (d.lane==='tapsag'?'TAPSAG':'Mile High AI')},'publisher':{'@type':'Organization','name':d.author|| (d.lane==='tapsag'?'TAPSAG':'Mile High AI')},'mainEntityOfPage':canonical||undefined,'datePublished':new Date().toISOString().slice(0,10)};
+const faqSchema=faqs.length?{'@context':'https://schema.org','@type':'FAQPage','mainEntity':faqs.map(x=>({'@type':'Question','name':x[0].trim(),'acceptedAnswer':{'@type':'Answer','text':x.slice(1).join('|').trim()}}))}:null;
+const meta='<title>'+esc(d.title)+'</title>\n<meta name="description" content="'+esc(d.summary)+'">\n'+(canonical?'<link rel="canonical" href="'+esc(canonical)+'">\n':'');
+const content='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'+meta+'<script type="application/ld+json">'+JSON.stringify(schema)+'</scr'+'ipt>\n'+(faqSchema?'<script type="application/ld+json">'+JSON.stringify(faqSchema)+'</scr'+'ipt>':'')+'</head><body><main><article><header><p>'+esc(d.author)+'</p><h1>'+esc(d.title)+'</h1><p>'+esc(d.summary)+'</p></header>\n'+(d.scripture?'<p><strong>Scripture:</strong> '+esc(d.scripture)+'</p>':'')+bodyHtml(d.body)+'\n'+faqHtml+(d.cta?'<p><a href="'+esc(d.ctaUrl)+'">'+esc(d.cta)+'</a></p>':'')+'</article></main></body></html>';
+htmlOut=content;$('preview').textContent=content;
+}
+function draw(){const box=$('drafts');box.innerHTML='';const a=all();if(!a.length){box.textContent='No saved articles yet.';return}a.sort((x,y)=>(y.updated||0)-(x.updated||0)).forEach(d=>{const b=document.createElement('button');b.textContent=(d.title||'Untitled')+' · '+d.lane+' · '+d.status;b.onclick=()=>load(d);box.appendChild(b)})}
+$('lane').onchange=()=>{$('clientFields').hidden=val('lane')!=='client'};
+$('title').oninput=()=>{if(!val('slug'))$('slug').value=slugify(val('title'))};
+$('save').onclick=()=>{const d=data();if(!d.title||!d.body){alert('Add a title and article body first.');return}d.id=current||('blog-'+Date.now());d.updated=Date.now();const a=all(),i=a.findIndex(x=>x.id===d.id);if(i>=0)a[i]=d;else a.unshift(d);current=d.id;store(a);alert('Saved on this device. No article has been published.');};
+$('previewBtn').onclick=build;
+$('copyHtml').onclick=()=>{if(!htmlOut)build();if(htmlOut)navigator.clipboard.writeText(htmlOut).then(()=>alert('HTML copied.'))};
+$('download').onclick=()=>{if(!htmlOut)build();if(!htmlOut)return;const blob=new Blob([htmlOut],{type:'text/html'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=(val('slug')||'article')+'.html';a.click();URL.revokeObjectURL(u)};
+$('copyText').onclick=()=>{const d=data();navigator.clipboard.writeText(d.title+'\n\n'+d.summary+'\n\n'+d.body+'\n\n'+d.faq).then(()=>alert('Article text copied.'))};
+$('promptBtn').onclick=()=>{const d=data();const p='Write a useful, accurate, original SEO/AEO article for '+(d.lane==='tapsag'?'TAPSAG.shop Scripture Edition':d.lane==='mhai'?'Mile High AI, serving Denver and the Front Range':'this client: '+d.clientName+' ('+d.siteUrl)+').\nAudience/topic: '+d.keyword+'\nLocation: '+d.location+'\nTitle idea: '+d.title+'\nSummary: '+d.summary+'\nScripture reference if relevant: '+d.scripture+'\nWrite clear headings, practical detail, factual claims only, natural language, useful FAQs and no keyword stuffing. Do not invent testimonials, credentials, addresses, statistics or promises. Return article body only.';navigator.clipboard.writeText(p).then(()=>alert('Writing brief copied. Paste it into ChatGPT to draft the article.'))};
+$('export').onclick=()=>{const b=new Blob([JSON.stringify(all(),null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='blog-studio-backup.json';a.click();URL.revokeObjectURL(u)};
+$('import').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const incoming=JSON.parse(await f.text());if(!Array.isArray(incoming))throw 0;const a=all();incoming.forEach(d=>{if(d.id){const i=a.findIndex(x=>x.id===d.id);if(i>=0)a[i]=d;else a.push(d)}});store(a);alert('Backup imported.')}catch(x){alert('That backup file could not be read.')}};
+draw();$('clientFields').hidden=true;
+})();
+</script>
+</body></html>
