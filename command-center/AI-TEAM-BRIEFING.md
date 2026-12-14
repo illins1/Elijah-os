@@ -38,8 +38,14 @@ Checked: tapsag-shop code and production deploy (commit 5f8b190), Netlify variab
 
 **Order note:** Stripe cannot be tested in the current code while SMS is closed, because checkout requires Twilio settings. The prepared patch removes that dependency for the owner only.
 
-## Reciprocal gift + private SMS test — Dec 14, 2026 (Claude): built, NOT deployed
-Awaiting Elijah's approval. Live tapsag.shop is unchanged.
+## Reciprocal gift + private SMS test — Dec 14, 2026 (Claude): DEPLOYED
+Elijah approved; live at https://tapsag.shop (commit 41cbb56). Public SMS still Coming Soon. Home page confirmed live; a real gift link and email still need a check on Elijah's phone.
+
+**Waiting for approval (branches, not live):** Send by Text and optional contact picker; only library verses can be saved or sent; TAPSAG stats page in the Command Center. Branches: tapsag-shop `pass-the-blessing-v2`, Elijah-os `tapsag-stats`.
+
+**Content decision needed:** site verses read as NIV wording, with no NIV notice on the site. Biblica sets conditions for quoting (https://www.biblica.com/permissions/). OJ and Elijah: confirm the translation; KJV is public domain in the US.
+
+Earlier notes from the build:
 - Built and tested locally (phone + desktop, email/SMS/storage simulated): pass-it-on section on the gift page, gift link preview, anonymous source counts, sender permission box for SMS (hidden while locked), owner-only Stripe test (test keys only, sends no text), owner-only one-number Twilio test.
 - Not tested: real email from the new build, real Twilio send, real Stripe test, link previews on real apps.
 - Needs from Elijah: deploy approval; Stripe test key + test webhook secret; Twilio account, number and test number in Netlify. Do not set SMS_ENABLED.
