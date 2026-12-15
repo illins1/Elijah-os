@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>TAPSAG Funnel</title>
+<style>
+body{background:#0C0B14;color:#EDE8DA;font:16px system-ui,sans-serif;max-width:480px;margin:0 auto;padding:16px 14px 70px}
+a{color:#E4C76B;text-decoration:none}h1{font:600 26px Georgia,serif;margin:10px 0 2px}h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#E4C76B;margin:26px 0 8px}
+input,button,select,textarea{width:100%;box-sizing:border-box;min-height:48px;border-radius:10px;font-size:16px;margin-top:8px;font-family:inherit}
+input,select,textarea{background:#13111F;color:#EDE8DA;border:1px solid #6d5a28;padding:0 12px}textarea{padding:10px 12px;min-height:60px}
+button{background:#C9A84C;color:#08070F;border:0;font-weight:700;cursor:pointer}button.sec{background:#262238;color:#EDE8DA;border:1px solid #6d5a28}button.del{background:#3a1b1b;color:#ff9b9b;border:1px solid #6a2c2c}
+table{width:100%;border-collapse:collapse;background:#13111F;border-radius:10px}td{padding:11px 12px;border-bottom:1px solid #262238}td+td{text-align:right;font-weight:700}
+.note{color:#9d947f;font-size:13px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid a{display:flex;align-items:center;justify-content:center;min-height:48px;background:#13111F;border:1px solid #6d5a28;border-radius:10px;font-size:14px;text-align:center;padding:4px 6px}
+.lead{background:#13111F;border:1px solid #3a3350;border-radius:12px;padding:12px;margin-top:10px}.lead b{font-size:17px}.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:2px 9px;margin-left:6px;background:#262238;color:#E4C76B;vertical-align:middle}
+.tag.new{background:#E4C76B;color:#08070F}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row a{display:flex;align-items:center;justify-content:center;min-height:44px;background:#262238;border-radius:10px;font-size:14px}
+.sm{font-size:13px;color:#b9b09a;margin:3px 0;word-break:break-word}.tabs{display:flex;gap:6px;margin-top:10px}.tabs button{min-height:44px;margin:0;background:#262238;color:#EDE8DA;border:1px solid #6d5a28}.tabs button.on{background:#C9A84C;color:#08070F}
+</style></head><body>
+<a href="./">&larr; Command Center</a>
+<h1>TAPSAG Funnel</h1>
+<p class="note">Leads, activity and shortcuts for tapsag.shop. Your key is used for this view only and is not saved on this phone.</p>
+<input id="key" type="password" autocomplete="off" placeholder="OWNER_KEY">
+<button id="load">Load funnel</button>
+<p class="note" id="msg" role="status"></p>
+
+<div id="board" hidden>
+  <h2>Funnel (last 30 days)</h2>
+  <table id="funnel"></table>
+  <p class="note">Visits and shares are anonymous counts and include your own taps. Leads are real sign-ups.</p>
+
+  <h2>Leads</h2>
+  <div class="tabs" id="filters"><button class="on" data-f="all">All</button><button data-f="sender">Senders</button><button data-f="church">Churches</button><button data-f="new">New</button></div>
+  <div id="leads"></div>
+
+  <h2>Activity by source (30 days)</h2>
+  <table id="sources"></table>
+</div>
+
+<h2>Manage TAPSAG</h2>
+<div class="grid">
+  <a href="https://tapsag.shop/?src=direct" target="_blank" rel="noopener">tapsag.shop</a>
+  <a href="https://tapsag.shop/start" target="_blank" rel="noopener">/start page</a>
+  <a href="./tapsag-analytics.html">Full numbers</a>
+  <a href="./tapsag-backgrounds.html">Backgrounds</a>
+  <a href="https://app.netlify.com/projects/profound-bunny-f537d5" target="_blank" rel="noopener">Netlify</a>
+  <a href="https://dashboard.stripe.com/test/payments" target="_blank" rel="noopener">Stripe (test)</a>
+  <a href="https://dashboard.stripe.com/payments" target="_blank" rel="noopener">Stripe (live)</a>
+  <a href="https://resend.com/emails" target="_blank" rel="noopener">Resend emails</a>
+  <a href="https://cash.app/$tapsag1" target="_blank" rel="noopener">Cash App $tapsag1</a>
+  <a href="https://app.metricool.com/" target="_blank" rel="noopener">Metricool</a>
+</div>
+
+<script>
+const API='https://tapsag.shop/.netlify/functions/';
+const $=id=>document.getElementById(id);
+let LEADS=[], FILTER='all', KEY='';
+const el=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
+function call(path,opts){
+  opts=opts||{}; opts.headers=Object.assign({'X-Owner-Key':KEY},opts.headers||{}); opts.cache='no-store';
+  return fetch(API+path,opts).then(r=>{ if(r.status===401) throw new Error('That key was not accepted.'); if(!r.ok) throw new Error('Could not load ('+r.status+').'); return r.json(); });
+}
+function rows(tbl,list){ tbl.textContent=''; list.forEach(([a,b])=>{const r=tbl.insertRow(); r.insertCell().textContent=a; r.insertCell().textContent=b;}); }
+function drawStats(days,counts){
+  const ev={},src={};
+  Object.values(days).forEach(rec=>Object.entries(rec).forEach(([k,n])=>{const [e,s]=k.split(':'); ev[e]=(ev[e]||0)+n; src[s]=(src[s]||0)+n;}));
+  const shares=(ev.pass_share||0)+(ev.pass_text||0)+(ev.pass_email||0)+(ev.pass_copy||0);
+  rows($('funnel'),[
+    ['Website visits',ev.visit||0],['/start visits',ev.start_visit||0],['/start: tapped Send a gift',ev.start_cta||0],
+    ['Leads: gift senders',counts.sender||0],['Leads: churches',counts.church||0],['Leads waiting (new)',counts.new||0],
+    ['Gifts created',ev.gift_created||0],['Gifts opened',ev.gift_open||0],['Pass-it-on shares',shares],['Pass-it-on: send a gift',ev.pass_create||0]]);
+  const s=Object.entries(src).sort((a,b)=>b[1]-a[1]); rows($('sources'),s.length?s:[['No activity yet',0]]);
+}
+function when(iso){ try{ return new Date(iso).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }catch(_){ return iso; } }
+function drawLeads(){
+  const box=$('leads'); box.textContent='';
+  const list=LEADS.filter(l=>FILTER==='all'||(FILTER==='new'?l.status==='new':l.type===FILTER));
+  if(!list.length){ box.append(el('p','note','No leads here yet.')); return; }
+  list.forEach(l=>{
+    const c=el('div','lead'), head=el('div'); head.append(el('b',null,l.name), el('span','tag '+(l.status==='new'?'new':''),l.status), el('span','tag',l.type==='church'?'church':'sender'));
+    c.append(head);
+    if(l.org) c.append(el('div','sm',l.org));
+    c.append(el('div','sm',l.email+(l.phone?'  ·  '+l.phone:'')));
+    if(l.message) c.append(el('div','sm','“'+l.message+'”'));
+    c.append(el('div','sm','Via '+(l.src||'other')+' · '+when(l.created)+(l.submissions>1?' · submitted '+l.submissions+'×':'')+(/failed/.test(l.notify||'')?' · email problem':'')));
+    (l.notes||[]).forEach(n=>c.append(el('div','sm','📝 '+n.text+' ('+when(n.at)+')')));
+    const r=el('div','row'); const a=el('a',null,'Email'); a.href='mailto:'+encodeURIComponent(l.email).replace('%40','@'); r.append(a);
+    if(l.phone){ const p=el('a',null,'Call'); p.href='tel:'+l.phone.replace(/[^+\d]/g,''); r.append(p); }
+    c.append(r);
+    const sel=el('select'); ['new','contacted','qualified','converted','closed'].forEach(s=>{const o=el('option',null,s); o.value=s; if(s===l.status) o.selected=true; sel.append(o);});
+    sel.onchange=()=>update(l.id,{status:sel.value});
+    const note=el('textarea'); note.placeholder='Add a note'; note.maxLength=500;
+    const sv=el('button','sec','Save note'); sv.onclick=()=>{ if(note.value.trim()) update(l.id,{note:note.value.trim()}); };
+    const del=el('button','del','Delete lead'); del.onclick=()=>{ if(confirm('Delete this lead permanently?')) update(l.id,{action:'delete'}); };
+    c.append(sel,note,sv,del); box.append(c);
+  });
+}
+function update(id,body){
+  body.id=id; $('msg').textContent='Saving...';
+  call('get-leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(load).catch(e=>$('msg').textContent=e.message);
+}
+function load(){
+  KEY=$('key').value.trim()||KEY; $('msg').textContent='Loading...';
+  Promise.all([call('get-leads'),call('track')]).then(([L,days])=>{
+    LEADS=L.leads; drawStats(days,L.counts); drawLeads(); $('board').hidden=false; $('msg').textContent='Updated '+new Date().toLocaleTimeString();
+  }).catch(e=>{ $('board').hidden=true; $('msg').textContent=e.message; });
+}
+$('load').onclick=load;
+$('filters').onclick=e=>{ const f=e.target.dataset&&e.target.dataset.f; if(!f) return; FILTER=f; [...$('filters').children].forEach(b=>b.classList.toggle('on',b===e.target)); drawLeads(); };
+</script></body></html>

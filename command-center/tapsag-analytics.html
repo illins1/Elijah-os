@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>TAPSAG numbers</title>
+<style>
+body{background:#0C0B14;color:#EDE8DA;font:16px system-ui,sans-serif;max-width:460px;margin:0 auto;padding:18px 14px 60px}
+a{color:#E4C76B}h1{font:600 26px Georgia,serif;margin:12px 0}h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#E4C76B;margin:24px 0 8px}
+input,button,select{width:100%;box-sizing:border-box;min-height:50px;border-radius:10px;font-size:16px;margin-top:8px;font-family:inherit}
+input,select{background:#13111F;color:#EDE8DA;border:1px solid #6d5a28;padding:0 12px}button{background:#C9A84C;color:#08070F;border:0;font-weight:700}
+table{width:100%;border-collapse:collapse;background:#13111F;border-radius:10px}td{padding:11px 12px;border-bottom:1px solid #262238}td+td{text-align:right;font-weight:700}
+.note{color:#9d947f;font-size:13px;line-height:1.5}.link{display:flex;justify-content:space-between;align-items:center;gap:10px}.link button{width:90px;margin:0}
+</style></head><body>
+<a href="./">&larr; Command Center</a>
+<h1>TAPSAG numbers</h1>
+<p class="note">Your key is used for this view only. It is not saved on this phone.</p>
+<input id="key" type="password" autocomplete="off" placeholder="OWNER_KEY">
+<select id="range"><option value="1">Today (UTC)</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select>
+<button id="load">Show numbers</button>
+<p class="note" id="msg" role="status"></p>
+<div id="out"></div>
+<h2>Links to post</h2><div id="links"></div>
+<script>
+const API='https://tapsag.shop/.netlify/functions/track';
+const $=id=>document.getElementById(id);
+const EVENTS={visit:'Website visits',gift_created:'Gifts created (email)',gift_open:'Gifts opened',pass_create:'Pass it on: send a gift',pass_share:'Pass it on: share',pass_text:'Pass it on: text',pass_email:'Pass it on: email',pass_copy:'Pass it on: copy link'};
+const SOURCES=['instagram','tiktok','youtube','facebook','x','linkedin'];
+let data=null;
+function table(title,rows){
+  const h=document.createElement('h2'); h.textContent=title; const t=document.createElement('table');
+  rows.forEach(([a,b])=>{const r=t.insertRow(); r.insertCell().textContent=a; r.insertCell().textContent=b;});
+  $('out').append(h,t);
+}
+function draw(){
+  if(!data) return;
+  const since=new Date(Date.now()-($('range').value-1)*864e5).toISOString().slice(0,10);
+  const ev={},src={};
+  Object.entries(data).filter(([d])=>d>=since).forEach(([,rec])=>Object.entries(rec).forEach(([k,n])=>{
+    const [e,s]=k.split(':'); ev[e]=(ev[e]||0)+n; if(e==='visit') src[s]=(src[s]||0)+n;
+  }));
+  $('out').textContent='';
+  table('Activity',Object.entries(EVENTS).map(([k,label])=>[label,ev[k]||0]));
+  table('Visits by source',Object.entries(src).sort((a,b)=>b[1]-a[1]).length?Object.entries(src).sort((a,b)=>b[1]-a[1]):[['No visits yet',0]]);
+}
+$('load').onclick=async()=>{
+  $('msg').textContent='Loading...'; $('out').textContent=''; data=null;
+  try{
+    const r=await fetch(API,{headers:{'X-Owner-Key':$('key').value.trim()},cache:'no-store'});
+    if(!r.ok) throw new Error(r.status===401?'That key was not accepted.':'Could not load ('+r.status+').');
+    data=await r.json(); draw(); $('msg').textContent='Counts are approximate and include your own visits.';
+  }catch(e){ $('msg').textContent=e.message; }
+};
+$('range').onchange=draw;
+SOURCES.forEach(s=>{
+  const url='https://tapsag.shop/?src='+s, row=document.createElement('p'), t=document.createElement('span'), b=document.createElement('button');
+  row.className='link'; t.textContent=s; b.textContent='Copy';
+  b.onclick=()=>navigator.clipboard.writeText(url).then(()=>b.textContent='Copied').catch(()=>prompt('Copy this link:',url));
+  row.append(t,b); $('links').append(row);
+});
+</script></body></html>
