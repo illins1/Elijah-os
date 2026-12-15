@@ -188,3 +188,22 @@ Effective immediately, every TAPSAG post published on the three launch platforms
 - Treat Elijah's explicit decisions as settled requirements. OJ, Claude, Perplexity, and any other helper should refer to this shared briefing as the source of truth when available; do not reinterpret or renegotiate settled decisions.
 - No production deployment, paid spend, public publishing, or unlocking paid SMS without Elijah's approval. Preserve recipient consent and applicable messaging requirements.
 
+
+
+## Product direction confirmed — Dec 14, 2026 (Elijah)
+### Keep the flagship TAPSAG gift experience separate from commerce
+- TAPSAG.shop's primary purpose remains the original free Scripture-centered gift experience: people can share a photo or video with Scripture and a personal note. Do not turn the flagship gift flow into a sales-first website.
+- Preserve the current site design, indigo/gold identity, and familiar gift journey. Do not add a crowded product grid, pop-ups, banners, or multiple competing calls to action.
+- A separate, clearly secondary link may eventually point visitors to a seasonal digital-products collection (for example, Scripture calendars, journals, printable games and artwork). The link should feel like a quiet optional destination, not a change to the core TAPSAG promise.
+- Treat the digital-products collection as a separate shop/workstream with its own product browsing, product details, checkout and digital delivery. It must not make creating or sending the core gift dependent on buying anything.
+- Do not add the public-facing shop button or deploy a storefront route until Claude has reviewed the smallest clean integration option with Elijah. First present a simple placement/mockup and confirm the destination is ready. No redesign or production change without Elijah's approval.
+- The five initial draft concepts remain: 2027 Scripture calendar; printable family game-night collection; prayer and gratitude journal; inspirational digital wall-art collection; small-business planner/organizer. They are production candidates, not completed products or approved listings.
+- Use the Command Center workspaces for discovery and production. Current limitation: queue data is stored in the browser's local storage; there is no automatic marketplace scanning, shared cloud database, or one-click product generation/publishing.
+### Command Center product work — committed and deployed
+- Added `command-center/product-discovery/index.html`: research-source shortcuts, opportunity scoring, evidence/source capture, review statuses, and local export/import backup.
+- Added `command-center/product-studio/index.html`: production brief builder, product categories/formats, local production queue, status progression, approved-idea handoff and quality gate.
+- Added links to both workspaces on the Command Center home page.
+- GitHub Pages deployment run 49426892489 completed successfully, including build and deploy jobs. Live pages:
+  - https://illins1.github.io/Elijah-os/command-center/product-discovery/
+  - https://illins1.github.io/Elijah-os/command-center/product-studio/
+- Do not claim the product files themselves have been created yet; the Studio currently organizes briefs and queue status. Actual product assets still require production and Elijah's approval.
