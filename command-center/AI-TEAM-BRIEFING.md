@@ -207,3 +207,17 @@ Effective immediately, every TAPSAG post published on the three launch platforms
   - https://illins1.github.io/Elijah-os/command-center/product-discovery/
   - https://illins1.github.io/Elijah-os/command-center/product-studio/
 - Do not claim the product files themselves have been created yet; the Studio currently organizes briefs and queue status. Actual product assets still require production and Elijah's approval.
+
+
+## Inbox + social preview cleanup — Dec 14, 2026 (OJ)
+### hello@tapsag.shop receiving
+- Confirmed public site uses Resend for gift-email delivery; this verifies outbound sending only, not a human-readable receiving inbox. Public contact remains tapsag1940@gmail.com until a real incoming test passes.
+- Resend now offers a native Inbox product. Its current guide says the Free plan includes 3 Inboxes, with inbound/outbound Inbox email counting toward 100/day and 3,000/month; a custom-domain Inbox requires adding Resend's exact MX record(s). It can also be connected to Gmail for replies using Resend SMTP.
+- Best low-complexity path to evaluate first: create a Resend Inbox for hello@tapsag.shop, then inspect the exact MX instructions in the Resend dashboard. Do not change DNS until we have copied and reviewed the exact records and confirmed the current DNS host. Existing gift sending must remain intact; preserve current SPF/DKIM records and avoid replacing any sending records.
+- If the root domain already has an MX provider, Resend's own guidance says do not blindly replace root MX; use a subdomain or forward the address instead. We have not yet verified current public MX records or identified the authoritative DNS host.
+- Next owner action: open Resend dashboard → Inboxes / Receiving, create or inspect the hello@ inbox and copy its exact domain verification/MX instructions. Then identify the domain's DNS host (Netlify only if tapsag.shop is actually using Netlify DNS). Add only the provider's exact required records, run a test from an unrelated external mailbox, and verify receipt/reply. Until that passes, keep tapsag1940@gmail.com as public contact.
+- Official current references: https://resend.com/guides/email/custom-domain-email-without-mailbox and https://resend.com/features/inbound
+### Social preview cleanup
+- Inspected the current homepage source and actual `og-gift.png` asset. The image is the approved modern indigo/gold TAPSAG art reading “Share a Verse with someone you love” and showing tapsag.shop; it is not the old legacy artwork.
+- The homepage metadata had no `og:url`; image URL had no cache-busting version. Updated root `index.html` with `og:url`, `og:image:secure_url`, `og:image:type`, versioned image URL `og-gift.png?v=20261214`, and X image alt text. Commit: `2cd442cf4a4b0c8d4eb6ba017b13121251d06b04`.
+- Remaining verification: wait for Netlify deploy to complete, inspect the live HTML and image response, then request a fresh X/Twitter scrape and test a new share. Old already-published posts may retain their cached card.
