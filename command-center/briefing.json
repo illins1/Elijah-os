@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T10:55:00-07:00",
+  "updated": "2026-12-14T00:00:00-07:00",
   "priority": "TAPSAG first. Today (Sun Dec 13): 1) Stripe checkout test 2) Cash App receiving + payout check 3) Twilio SMS setup and test 4) Social publishing via Metricool. SMS stays Coming Soon until a real text is delivered. Nothing publishes, spends or deploys without Elijah's approval.",
   "cards": [
     {
@@ -61,10 +61,12 @@
     },
     {
       "title": "hello@tapsag.shop inbox",
-      "status": "todo",
-      "who": "Elijah",
-      "detail": "Sends gifts, but a Dec 12 test showed it cannot receive mail. Public contact stays tapsag1940@gmail.com.",
-      "updated": "2026-12-13T10:55:00-07:00"
+      "status": "doing",
+      "who": "OJ + Elijah",
+      "detail": "Receiving setup still not verified. The live site sends gift emails through Resend, but sending does not provide a readable inbound mailbox. No receiving provider or exact MX configuration is confirmed in the project files. Do not change DNS blindly or disrupt Resend sending. Next: identify where tapsag.shop DNS is managed and choose an inbox/forwarding provider; publish only that provider's exact MX records, then send a real outside test to hello@tapsag.shop. Keep public contact as tapsag1940@gmail.com until the test passes.",
+      "updated": "2026-12-14T00:00:00-07:00",
+      "url": "https://resend.com/features/inbound",
+      "linkLabel": "Resend inbound email options"
     },
     {
       "title": "Brand kit",
@@ -84,10 +86,10 @@
     },
     {
       "title": "Social share preview cleanup",
-      "status": "todo",
-      "who": "OJ + Claude",
-      "detail": "Investigate old TAPSAG imagery shown in X/social previews. Inspect metadata and share preview source; preserve approved branding.",
-      "updated": "2026-12-06T20:30:00-07:00"
+      "status": "doing",
+      "who": "OJ",
+      "detail": "Inspected the current live homepage metadata and the actual og-gift.png asset. The image itself is the approved modern indigo/gold TAPSAG artwork (Share a Verse with someone you love), not the old artwork. Found the homepage was missing og:url and the image URL had no cache-busting version. Committed og:url, secure image URL/type, X image alt text, and a versioned image URL. After deployment, request a fresh scrape in X and verify the card; older posts may retain cached previews.",
+      "updated": "2026-12-14T00:00:00-07:00"
     },
     {
       "title": "Instagram/TikTok/YouTube profiles",
