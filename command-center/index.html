@@ -316,6 +316,21 @@ const prospects = [
   { name: "[Restoration Prospect — TBD]", niche: "Hail/Storm Restoration Template", phone: "", email: "", status: "new", emergency:true, demo: "https://illins1.github.io/Elijah-os/hail-restoration/", smsBody: "Hey! This is Elijah with Mile High AI — free hail-storm response demo site. Check it out:" }
 ];
 
+/* Discovered prospects: Intel intake -> Pipeline + Sales */
+(function(){
+  var KEY='mhai_discovered_leads_v1', items=[];
+  try{ var raw=JSON.parse(localStorage.getItem(KEY)||'[]'); if(Array.isArray(raw)) items=raw; }catch(e){}
+  items.forEach(function(d){
+    if(!d||!d.name) return;
+    var name=String(d.name).trim(); if(!name) return;
+    var phone=String(d.phone||'').replace(/[^\\d+]/g,'');
+    var key=name.toLowerCase();
+    var existing=prospects.find(function(p){return p.name.toLowerCase()===key || (phone && p.phone===phone);});
+    var record={name:name,niche:d.niche||'Local business prospect',phone:phone,email:d.email||'',status:d.status||'new',emergency:false,demo:d.demo||'',smsBody:'Hi — this is Elijah with Mile High AI. I researched your business and noticed an opportunity to improve your online lead flow. I put together a quick idea for you.',website:d.website||'',websiteStatus:d.websiteStatus||'Unknown',opportunityScore:Number(d.opportunityScore)||0,sourceUrl:d.sourceUrl||'',researchStatus:d.researchStatus||'Captured — needs verification',city:d.city||d.location||''};
+    if(existing) Object.assign(existing,record); else prospects.push(record);
+  });
+})();
+
 const warmLeads = [
   { name: "Rick Guedes — Guedes Construction", niche: "Historical client · reactivation", phone: "7605596907", email: "rick@guedesconstruction.com", demo: "https://illins1.github.io/Elijah-os/rick-guedes/", smsBody: "Hey Rick — it's Elijah. Been a minute! Built you something to show what I've been up to:" },
   { name: "Jon — QCD Promos", niche: "Historical client · reactivation", phone: "3053088757", email: "", demo: "https://illins1.github.io/Elijah-os/qcd-promos/", smsBody: "Hey Jon — it's Elijah. Been a minute! Built you something to show what I've been up to:" },
@@ -335,7 +350,7 @@ function cardHtml(p, isWarm){
       <div class="card-top">
         <div>
           <div class="biz-name">${p.name}</div>
-          <div class="niche">${p.niche}</div>
+          <div class="niche">${p.niche}</div>${p.websiteStatus||p.opportunityScore?`<div class="niche" style="color:var(--gold);margin-top:4px">${p.websiteStatus?`Website: ${p.websiteStatus}`:'' }${p.opportunityScore?` · Opportunity ${p.opportunityScore}/100`:''}</div>`:'' }
         </div>
         <div class="status ${statusClass}">${statusText}</div>
       </div>
