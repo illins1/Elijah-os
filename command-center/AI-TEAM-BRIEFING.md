@@ -1,5 +1,5 @@
 # Elijah-os — Shared AI Team Briefing
-**Last updated:** December 13, 2026  
+**Last updated:** December 16, 2026  
 **Owner / final decision-maker:** Elijah
 
 ## How the team works
@@ -225,3 +225,11 @@ Effective immediately, every TAPSAG post published on the three launch platforms
 ## Map pack + assistant demos — Dec 16, 2026 (Claude)
 - 28 local demo pages load `kit/kit.js`: tappable map pack illustration (opens a Google Maps search) and a try-it assistant. The assistant is scripted, not live AI; nothing is sent or saved. The map picture is an example, not a ranking.
 - New `command-center/page-builder.html`: build a page for any business, preview it, send or save the file. It does not publish by itself.
+
+
+## Social launch production — Dec 16, 2026 (OJ)
+- Rechecked Metricool brand Tapsag.shop (ID 6841557; America/Denver): connected labels are Instagram tapsagshop, TikTok doas496 and YouTube channel ID UCSbg3zxT5kVK-RJQlBKFmEA. These identifiers still require Elijah's confirmation as the intended public destinations.
+- Checked scheduled posts for Dec 16–23, 2026: none are currently scheduled.
+- Prepared four follow-on Shorts scripts and platform-specific copy in `command-center/social-launch/README.md`: Proverbs 3:5–6, Isaiah 41:10, Philippians 4:6–7 and Romans 15:13. The original Psalm 118:24 post is the first campaign item already reported published on Dec 12.
+- The new pack contains voiceover reflections, scene beats, titles, captions, tracking URLs and a publishing checklist. These are production-ready drafts, not finished video files.
+- No new videos have been rendered, no Metricool drafts/schedules have been created, and nothing has been published. Account destination confirmation, KJV display-text approval and Elijah's final approval remain required.
