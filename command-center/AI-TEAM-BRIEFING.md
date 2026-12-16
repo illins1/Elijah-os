@@ -233,3 +233,17 @@ Effective immediately, every TAPSAG post published on the three launch platforms
 - Prepared four follow-on Shorts scripts and platform-specific copy in `command-center/social-launch/README.md`: Proverbs 3:5–6, Isaiah 41:10, Philippians 4:6–7 and Romans 15:13. The original Psalm 118:24 post is the first campaign item already reported published on Dec 12.
 - The new pack contains voiceover reflections, scene beats, titles, captions, tracking URLs and a publishing checklist. These are production-ready drafts, not finished video files.
 - No new videos have been rendered, no Metricool drafts/schedules have been created, and nothing has been published. Account destination confirmation, KJV display-text approval and Elijah's final approval remain required.
+
+
+## Universal Opportunity Intelligence System — Dec 16, 2026 (Elijah approved)
+- This is a permanent standard across the Command Center: every serious prospect, demo, niche, property / investment watchlist item, church / nonprofit, local business, product idea and new opportunity should have a NotebookLM-ready research package.
+- Workflow: Capture → Niche + local market research → Individual opportunity dossier → Evaluate evidence / risks / fit → Build demo / video / proposal → Contact → Track follow-up and next action.
+- Each niche research package covers industry structure, local market conditions, customers and buying behavior, competitors and published pricing, digital presence, AI / automation opportunities, financial feasibility, risks / regulations, source bibliography and a prioritized action plan.
+- Each individual dossier records verified company / property facts, location, contact details supplied by Elijah or public business sources, website and online presence, competitor comparisons, opportunity gaps, demo links, video / proposal assets, outreach history and next action.
+- Research must include source URLs, publisher and date; distinguish verified facts from estimates, assumptions and open questions. Never invent rankings, revenue, availability, integrations or business facts.
+- NotebookLM readiness means producing organized Markdown / source documents for the user to add to NotebookLM. Do not claim a notebook was created or populated unless the actual NotebookLM action occurred.
+- New workspace: https://illins1.github.io/Elijah-os/command-center/opportunity-intelligence/ . It is linked from the Command Center navigation as “Intel”.
+- The workspace currently creates local-browser dossiers, exports individual Markdown source documents and a combined library, and supports JSON backup / restore. Browser-local storage is device-specific; it is not yet a shared cloud database or automatic research crawler.
+- Pilot: iAuto, an automotive dealership prospect Elijah personally visited. Verify the business card, contact details, exact dealership identity and original demo URL before outreach. The existing starter brief is a research scaffold, not completed research. Clearly label scripted demo features versus live AI or connected dealer systems.
+- Preserve project boundaries and priority: TAPSAG remains first; Mile High AI prospects and property / REIT watchlist stay separate workstreams. Watchlist opportunities can graduate into the active sales pipeline without losing their dossier.
+- Nothing sends, publishes, spends, or deploys externally without Elijah's approval. GitHub Pages deployment status must be checked after commits; a commit alone is not proof the live page updated.
