@@ -221,3 +221,7 @@ Effective immediately, every TAPSAG post published on the three launch platforms
 - Inspected the current homepage source and actual `og-gift.png` asset. The image is the approved modern indigo/gold TAPSAG art reading “Share a Verse with someone you love” and showing tapsag.shop; it is not the old legacy artwork.
 - The homepage metadata had no `og:url`; image URL had no cache-busting version. Updated root `index.html` with `og:url`, `og:image:secure_url`, `og:image:type`, versioned image URL `og-gift.png?v=20261214`, and X image alt text. Commit: `2cd442cf4a4b0c8d4eb6ba017b13121251d06b04`.
 - Remaining verification: wait for Netlify deploy to complete, inspect the live HTML and image response, then request a fresh X/Twitter scrape and test a new share. Old already-published posts may retain their cached card.
+
+## Map pack + assistant demos — Dec 16, 2026 (Claude)
+- 28 local demo pages load `kit/kit.js`: tappable map pack illustration (opens a Google Maps search) and a try-it assistant. The assistant is scripted, not live AI; nothing is sent or saved. The map picture is an example, not a ranking.
+- New `command-center/page-builder.html`: build a page for any business, preview it, send or save the file. It does not publish by itself.
