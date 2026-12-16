@@ -323,7 +323,7 @@ const prospects = [
   items.forEach(function(d){
     if(!d||!d.name) return;
     var name=String(d.name).trim(); if(!name) return;
-    var phone=String(d.phone||'').replace(/[^\\d+]/g,'');
+    var phone=String(d.phone||'').replace(/[^\d+]/g,'');
     var key=name.toLowerCase();
     var existing=prospects.find(function(p){return p.name.toLowerCase()===key || (phone && p.phone===phone);});
     var record={name:name,niche:d.niche||'Local business prospect',phone:phone,email:d.email||'',status:d.status||'new',emergency:false,demo:d.demo||'',smsBody:'Hi — this is Elijah with Mile High AI. I researched your business and noticed an opportunity to improve your online lead flow. I put together a quick idea for you.',website:d.website||'',websiteStatus:d.websiteStatus||'Unknown',opportunityScore:Number(d.opportunityScore)||0,sourceUrl:d.sourceUrl||'',researchStatus:d.researchStatus||'Captured — needs verification',city:d.city||d.location||''};
