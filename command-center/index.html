@@ -338,6 +338,7 @@ const warmLeads = [
 ];
 
 function statusLabel(s){ return {new:"New", contacted:"Contacted", demo:"Demo Ready"}[s] || s; }
+function htmlSafe(s){ return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c];}); }
 
 function cardHtml(p, isWarm){
   const smsHref = p.phone ? `sms:${p.phone}${/iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(p.smsBody + (p.demo ? ' ' + p.demo : ''))}` : '#';
@@ -349,8 +350,8 @@ function cardHtml(p, isWarm){
     <div class="card ${p.emergency ? 'emergency' : ''}">
       <div class="card-top">
         <div>
-          <div class="biz-name">${p.name}</div>
-          <div class="niche">${p.niche}</div>${p.websiteStatus||p.opportunityScore?`<div class="niche" style="color:var(--gold);margin-top:4px">${p.websiteStatus?`Website: ${p.websiteStatus}`:'' }${p.opportunityScore?` · Opportunity ${p.opportunityScore}/100`:''}</div>`:'' }
+          <div class="biz-name">${htmlSafe(p.name)}</div>
+          <div class="niche">${htmlSafe(p.niche)}</div>${p.websiteStatus||p.opportunityScore?`<div class="niche" style="color:var(--gold);margin-top:4px">${p.websiteStatus?`Website: ${htmlSafe(p.websiteStatus)}`:'' }${p.opportunityScore?` · Opportunity ${p.opportunityScore}/100`:''}</div>`:'' }
         </div>
         <div class="status ${statusClass}">${statusText}</div>
       </div>
