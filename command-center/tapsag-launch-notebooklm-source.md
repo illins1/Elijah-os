@@ -1,0 +1,118 @@
+# TAPSAG Full-Launch NotebookLM Source Pack
+Prepared: December 17, 2026
+Owner / final approver: Elijah
+Website: https://tapsag.shop
+Brand: TAPSAG.shop — Take A Picture, Send A Gift.
+
+## Purpose
+Prepare an evidence-based NotebookLM briefing for the TAPSAG Scripture Edition full launch. Use this source to produce a concise launch overview, content calendar, platform-specific publishing plan, chart/infographic breakdowns, speaker notes and a launch-readiness checklist. Do not invent performance data, audience size, conversion rates, customer testimonials or launch results.
+
+## Brand rules
+- Existing design only: deep indigo and gold, T-ring logo, Cormorant Garamond headlines, Inter supporting text.
+- Palette from the approved brand kit: background #211F3A; card #2B2849; gold #D8B656; light gold #F0D580; cream #F6F1E3.
+- Voice: warm, hopeful, faith-centered, clean and sincere. No pressure or exaggerated claims.
+- Scripture Edition: a photo or video + Scripture + personal note, delivered as a gift.
+- Primary call to action: Create your gift at https://tapsag.shop.
+- Keep SMS marked Coming Soon. Do not present paid SMS as available.
+- Do not redesign the live site or replace the T-ring.
+
+## Verified / reported product status
+- Elijah previously reported the photo-gift and video-gift end-to-end experiences working, including recipient page, success page, email and share link.
+- Verified sender previously configured: TAPSAG <hello@tapsag.shop>.
+- Cash App destination displayed on the gift page: $tapsag1; receiving and payout readiness still require checking in the account.
+- Production OPENAI_API_KEY moderation and OWNER_KEY controls need a fresh behavior check; environment variable presence alone does not prove the behavior.
+- Paid SMS/Twilio is intentionally Coming Soon pending recipient-consent/compliance and end-to-end delivery verification.
+- Stripe is not a launch blocker for the free email/native-share gift path. Do not charge money or enable paid SMS as part of this campaign.
+- Nothing publishes, spends, changes account ownership or changes the live design without Elijah's approval.
+
+## Social account snapshot — Metricool, checked Dec 17, 2026
+- Brand: Tapsag.shop
+- Brand ID: 6841557
+- Timezone: America/Denver
+- Instagram connection label: tapsagshop
+- TikTok connection label: doas496
+- YouTube channel ID: UCSbg3zxT5kVK-RJQlBKFmEA
+- These three connections are present in Metricool. The public account identity for TikTok and the correct YouTube channel still need Elijah's confirmation.
+- Scheduled posts for Dec 17–31: none.
+- Free plan limit reported in project notes: 20 post placements per month; each network placement counts separately.
+- Five videos × three networks = 15 placements, leaving 5 monthly placements in reserve.
+
+## Metricool best-time data — initial test windows, Mountain Time
+These are historical engagement/time-slot signals returned by Metricool, not guaranteed performance and not a substitute for post analytics.
+
+| Platform | Strong test window | Recommended slot for this five-day run |
+|---|---|---|
+| Instagram Reels | 10 AM–12 PM | 10:00 AM |
+| TikTok | 10 AM or 6 PM | 10:00 AM, with Video 4 at 6:00 PM |
+| YouTube Shorts | around 4 PM | 4:00 PM |
+
+### Proposed five-day launch calendar
+| Video | Date | Instagram | TikTok | YouTube |
+|---|---|---:|---:|---:|
+| 1 — Today Is a Gift | Thu Dec 17 | 10:00 AM | 10:00 AM | 4:00 PM |
+| 2 — What TAPSAG Means | Fri Dec 18 | 10:00 AM | 10:00 AM | 4:00 PM |
+| 3 — Photo Gift | Sat Dec 19 | 10:00 AM | 10:00 AM | 4:00 PM |
+| 4 — Video Gift | Sun Dec 20 | 10:00 AM | 6:00 PM | 4:00 PM |
+| 5 — Make Somebody Smile | Mon Dec 21 | 10:00 AM | 10:00 AM | 4:00 PM |
+
+Schedule only after Elijah approves each finished video, caption, account destination and date/time.
+
+## Five approved working content concepts from the existing social launch pack
+
+### Video 1 — Today Is a Gift from God
+Hook: TODAY IS A GIFT FROM GOD
+Script: Today is a gift from God. Yesterday is gone. Tomorrow isn't promised, but today, today is an opportunity. Psalms 118:24 says, “This is the day which the Lord hath made; we will rejoice and be glad in it.” So don't wait for the perfect moment. Start today. Make somebody smile. Let somebody know they're loved. And remember, a picture is worth a thousand words.
+Caption: Today is a gift from God. Make today count—and remind somebody they are loved. “This is the day which the Lord hath made; we will rejoice and be glad in it.” — Psalm 118:24. Send a photo, video, Scripture and personal note as a gift at https://tapsag.shop
+YouTube title: Today Is a Gift from God | Psalm 118:24
+Hashtags: #TodayIsAGift #Psalm11824 #Faith #Encouragement #TAPSAG
+
+### Video 2 — What TAPSAG Means
+Hook: TAKE A PICTURE. SEND A GIFT.
+Talking points: A photo can hold a memory. A video can carry a voice. Add Scripture and a personal note, then send it to someone you care about. TAPSAG makes that simple.
+Caption: A picture can bring back a thousand memories. Now imagine sending that memory with Scripture and a message from your heart. That's TAPSAG: Take A Picture, Send A Gift. Create a thoughtful gift at https://tapsag.shop
+YouTube title: What Is TAPSAG? Take A Picture, Send A Gift
+Hashtags: #TAPSAG #PhotoGift #MeaningfulGifts #FaithAndLove #SendAGift
+
+### Video 3 — How to Send a Photo Gift
+Hook: TURN A PHOTO INTO A GIFT
+Talking points: Choose a photo, add a Scripture and a personal note, enter the recipient details, and send. The recipient gets a gift page made for them.
+Caption: Your favorite photo can become more than a picture—it can become a personal reminder that someone is thinking of you. Add Scripture and your own words, then send it with TAPSAG. https://tapsag.shop
+YouTube title: How to Send a Photo Gift with TAPSAG
+Hashtags: #TAPSAG #PhotoGift #GiftFromTheHeart #Scripture #HowTo
+
+### Video 4 — How to Send a Video Gift
+Hook: LET THEM HEAR IT FROM YOU
+Talking points: Sometimes a picture isn't enough. Record or choose a video, add Scripture and a personal note, and send a gift they can watch and hear.
+Caption: Let them see your smile and hear your voice. Send a video with Scripture and a personal message—a gift that feels personal because it comes from you. https://tapsag.shop
+YouTube title: Send a Video Gift with TAPSAG
+Hashtags: #TAPSAG #VideoGift #PersonalMessage #Faith #MeaningfulGifts
+
+### Video 5 — Make Somebody Smile
+Hook: SOMEBODY NEEDS TO KNOW THEY'RE LOVED
+Talking points: You don't need a holiday or a special occasion. Think of someone. Send encouragement, a favorite memory, a Scripture and a note. Let them know they matter.
+Caption: Don't wait for a birthday or a holiday to remind someone they matter. A small message can make a big difference. Make somebody smile today with TAPSAG. https://tapsag.shop
+YouTube title: Make Somebody Smile | Send a Gift That Means Something
+Hashtags: #MakeSomebodySmile #Encouragement #TAPSAG #Faith #SpreadLove
+
+## Suggested charts and breakdowns for NotebookLM
+Create charts only from data in these sources. Label historical timing scores as platform timing signals, not guaranteed reach.
+1. Platform timing comparison: three rows for Instagram, TikTok and YouTube with their recommended test slots.
+2. Five-day publishing calendar heatmap: dates across the horizontal axis and networks as rows; mark each planned placement.
+3. Content-series map: five videos, each mapped to its hook, audience need, product demonstration and CTA.
+4. Launch-readiness matrix: product flow, email, moderation, owner controls, payment receiving, social-account identity, SMS; show statuses as Working/Reported working/Needs verification/Coming Soon. Do not turn these into a numeric readiness score.
+5. Workflow diagram: Short concept → script → visual/voice → Elijah approval → Metricool draft → schedule → publish → check results.
+6. Free-plan capacity bar: 15 planned placements out of 20 reported monthly placements, 5 remaining.
+
+## NotebookLM instruction prompt
+Using only the source documents supplied, prepare an evidence-based TAPSAG full-launch briefing. Create:
+- A one-page executive overview.
+- A five-video campaign breakdown with hook, script, caption, title, hashtags and CTA.
+- A five-day platform calendar with Denver times.
+- The six charts/visual breakdowns listed above.
+- A launch-readiness matrix separating verified, user-reported and not-yet-verified items.
+- A short speaker-notes version Elijah can use while reviewing the campaign.
+- A checklist for what must be checked before public launch.
+Do not invent performance numbers, testimonials, channel audiences, conversion rates or completed tests. Cite source documents for factual claims. Keep the message faith-centered, warm, clean and consistent with the existing TAPSAG brand.
+
+## Source file provenance
+This pack consolidates the existing TAPSAG social launch pack and the Metricool brand/time-slot lookup performed Dec 17, 2026. It is a prepared source document, not a NotebookLM notebook. Elijah must open NotebookLM and add this document as a source manually.
