@@ -106,7 +106,21 @@ Use one clean vertical master for all three channels:
 **YouTube title:** Make Somebody Smile | Send a Gift That Means Something
 **Hashtags:** #MakeSomebodySmile #Encouragement #TAPSAG #Faith #SpreadLove
 
-## Five-day posting schedule — Mountain Time
+## Updated full-launch posting schedule — Mountain Time (Dec 17–21)
+
+Metricool was rechecked Dec 17: the three network connections are present and no posts are scheduled Dec 17–31. Current best-time data suggests Instagram around 10 AM–12 PM, TikTok around 10 AM or 6 PM, and YouTube around 4 PM. Five videos across three networks use 15 of the reported 20 monthly placements, leaving 5 in reserve. Schedule only after Elijah approves each video, copy, destination account and slot.
+
+| Video | Date | Instagram Reel | TikTok | YouTube Short |
+|---|---|---:|---:|---:|
+| 1 — Today Is a Gift | Thu, Dec 17 | 10:00 AM | 10:00 AM | 4:00 PM |
+| 2 — What TAPSAG Means | Fri, Dec 18 | 10:00 AM | 10:00 AM | 4:00 PM |
+| 3 — Photo Gift | Sat, Dec 19 | 10:00 AM | 10:00 AM | 4:00 PM |
+| 4 — Video Gift | Sun, Dec 20 | 10:00 AM | 6:00 PM | 4:00 PM |
+| 5 — Make Somebody Smile | Mon, Dec 21 | 10:00 AM | 10:00 AM | 4:00 PM |
+
+## Archived initial schedule — December 12–16
+
+The former schedule below is historical; do not use its dates.
 Metricool's connected-account timing data favors late morning for Instagram and TikTok, and late afternoon for YouTube. Use these as initial test slots, not guarantees.
 
 | Video | Date | Instagram Reel | TikTok | YouTube Short |
