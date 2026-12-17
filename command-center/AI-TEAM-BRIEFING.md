@@ -80,6 +80,17 @@ Do not remove, quietly hide, or abandon the paid SMS feature. Keep it visibly "C
 - Keep the $1.99 price/checkout product in the product plan, but separate Stripe checkout testing from Twilio availability using an owner-only, test-mode-only path. Never make a real charge for the owner test without Elijah's explicit approval. A successful Stripe test must not send a real SMS.
 - Preserve the free email gift and free native phone-share paths regardless of paid SMS status.
 
+## TAPSAG full-launch push — Dec 17, 2026 (OJ)
+- Rechecked Metricool brand `Tapsag.shop`, ID `6841557`, timezone `America/Denver`: Instagram `tapsagshop`, TikTok `doas496`, YouTube channel ID `UCSbg3zxT5kVK-RJQlBKFmEA` are connected. These identifiers still need Elijah's confirmation as the intended public destinations.
+- Metricool scheduled posts Dec 17–31: none.
+- Best-time history suggests Instagram 10 AM–12 PM, TikTok 10 AM or 6 PM, YouTube about 4 PM Mountain Time. Proposed five-day launch run Dec 17–21 uses 15 placements of the reported 20 monthly Free-plan placements; keep 5 in reserve.
+- Created Creative Claw default brand theme `TAPSAG.shop` with existing indigo/gold palette, Cormorant Garamond + Inter, and faith-centered voice notes. No generation credits spent on theme setup.
+- Added Command Center quick links to NotebookLM and a NotebookLM-ready TAPSAG launch source pack. NotebookLM itself is not connected to ChatGPT; Elijah opens it and uploads the source pack manually.
+- Page Builder now offers a separate-tab preview after a page is built; the form and preview remain in the Command Center tab.
+- No post has been scheduled or published. Each creative, caption, account destination and time still requires Elijah's approval.
+- Creative Claw balance checked: 0 credits. Existing Dec 12 media assets (five narration tracks, three generated backgrounds, one existing video and two merged video outputs) can be reused. Do not start paid image/video generation or full-resolution exports without Elijah's approval and credits.
+- Remaining live-launch checks: verify the intended TikTok/YouTube public accounts, recheck production moderation behavior and owner controls, verify Cash App receiving/payout status. Photo/video gift flow has previously been reported successful. Keep SMS Coming Soon; paid SMS is not part of the launch promise until consent/compliance and delivery tests pass.
+
 ## Priority 1 — TAPSAG.shop
 **Website:** https://tapsag.shop  
 **Meaning:** Take A Picture, Send A Gift.  
