@@ -278,3 +278,10 @@ Effective immediately, every TAPSAG post published on the three launch platforms
 - Missing website is explicitly flagged as No website found only when the website field is blank in a submitted record; all other unknowns remain unknown. CSV importer supports common business-name, website, phone, rating, review-count, category, city and source URL column variants.
 - This is NOT an automated scraper or shared cloud feed. No active crawler, Google Places API key, Supabase backend or scheduled n8n job was found in this repo. The UI reports this honestly and accepts exports from a future authorized discovery source. No paid services or external messages are triggered.
 - Next infrastructure requirement for continuous discovery: approve/configure a source/API and credentials (Google Places or another permitted directory source), a server-side scheduled worker, durable shared storage, deduplication and website verification. Never scrape prohibited sources or bypass access controls/terms. TAPSAG remains separate and first.
+
+## TAPSAG social execution update — Dec 17, 2026
+- Created three Metricool Instagram Reel drafts for Dec 17–19 at 10 AM Mountain. Each is a draft with auto-publish disabled; none is published.
+- Planner links: Today Is a Gift https://app.metricool.com/planner/calendar?blogId=6841557&openWithPostUuid=5712600182513287925 ; Courage Over Fear https://app.metricool.com/planner/calendar?blogId=6841557&openWithPostUuid=-6401551323082111319 ; A Blessing for You https://app.metricool.com/planner/calendar?blogId=6841557&openWithPostUuid=-9096279539961279817 .
+- Four new 1080x1920 Video Box previews passed review. Free review MP4s completed for Courage Over Fear and A Blessing for You. Two other draft renders are blocked by free-workspace capacity. Existing Dec 12 Today Is a Gift MP4 can be reused.
+- Creative Claw balance is 0 credits. Full-quality export is paid; no credits were bought. Draft export is free and lower quality (15 fps).
+- Before TikTok/YouTube drafts, Elijah must confirm connected destinations: TikTok doas496 and YouTube channel UCSbg3zxT5kVK-RJQlBKFmEA. Do not publish or auto-publish without Elijah's approval.
