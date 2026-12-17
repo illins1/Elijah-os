@@ -134,3 +134,12 @@ Three Instagram Reel drafts exist in brand 6841557; all have draft=true and auto
 - Dec 18, 10:00 AM Mountain — Courage Over Fear: https://app.metricool.com/planner/calendar?blogId=6841557&openWithPostUuid=-6401551323082111319
 - Dec 19, 10:00 AM Mountain — A Blessing for You: https://app.metricool.com/planner/calendar?blogId=6841557&openWithPostUuid=-9096279539961279817
 No posts have been published. TikTok and YouTube drafts are waiting for Elijah to confirm that the connected accounts doas496 and UCSbg3zxT5kVK-RJQlBKFmEA are the intended TAPSAG public destinations.
+
+## Public-site inspection — Dec 17, 2026
+The public homepage https://tapsag.shop/ loaded successfully in a page inspection. Its visible copy describes photo and video Scripture gifts, free email delivery, free social-DM sharing, a 20-second video limit, and SMS as Coming Soon. This is a public-page inspection, not a live form submission or end-to-end payment test.
+Launch checks to resolve before broad promotion:
+- The page also exposes a one-time $1.99 Stripe payment block in the SMS section while SMS is labeled Coming Soon. Confirm the payment action is disabled or clearly unavailable until SMS is actually ready; do not charge users for an unavailable channel.
+- The public page lists tapsag1940@gmail.com for reports/contact. Confirm this is the intended public support address or align it with the verified TAPSAG domain sender.
+- Recheck the live moderation and owner-control behavior, and confirm Cash App receiving/payout status. The privacy page currently describes OpenAI moderation and Omnisend analytics; ensure those services and disclosures match production configuration.
+- Keep SMS Coming Soon until consent/compliance and end-to-end delivery are verified.
+Source: https://tapsag.shop/ (inspected Dec 17, 2026).
