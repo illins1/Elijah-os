@@ -116,3 +116,21 @@ Do not invent performance numbers, testimonials, channel audiences, conversion r
 
 ## Source file provenance
 This pack consolidates the existing TAPSAG social launch pack and the Metricool brand/time-slot lookup performed Dec 17, 2026. It is a prepared source document, not a NotebookLM notebook. Elijah must open NotebookLM and add this document as a source manually.
+
+## Current creative and publishing status — Dec 17, 2026
+### Video Box previews
+Four new vertical 1080x1920 previews have passed full composition review:
+1. Today Is a Gift — project 818d0d1f-c25e-4236-878f-37c757beb18b; 17.2 seconds.
+2. Encourage One Another — project 2c1684cc-c58c-4faa-ac76-86a6b5235be2; 16.8 seconds.
+3. Courage Over Fear — project b97a72b2-d5cf-406b-8868-e8d53f8abf0f; 16.2 seconds.
+4. A Blessing for You — project dd033bb2-6699-49a5-b2c6-358137627b3b; 15.4 seconds.
+The earlier 30-second TAPSAG How It Works Explainer project is also saved: df1c9248-dde6-433d-bf88-95846dad758b.
+Two free review-quality MP4 drafts have completed: Courage Over Fear (https://cdn.creativeclaw.co/u/deb68c95/videos/57294719-eae5-412b-99cc-5a8c82448aa1.mp4) and A Blessing for You (https://cdn.creativeclaw.co/u/deb68c95/videos/ded4c5ad-1c4d-49c0-bae6-ba8dc76a0795.mp4). They are 15 fps draft-quality exports, for review, not final-quality launch masters.
+Creative Claw balance is 0 credits. Full-size exports are paid; no credits were purchased and no paid generation was started. Free workspace capacity blocked the other draft exports temporarily. Existing Dec 12 Today Is a Gift MP4 remains available at https://cdn.creativeclaw.co/u/deb68c95/videos/46651136-7b66-4e2f-8297-290e3f2424a0.mp4.
+
+### Metricool drafts created
+Three Instagram Reel drafts exist in brand 6841557; all have draft=true and autoPublish=false:
+- Dec 17, 10:00 AM Mountain — Today Is a Gift: https://app.metricool.com/planner/calendar?blogId=6841557&openWithPostUuid=5712600182513287925
+- Dec 18, 10:00 AM Mountain — Courage Over Fear: https://app.metricool.com/planner/calendar?blogId=6841557&openWithPostUuid=-6401551323082111319
+- Dec 19, 10:00 AM Mountain — A Blessing for You: https://app.metricool.com/planner/calendar?blogId=6841557&openWithPostUuid=-9096279539961279817
+No posts have been published. TikTok and YouTube drafts are waiting for Elijah to confirm that the connected accounts doas496 and UCSbg3zxT5kVK-RJQlBKFmEA are the intended TAPSAG public destinations.
