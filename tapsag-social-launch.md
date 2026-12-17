@@ -167,3 +167,11 @@ Metricool's connected-account timing data favors late morning for Instagram and 
 
 ## References
 - Current social video format guidance: 1080 × 1920 (9:16) MP4 for cross-posting to Reels, TikTok and Shorts: https://sproutsocial.com/insights/social-media-video-specs-guide/
+
+## Live update — Dec 17, 2026
+Three Instagram Reel drafts were created in Metricool (brand 6841557), with auto-publish disabled:
+- Dec 17, 10 AM Mountain: Today Is a Gift — https://app.metricool.com/planner/calendar?blogId=6841557&openWithPostUuid=5712600182513287925
+- Dec 18, 10 AM Mountain: Courage Over Fear — https://app.metricool.com/planner/calendar?blogId=6841557&openWithPostUuid=-6401551323082111319
+- Dec 19, 10 AM Mountain: A Blessing for You — https://app.metricool.com/planner/calendar?blogId=6841557&openWithPostUuid=-9096279539961279817
+Four new Video Box previews passed review. Free draft MP4 exports are complete for Courage Over Fear and A Blessing for You; full-quality exports require Creative Claw credits, and current balance is zero. No purchases or publishing actions occurred.
+TikTok doas496 and YouTube channel ID UCSbg3zxT5kVK-RJQlBKFmEA still need Elijah's confirmation as the correct TAPSAG destinations before drafts are created there.
