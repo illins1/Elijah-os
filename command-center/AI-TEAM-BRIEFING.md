@@ -285,3 +285,9 @@ Effective immediately, every TAPSAG post published on the three launch platforms
 - Four new 1080x1920 Video Box previews passed review. Free review MP4s completed for Courage Over Fear and A Blessing for You. Two other draft renders are blocked by free-workspace capacity. Existing Dec 12 Today Is a Gift MP4 can be reused.
 - Creative Claw balance is 0 credits. Full-quality export is paid; no credits were bought. Draft export is free and lower quality (15 fps).
 - Before TikTok/YouTube drafts, Elijah must confirm connected destinations: TikTok doas496 and YouTube channel UCSbg3zxT5kVK-RJQlBKFmEA. Do not publish or auto-publish without Elijah's approval.
+
+## TAPSAG public-site launch check — Dec 17, 2026
+- Public homepage https://tapsag.shop/ loads. Public copy shows photo/video Scripture gifts, free email and social-DM sharing, a 20-second video limit, and SMS Coming Soon.
+- The same public page exposes a $1.99 Stripe payment block in the SMS section despite SMS being labeled Coming Soon. Confirm the payment action is disabled or clearly unavailable until SMS is ready; do not collect payment for an unavailable channel.
+- Public report/contact email shown is tapsag1940@gmail.com. Elijah should confirm this is intentional or align it with the verified TAPSAG domain sender.
+- This was a page-content inspection, not an end-to-end form or payment test. Recheck production moderation, owner controls and Cash App receiving/payout before broad launch.
