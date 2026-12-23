@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#111318">
+<title>Pinterest + Etsy Launch Desk — Elijah-OS</title>
+<style>
+:root{--bg:#111318;--card:#1b1e26;--line:#2a2e38;--gold:#f2a93b;--muted:#9aa0aa;--text:#edeef2;--green:#4caf6d;--blue:#4fa8d8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0 auto;max-width:760px;min-height:100vh;padding:0 14px 64px;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
+header{padding:14px 2px 16px;border-bottom:1px solid var(--line)}
+header a{color:var(--gold);text-decoration:none;font-weight:700;font-size:13px;display:inline-block;min-height:38px}
+.eyebrow{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.15em;margin-top:12px}
+h1{font-size:29px;line-height:1.1;margin:5px 0}h2{font-size:19px;color:var(--gold);margin:0 0 8px}h3{font-size:15px;margin:0 0 5px}
+.muted,.note{color:var(--muted);font-size:12px;line-height:1.5}
+.hero,.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin:13px 0}
+.hero{border-color:#6c542a;background:linear-gradient(140deg,#2a2318,#1b1e26 72%)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tile{background:#151821;border:1px solid var(--line);border-radius:11px;padding:11px}
+.tile b{display:block}.tile small{color:var(--muted);font-size:11px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 13px;border:1px solid #725522;border-radius:10px;background:#171a22;color:var(--gold);font:700 12px Inter,system-ui;text-decoration:none;cursor:pointer}
+.btn.primary,button.primary{background:var(--gold);color:#17130b;border-color:var(--gold)}
+.btn.blue{border-color:var(--blue);color:var(--blue)}
+.step{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}
+.num{width:26px;height:26px;flex:none;border-radius:8px;background:#302718;color:var(--gold);display:grid;place-items:center;font-weight:800}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.check input{width:20px;height:20px;accent-color:var(--gold);flex:none;margin:1px 0}
+.status{font-size:11px;color:var(--green);min-height:18px}
+.pill{display:inline-block;border:1px solid #6c542a;border-radius:99px;padding:3px 8px;color:var(--gold);font-size:10px;font-weight:800}
+.cut{padding:12px 0;border-bottom:1px solid var(--line)}.cut:last-child{border:0}
+.cut b{display:block}.spec{font-size:12px;color:var(--muted);margin-top:3px}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#10131a;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:9px;padding:11px;font-size:12px;line-height:1.5}
+footer{color:var(--muted);font-size:11px;padding:10px 2px}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.hero,.card{padding:13px}}
+</style>
+</head>
+<body>
+<header><a href="./index.html">← COMMAND CENTER</a><div class="eyebrow">ELIJAH-OS · SIMPLE ACCOUNT + DISTRIBUTION WORKFLOW</div><h1>PINTEREST + ETSY LAUNCH DESK</h1><div class="muted">Reopen existing accounts, connect Pinterest to Metricool, validate products, and route each video to the right destination.</div></header>
+<section class="hero">
+ <span class="pill">TAPSAG FIRST · BROADER DIGITAL MARKETPLACE</span>
+ <h2 style="font-size:22px;margin-top:9px">One content source. Three useful exports.</h2>
+ <p class="muted">This page is the simple checklist. Account passwords are never entered or saved here. You sign in directly with each platform and approve its connection.</p>
+ <div class="row">
+  <a class="btn primary" href="https://www.etsy.com/your/account" target="_blank" rel="noopener">Open Etsy ↗</a>
+  <a class="btn" href="https://www.etsy.com/sell" target="_blank" rel="noopener">Etsy Shop Manager ↗</a>
+  <a class="btn" href="https://www.pinterest.com/login/" target="_blank" rel="noopener">Open Pinterest ↗</a>
+  <a class="btn" href="https://app.metricool.com/" target="_blank" rel="noopener">Open Metricool ↗</a>
+ </div>
+</section>
+<section class="card">
+ <h2>1 · Reopen and connect accounts</h2>
+ <div class="check"><input type="checkbox" data-check="etsy-login"><span><b>Etsy:</b> Sign in to the existing account. Confirm whether the shop is still open and whether Seller/Shop Manager is available. Do not create a duplicate shop.</span></div>
+ <div class="check"><input type="checkbox" data-check="pinterest-login"><span><b>Pinterest:</b> Sign in to the existing account. If it is personal, convert it to a free Business account to unlock analytics.</span></div>
+ <div class="check"><input type="checkbox" data-check="pinterest-claim"><span><b>Pinterest website:</b> Add tapsag.shop to the profile and claim the website. Claiming requires access to edit the site's source or DNS.</span></div>
+ <div class="check"><input type="checkbox" data-check="metricool-pinterest"><span><b>Metricool:</b> Connect the Pinterest account from Connections. Select the correct existing Pinterest login and grant permissions.</span></div>
+ <div class="check"><input type="checkbox" data-check="etsy-shop"><span><b>Etsy:</b> Confirm shop name, payment setup, policies and existing listings before creating anything new.</span></div>
+ <div class="status" id="progress" aria-live="polite"></div>
+ <div class="row" style="margin-top:9px"><a class="btn blue" href="https://help.pinterest.com/en/business/article/get-a-business-account" target="_blank" rel="noopener">Pinterest Business setup ↗</a><a class="btn blue" href="https://help.metricool.com/how-to-connect-pinterest-to-metricool-zci21" target="_blank" rel="noopener">Connect Pinterest to Metricool ↗</a></div>
+</section>
+<section class="card">
+ <h2>2 · Three standard cuts for every explainer</h2>
+ <p class="muted">Keep one approved master, then export the three versions below. Use the same message and destination, but adapt framing and length to the platform.</p>
+ <div class="cut"><b>Cut A · Social vertical</b><div class="spec">9:16 · 1080 × 1920 · roughly 20–45 seconds · captions + clear CTA</div><div class="spec">Instagram Reels · TikTok · YouTube Shorts. Publish through Metricool after review.</div></div>
+ <div class="cut"><b>Cut B · Pinterest video Pin</b><div class="spec">2:3 · 1000 × 1500 · roughly 15–30 seconds · headline visible immediately</div><div class="spec">Use a keyword-led title, helpful description, relevant board and a direct link to the matching TAPSAG page or Etsy listing. Schedule through Metricool after Pinterest is connected.</div></div>
+ <div class="cut"><b>Cut C · Etsy listing demonstration</b><div class="spec">3–15 seconds · MP4 preferred · under 100 MB · 1080px or higher preferred</div><div class="spec">Show the actual digital product, pages, formats or how it is used. Etsy removes audio on listing videos; upload directly in Etsy Shop Manager. Etsy allows up to two videos per listing.</div></div>
+ <div class="note">The Etsy cut is a product demonstration, not a full narrated explainer. Use the actual product preview and make sure the download being sold is the one shown.</div>
+ <div class="row" style="margin-top:10px"><a class="btn blue" href="https://help.etsy.com/hc/en-us/articles/360053206073-How-to-Add-Listing-Videos" target="_blank" rel="noopener">Etsy video rules ↗</a><a class="btn blue" href="https://help.metricool.com/schedule-and-post-on-pinterest-sbiz3" target="_blank" rel="noopener">Pinterest Pin scheduling ↗</a></div>
+</section>
+<section class="card">
+ <h2>3 · Product Radar — research brief</h2>
+ <p class="muted">Use Product Radar / Product Discovery to find real demand, not just attractive ideas. Research Etsy search results and reviews, Pinterest autocomplete and trends, and comparable products. Separate verified sales evidence from estimates.</p>
+ <div class="output" id="radar">Research 10 digital-product opportunities for TAPSAG and the broader digital marketplace. Compare Etsy demand, Pinterest search intent and trend signals. Include Christian printables, Scripture wall art, prayer journals, calendars, planners, editable templates, SVG/PNG bundles, educational printables and useful business downloads. For each candidate provide source links, date checked, buyer problem, keyword phrases, competition signals, review themes, evidence of demand (never invent sales), differentiation, production effort, rights/licensing risks, and whether the best destination is Etsy, TAPSAG, or both. Rank the strongest 3 for manual verification. Do not copy competitor designs or claim access to private seller data. Nothing is listed or published without Elijah's approval.</div>
+ <div class="row" style="margin-top:9px"><button class="primary" id="copyRadar">Copy research brief</button><a class="btn" href="./product-discovery/" >Open Product Discovery ↗</a><a class="btn" href="./product-studio/">Open Product Studio ↗</a></div>
+</section>
+<section class="card">
+ <h2>4 · Where each item goes</h2>
+ <div class="grid">
+  <div class="tile"><b>Pinterest</b><small>Discovery Pins link to the relevant product page. Metricool can schedule image and video Pins once the account is connected.</small></div>
+  <div class="tile"><b>Etsy</b><small>Marketplace listings and silent product-demo videos are uploaded in Etsy Shop Manager. Metricool does not publish Etsy listings.</small></div>
+  <div class="tile"><b>TAPSAG.shop</b><small>Our own destination for Scripture gifts, digital products and direct customer experiences.</small></div>
+  <div class="tile"><b>Metricool</b><small>Central planner for the connected Instagram, TikTok, YouTube and Pinterest channels.</small></div>
+ </div>
+</section>
+<section class="card">
+ <h2>5 · Publishing gate</h2>
+ <div class="check"><input type="checkbox" data-check="review-copy"><span>Video, headline, caption, link and destination checked.</span></div>
+ <div class="check"><input type="checkbox" data-check="review-elijah"><span>Elijah approved this exact version and destinations.</span></div>
+ <div class="check"><input type="checkbox" data-check="review-schedule"><span>Added to Metricool as a draft or scheduled item for review.</span></div>
+ <p class="note">This workspace does not log in for you, create shops, upload listings, or publish automatically. Metricool scheduling is available after you connect Pinterest. Etsy listing creation remains a direct Shop Manager action. No passwords are stored here; no paid ads or new spending are initiated.</p>
+</section>
+<footer>Elijah-OS · Marketplace Launch Desk · Progress checkboxes save only in this browser.</footer>
+<script>
+(()=>{const K='elijah-marketplace-launch-v1';let state={};try{state=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}const boxes=[...document.querySelectorAll('[data-check]')];function draw(){boxes.forEach(x=>x.checked=!!state[x.dataset.check]);const n=boxes.filter(x=>x.checked).length;document.getElementById('progress').textContent=n+' of '+boxes.length+' steps checked on this phone.'}boxes.forEach(x=>x.addEventListener('change',()=>{state[x.dataset.check]=x.checked;try{localStorage.setItem(K,JSON.stringify(state))}catch(e){}draw()}));draw();document.getElementById('copyRadar').addEventListener('click',async()=>{const t=document.getElementById('radar').textContent;try{await navigator.clipboard.writeText(t);document.getElementById('copyRadar').textContent='Copied'}catch(e){document.getElementById('copyRadar').textContent='Select text to copy'}setTimeout(()=>document.getElementById('copyRadar').textContent='Copy research brief',1500)})})();
+</script>
+</body></html>
