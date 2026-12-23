@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111318">
+<title>AI Content Factory & Funnel Builder — Command Center</title>
+<meta name="description" content="Build reusable video campaigns, calls to action, social copy, SEO briefs and approval-ready distribution packs for TAPSAG, Mile High AI and client businesses.">
+<style>
+:root{--bg:#111318;--card:#1b1e26;--line:#2a2e38;--gold:#f2a93b;--muted:#9aa0aa;--text:#edeef2;--green:#4caf6d;--blue:#4fa8d8}
+*{box-sizing:border-box}body{margin:0 auto;max-width:780px;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif;padding:0 14px 60px}
+header{padding:14px 2px 16px;border-bottom:1px solid var(--line)}header a{color:var(--gold);text-decoration:none;font-weight:700;font-size:13px}.eyebrow{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.15em;margin-top:14px}h1{font-size:30px;line-height:1.1;margin:5px 0}h2{font-size:19px;color:var(--gold);margin:0 0 8px}h3{font-size:15px;margin:0 0 5px}.muted,.note{color:var(--muted);font-size:12px;line-height:1.5}.hero,.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin:14px 0}.hero{border-color:#6c542a;background:linear-gradient(140deg,#2a2318,#1b1e26 72%)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tile{background:#151821;border:1px solid var(--line);border-radius:11px;padding:11px}.tile b{display:block}.tile small{color:var(--muted);font-size:11px}.field{display:block;margin:10px 0;color:var(--muted);font-size:12px;font-weight:700}.field input,.field select,.field textarea{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid var(--line);border-radius:9px;background:#10131a;color:var(--text);font:14px Inter,system-ui;min-height:44px}.field textarea{min-height:86px;resize:vertical}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 13px;border:1px solid #725522;border-radius:10px;background:#171a22;color:var(--gold);font:700 12px Inter,system-ui;text-decoration:none;cursor:pointer}.btn.primary,button.primary{background:var(--gold);color:#17130b;border-color:var(--gold)}.btn.blue{border-color:var(--blue);color:var(--blue)}.btn.green{border-color:var(--green);color:var(--green)}button:disabled{opacity:.4}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#10131a;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:9px;padding:11px;font-size:13px;line-height:1.5;min-height:42px}.output:empty:after{content:'Your campaign copy will appear here.';color:#777}.actions{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}.pill{display:inline-block;border:1px solid #6c542a;border-radius:99px;padding:3px 8px;color:var(--gold);font-size:10px;font-weight:800}.step{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}.num{width:25px;height:25px;flex:none;border-radius:8px;background:#302718;color:var(--gold);display:grid;place-items:center;font-weight:800}.status{font-size:11px;color:var(--green);min-height:18px}.campaign{border:1px solid var(--line);border-radius:10px;padding:11px;margin:8px 0}.campaign strong{display:block}.campaign small{color:var(--muted)}.check{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.check input{width:19px;height:19px;accent-color:var(--gold);flex:none}footer{color:var(--muted);font-size:11px;padding:10px 2px}@media(max-width:540px){.grid3{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding:13px}}
+</style>
+</head>
+<body>
+<header><a href="./index.html">← COMMAND CENTER</a><div class="eyebrow">ELIJAH-OS · REUSABLE CAMPAIGN WORKSPACE</div><h1>AI CONTENT FACTORY</h1><div class="muted">One campaign → video → CTA → website funnel → SEO → approved social distribution.</div></header>
+<section class="hero">
+ <span class="pill">TAPSAG FIRST · REUSABLE FOR CLIENTS</span>
+ <h2 style="font-size:23px;margin-top:9px">Every video gets somewhere to go.</h2>
+ <p class="muted">Build a complete campaign pack once. Keep the destination, CTA, tracking links, scripts, captions, SEO brief and approval status together. Use the tool buttons to open the actual production and publishing accounts in separate tabs.</p>
+ <div class="row"><a class="btn primary" href="https://hyperframes.heygen.com/" target="_blank" rel="noopener">Open HyperFrames Studio ↗</a><a class="btn" href="https://app.creativeclaw.co/" target="_blank" rel="noopener">Open Creative Claw ↗</a><a class="btn" href="https://app.metricool.com/" target="_blank" rel="noopener">Open Metricool ↗</a></div>
+</section>
+<section class="card">
+<h2>1 · Campaign setup</h2>
+<div class="grid">
+<label class="field">Brand / campaign lane<select id="brand"><option value="tapsag">TAPSAG.shop — Scripture Edition</option><option value="mhai">Mile High AI</option><option value="client">Client business campaign</option><option value="snipe">Snipe City</option></select></label>
+<label class="field">Campaign name<input id="campaign" value="Psalm 118:24 — A Gift for Someone"></label>
+<label class="field">Audience<input id="audience" value="Someone who could use encouragement today"></label>
+<label class="field">Primary goal<select id="goal"><option>Send a gift</option><option>Visit website</option><option>Book an appointment</option><option>Request a demo</option><option>Read an article</option><option>Watch / follow</option></select></label>
+<label class="field">Destination URL<input id="destination" value="https://tapsag.shop" type="url"></label>
+<label class="field">CTA button words<input id="cta" value="Send a Gift Now"></label>
+<label class="field">Main topic / offer<input id="topic" value="Send someone a Scripture gift with a photo or short video and a personal note"></label>
+<label class="field">Primary SEO phrase<input id="keyword" value="send a Scripture gift"></label>
+</div>
+<label class="field">Specific proof / details to include (never invent)<textarea id="proof" placeholder="Verified feature, location, service, offer details, product facts..."></textarea></label>
+<div class="row"><button class="primary" id="build">Build campaign pack</button><button id="save">Save campaign</button><button id="reset">Reset form</button></div><div class="status" id="status" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>2 · Your video-to-website funnel</h2>
+<div class="step"><div class="num">1</div><div><b>Video hook</b><div class="muted">Stop the scroll with one clear human need or question.</div><div class="output" id="hook"></div><button data-copy="hook">Copy hook</button></div></div>
+<div class="step"><div class="num">2</div><div><b>Video script / voiceover</b><div class="muted">Short vertical-video structure with message and next step.</div><div class="output" id="script"></div><button data-copy="script">Copy script</button></div></div>
+<div class="step"><div class="num">3</div><div><b>On-screen CTA</b><div class="output" id="screencta"></div><button data-copy="screencta">Copy CTA</button></div></div>
+<div class="step"><div class="num">4</div><div><b>Tracked destination link</b><div class="muted">UTM tags identify campaign traffic when website analytics are configured.</div><div class="output" id="tracked"></div><div class="actions"><button data-copy="tracked">Copy tracked link</button><a id="visit" class="btn blue" href="https://tapsag.shop" target="_blank" rel="noopener">Open destination ↗</a></div></div>
+<div class="step"><div class="num">5</div><div><b>Social caption + hashtags</b><div class="output" id="caption"></div><button data-copy="caption">Copy caption</button></div></div>
+<div class="step"><div class="num">6</div><div><b>Website landing-page CTA button</b><div class="muted">HTML snippet for a clickable button on a website or landing page.</div><div class="output" id="buttoncode"></div><button data-copy="buttoncode">Copy button code</button></div></div>
+<div class="note">Platform limitation: an ordinary social video file cannot contain a universally clickable button. Use the platform's supported profile link, description, pinned comment or link sticker. The website button generated here is clickable once added to the destination page.</div>
+</section>
+<section class="card">
+<h2>3 · SEO / AI-search content brief</h2>
+<div class="grid">
+<div><div class="muted">SEO title</div><div class="output" id="seotitle"></div><button data-copy="seotitle">Copy title</button></div>
+<div><div class="muted">Meta description</div><div class="output" id="metadesc"></div><button data-copy="metadesc">Copy description</button></div>
+</div>
+<div class="muted" style="margin-top:12px">Suggested article / landing-page outline</div><div class="output" id="outline"></div><button data-copy="outline">Copy SEO outline</button>
+<div class="actions" style="margin-top:12px"><a class="btn" href="./blog-studio.html">Open Blog Studio</a><a class="btn blue" href="./local-visibility.html">Open Local Visibility &amp; AI Discovery</a><a class="btn" href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console ↗</a><a class="btn" href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Bing Webmaster ↗</a></div>
+<p class="note">SEO fields are draft suggestions, not a promise of rankings or AI citations. Review factual accuracy, page indexing, site speed, internal links, structured data and search performance.</p>
+</section>
+<section class="card">
+<h2>4 · Production &amp; distribution stations</h2>
+<div class="grid">
+<div class="tile"><b>🎬 Video production</b><small>Build or edit reusable vertical video compositions.</small><div class="actions"><a class="btn primary" href="https://hyperframes.heygen.com/" target="_blank" rel="noopener">HyperFrames Studio ↗</a><a class="btn" href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">Open-source repo ↗</a></div></div>
+<div class="tile"><b>🖼 Visuals &amp; media</b><small>Generate supporting images, video, speech and edits.</small><div class="actions"><a class="btn primary" href="https://app.creativeclaw.co/" target="_blank" rel="noopener">Creative Claw ↗</a></div></div>
+<div class="tile"><b>📣 Social distribution</b><small>Prepare drafts, check platform destinations and schedule after approval.</small><div class="actions"><a class="btn primary" href="https://app.metricool.com/planner/calendar?blogId=6841557" target="_blank" rel="noopener">TAPSAG Metricool ↗</a></div></div>
+<div class="tile"><b>🔎 Research &amp; planning</b><small>Find trends, source-backed topics and questions customers ask.</small><div class="actions"><a class="btn" href="https://trends.google.com/" target="_blank" rel="noopener">Google Trends ↗</a><a class="btn" href="https://www.perplexity.ai/" target="_blank" rel="noopener">Perplexity ↗</a></div></div>
+</div>
+<h3 style="margin-top:15px">Approval gate</h3>
+<label class="check"><input type="checkbox" id="scriptok"> Script, claims and Scripture checked</label>
+<label class="check"><input type="checkbox" id="videoOk"> Final video reviewed</label>
+<label class="check"><input type="checkbox" id="linkOk"> CTA, destination and tracked link tested</label>
+<label class="check"><input type="checkbox" id="captionOk"> Captions, hashtags and correct social accounts checked</label>
+<label class="check"><input type="checkbox" id="elijahOk"> Elijah approved this exact version for scheduling / publishing</label>
+<div class="note">This workspace does not publish. After all checks, use Metricool to create a draft/review item. Auto-publishing remains off unless separately approved.</div>
+</section>
+<section class="card">
+<h2>5 · Saved campaigns on this device</h2>
+<div class="muted">Saved in this browser on this device. Export a backup before changing phones or browsers. Shared cloud sync is not connected.</div>
+<div class="actions"><button id="export">Export campaign backup</button><button id="import">Import backup</button><input id="importfile" type="file" accept="application/json" hidden></div>
+<div id="saved"><p class="muted">No saved campaigns yet.</p></div>
+</section>
+<footer>Command Center · Local campaign workspace · No external account is changed by this page. Account authorization, paid generation, scheduling and publication happen in the destination service and require your approval.</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id),KEY='elijah-content-factory-v1';
+const fields=['brand','campaign','audience','goal','destination','cta','topic','keyword','proof'];
+function slug(s){return (s||'campaign').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'campaign'}
+function val(id){return $(id).value.trim()}
+function safeUrl(raw){try{const u=new URL(raw);return ['https:','http:'].includes(u.protocol)?u:null}catch(e){return null}}
+function make(){
+const brand=val('brand'),name=val('campaign')||'New campaign',aud=val('audience')||'your audience',goal=val('goal'),dest=safeUrl(val('destination')),cta=val('cta')||'Learn more',topic=val('topic')||name,kw=val('keyword')||topic,proof=val('proof');
+if(!dest){$('status').textContent='Enter a valid http or https destination URL first.';return false}
+const utm=new URL(dest.href);utm.searchParams.set('utm_source','social');utm.searchParams.set('utm_medium','video');utm.searchParams.set('utm_campaign',slug(name));utm.searchParams.set('utm_content',brand);
+const site=brand==='tapsag'?'TAPSAG.shop':brand==='mhai'?'Mile High AI':brand==='snipe'?'Snipe City':'this business';
+const hook=brand==='tapsag'?'Who could use a little encouragement from you today?':brand==='mhai'?'Is your business easy to find when local customers search?':brand==='snipe'?'What happens when an ordinary day turns into an extraordinary story?':'Are you looking for '+topic+'?';
+const script=hook+'\n\n'+topic+'.'+(proof?'\n\n'+proof:'')+'\n\n'+cta+': visit '+dest.origin+dest.pathname+'\n\n'+site;
+const caption=topic+'. '+cta+': '+utm.href+'\n\n'+(brand==='tapsag'?'Take a picture or short video, add Scripture and a personal note, and send someone a gift.':'Learn more and take the next step.')+'\n\n#'+slug(site).replace(/-/g,'')+' #'+slug(kw).replace(/-/g,'')+' #Community';
+const title=(kw+' | '+site).slice(0,60),meta=('Discover '+topic+'. '+cta+' with '+site+'.').slice(0,155);
+const outline='H1: '+name+'\nOpening: Answer the audience question directly.\nH2: What '+topic+' means\nH2: Who this helps: '+aud+'\nH2: How it works / what to expect\nH2: Verified details'+(proof?'\n'+proof:'\nAdd only confirmed facts.')+'\nH2: Frequently asked questions\nCTA: '+cta+' → '+utm.href;
+const button='<a href="'+utm.href+'" class="campaign-cta" style="display:inline-block;padding:14px 22px;background:#f2a93b;color:#17130b;text-decoration:none;border-radius:10px;font-weight:700">'+cta+'</a>';
+$('hook').textContent=hook;$('script').textContent=script;$('screencta').textContent=cta+' → '+dest.href;$('tracked').textContent=utm.href;$('caption').textContent=caption;$('buttoncode').textContent=button;$('seotitle').textContent=title;$('metadesc').textContent=meta;$('outline').textContent=outline;$('visit').href=dest.href;
+$('status').textContent='Campaign pack built. Review and edit every field before use.';return true
+}
+function snapshot(){const d={};fields.forEach(k=>d[k]=val(k));d.approvals={script:$('scriptok').checked,video:$('videoOk').checked,link:$('linkOk').checked,caption:$('captionOk').checked,elijah:$('elijahOk').checked};d.savedAt=new Date().toISOString();return d}
+function load(d){fields.forEach(k=>{if(d[k]!==undefined)$(k).value=d[k]});if(d.approvals){$('scriptok').checked=!!d.approvals.script;$('videoOk').checked=!!d.approvals.video;$('linkOk').checked=!!d.approvals.link;$('captionOk').checked=!!d.approvals.caption;$('elijahOk').checked=!!d.approvals.elijah}make()}
+function all(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function store(a){try{localStorage.setItem(KEY,JSON.stringify(a));draw()}catch(e){$('status').textContent='Storage is unavailable in this browser. Export may not work.'}}
+function draw(){const host=$('saved'),items=all();host.innerHTML='';if(!items.length){host.innerHTML='<p class="muted">No saved campaigns yet.</p>';return}items.slice().reverse().forEach((d,idx)=>{const row=document.createElement('div');row.className='campaign';const title=document.createElement('strong');title.textContent=d.campaign||'Untitled campaign';const info=document.createElement('small');info.textContent=(d.brand||'')+' · '+(d.savedAt||'');const loadBtn=document.createElement('button');loadBtn.textContent='Load';loadBtn.onclick=()=>load(d);const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{const a=all();a.splice(a.length-1-idx,1);store(a)};row.append(title,info,document.createElement('br'),loadBtn,del);host.appendChild(row)})}
+$('build').onclick=make;
+$('save').onclick=()=>{if(!make())return;const a=all();a.push(snapshot());store(a);$('status').textContent='Campaign saved on this device.'};
+$('reset').onclick=()=>{fields.forEach(k=>$(k).value='');$('brand').value='tapsag';$('destination').value='https://tapsag.shop';$('cta').value='Send a Gift Now';$('scriptok').checked=$('videoOk').checked=$('linkOk').checked=$('captionOk').checked=$('elijahOk').checked=false;make()};
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const t=$(b.dataset.copy).textContent;if(!t)return;try{await navigator.clipboard.writeText(t);$('status').textContent='Copied '+b.dataset.copy+'.'}catch(e){$('status').textContent='Copy blocked by browser. Select the text and copy manually.'}});
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(all(),null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='elijah-content-factory-backup.json';a.click();URL.revokeObjectURL(u)};
+$('import').onclick=()=>$('importfile').click();
+$('importfile').onchange=async e=>{try{const incoming=JSON.parse(await e.target.files[0].text());if(!Array.isArray(incoming))throw Error();store(all().concat(incoming));$('status').textContent='Backup imported.'}catch(x){$('status').textContent='Could not read that backup.'}};
+make();draw();
+})();
+</script>
+</body></html>
