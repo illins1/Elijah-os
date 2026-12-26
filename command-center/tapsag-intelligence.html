@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<meta name="robots" content="noindex">
+<title>TAPSAG Intelligence Center — Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111318;--card:#1b1e26;--line:#2a2e38;--gold:#f2a93b;--gold2:#8a6420;--sky:#4fa8d8;--text:#edeef2;--muted:#969aa4;--green:#4caf6d;--red:#e3584b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0 auto;max-width:760px;min-height:100vh;background:var(--bg);color:var(--text);font:14px Inter,Arial,sans-serif;padding:0 0 48px}
+header{padding:18px 16px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#111318f2;backdrop-filter:blur(12px);z-index:5}
+.back{color:var(--gold);text-decoration:none;font-size:12px;font-weight:700}
+.eyebrow{font-size:10px;letter-spacing:.16em;color:var(--gold);font-weight:800;margin-top:12px}
+h1{font:800 34px 'Barlow Condensed',sans-serif;letter-spacing:.02em;margin:2px 0}
+.sub{font-size:12px;line-height:1.55;color:var(--muted);max-width:620px}
+main{padding:14px 14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin:0 0 12px}
+.hero{border-color:var(--gold2);background:linear-gradient(145deg,rgba(242,169,59,.12),var(--card) 58%)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h2{font:700 22px 'Barlow Condensed',sans-serif;color:var(--gold);margin:0 0 8px}
+h3{font-size:14px;margin:14px 0 6px}
+.muted,.note{color:var(--muted);font-size:11px;line-height:1.55}
+.pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);font-size:10px;font-weight:700}
+.pill.ok{border-color:#315b3e;color:#8fd3a1}.pill.warn{border-color:#705323;color:#f2c66d}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.metric{background:#12151c;border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}
+.metric .n{font:700 27px 'Barlow Condensed',sans-serif;color:var(--text);overflow-wrap:anywhere}
+.metric .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.metric .hint{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.4}
+.field{display:flex;flex-direction:column;gap:5px;margin:9px 0;color:var(--muted);font-size:11px;font-weight:700}
+input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:9px;background:#12151c;color:var(--text);padding:10px 11px;font:14px Inter,Arial,sans-serif}
+textarea{min-height:100px;resize:vertical;line-height:1.5}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--gold2);border-radius:10px;background:transparent;color:var(--gold);padding:10px 13px;font:700 12px Inter,Arial,sans-serif;text-decoration:none;cursor:pointer}
+button.primary,.btn.primary{background:var(--gold);border-color:var(--gold);color:#1a1300}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions>*{flex:1}
+.rule{height:1px;background:var(--line);margin:13px 0}
+.status{font-size:11px;line-height:1.5;color:var(--muted);min-height:17px;margin-top:8px}
+.status.good{color:#8fd3a1}.status.bad{color:#f08d84}
+.bars{display:flex;align-items:end;gap:4px;height:112px;padding:8px 2px 0;border-bottom:1px solid var(--line)}
+.bar{flex:1;min-width:3px;background:linear-gradient(180deg,var(--gold),#8a6420);border-radius:4px 4px 0 0;position:relative}
+.bar span{position:absolute;bottom:-19px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--muted);white-space:nowrap}
+.legend{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:22px}
+.event-list{display:grid;grid-template-columns:1fr auto;gap:0 12px}
+.event-list div{padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+.event-list .val{text-align:right;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.linkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.linktile{display:block;background:#12151c;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--text);text-decoration:none;min-height:66px}
+.linktile b{display:block;font-size:12px;margin-bottom:4px}.linktile span{font-size:10px;color:var(--muted);line-height:1.4}
+.list{margin:0;padding-left:18px;color:var(--text);font-size:12px;line-height:1.6}
+.list li{margin:5px 0}
+.callout{border-left:3px solid var(--gold);background:#12151c;border-radius:7px;padding:10px 12px;color:var(--muted);font-size:11px;line-height:1.55;margin-top:10px}
+.tag{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);font-weight:800}
+small{font-size:10px;color:var(--muted)}
+footer{padding:12px 16px 30px;color:var(--muted);font-size:10px;line-height:1.5}
+@media(min-width:600px){main{padding:18px 20px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.linkgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="./index.html">← COMMAND CENTER</a>
+<div class="eyebrow">ELIJAH-OS · FLAGSHIP INTELLIGENCE</div>
+<h1>TAPSAG INTELLIGENCE CENTER</h1>
+<div class="sub">Measure attention. Understand behavior. Discover what people need. Turn verified signals into the next useful improvement for TAPSAG.</div>
+</header>
+<main>
+<section class="card hero">
+<div class="row"><div><div class="tag">Priority 1 · Flagship</div><h2 style="font-size:25px;margin:3px 0">What is happening with TAPSAG?</h2></div><span class="pill warn">Owner workspace</span></div>
+<p class="sub">One place to read website activity, review social performance, inspect search demand and plan the next experiment. Live website counts and dated social snapshots are kept separate.</p>
+<div class="actions"><a class="btn primary" href="https://tapsag.shop" target="_blank" rel="noopener">Open TAPSAG.shop ↗</a><a class="btn" href="./tapsag-funnel.html">Open gift funnel</a></div>
+</section>
+
+<section class="card">
+<div class="row"><h2>1 · Website activity</h2><span class="pill" id="webState">Not loaded</span></div>
+<p class="muted">Reads TAPSAG's existing private tracking endpoint. Enter your owner key for this session only. The key is not saved in this browser or sent anywhere except the TAPSAG tracking endpoint.</p>
+<label class="field">Owner key
+<input id="ownerKey" type="password" autocomplete="off" placeholder="Enter owner key" autocapitalize="off" spellcheck="false"></label>
+<div class="grid">
+<label class="field">Reporting window
+<select id="range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></label>
+<div class="field"><span>Refresh</span><button class="primary" id="loadBtn">Load website numbers</button></div>
+</div>
+<div id="webMsg" class="status" role="status">No website data loaded yet.</div>
+<div class="grid" style="margin-top:10px">
+<div class="metric"><div class="n" id="visits">—</div><div class="l">Tracked visits</div><div class="hint">Approximate event count; includes owner visits.</div></div>
+<div class="metric"><div class="n" id="giftStarts">—</div><div class="l">Gift creations</div><div class="hint">gift_created events</div></div>
+<div class="metric"><div class="n" id="giftOpens">—</div><div class="l">Gift opens</div><div class="hint">gift_open events</div></div>
+<div class="metric"><div class="n" id="passAlong">—</div><div class="l">Pass-it-on actions</div><div class="hint">Create, share, text, email or copy</div></div>
+</div>
+<h3>Daily visit trend</h3>
+<div class="bars" id="visitBars" aria-label="Daily visit trend"></div><div class="legend"><span id="barStart">—</span><span id="barEnd">—</span></div>
+<h3>Activity breakdown</h3><div class="event-list" id="eventList"><div>Load website numbers to see activity.</div></div>
+<h3>Visits by source</h3><div class="event-list" id="sourceList"><div>Source data appears after loading.</div></div>
+<div class="callout">Measurement note: the tracker reports events, not unique people. Counts can include your own testing. A missing event is not proof that nobody completed an action; it can also mean the event is not instrumented.</div>
+</section>
+
+<section class="card">
+<div class="row"><h2>2 · Social performance snapshot</h2><span class="pill warn">Metricool · checked Dec 26, 2026</span></div>
+<p class="muted">This is a dated snapshot from the connected Metricool reports for Dec 1–25, 2026. It is not a live API feed inside this page. Refresh the snapshot when the connected analytics are checked again.</p>
+<div class="grid">
+<div class="metric"><div class="n">421</div><div class="l">YouTube peak day views</div><div class="hint">Dec 12 · other reported days ranged up to 112.</div></div>
+<div class="metric"><div class="n">95</div><div class="l">TikTok views</div><div class="hint">Account total reported Dec 12.</div></div>
+<div class="metric"><div class="n">66</div><div class="l">Psalm 118:24 views</div><div class="hint">TikTok post · 1 like · 0 comments/shares.</div></div>
+<div class="metric"><div class="n">0</div><div class="l">Pinterest pins reported</div><div class="hint">No publishing activity surfaced in this report.</div></div>
+</div>
+<div class="rule"></div>
+<h3>What the numbers suggest</h3>
+<ul class="list">
+<li><b>YouTube:</b> the Dec 12 spike is the strongest discovery clue. Identify the video, traffic source and audience retention before repeating its format.</li>
+<li><b>TikTok:</b> Psalm 118:24 reached some viewers, but the reported average watch time was about 3 seconds. Test a stronger first 1–2 seconds and show the gift experience sooner.</li>
+<li><b>Instagram:</b> the reporting shows small, inconsistent activity. Keep testing useful short-form explainers rather than declaring a winner from this sample.</li>
+<li><b>Pinterest:</b> the account is connected, but the report shows no pin activity. Start with Scripture graphics, finished-gift previews and how-it-works pins.</li>
+</ul>
+<div class="callout">Views are exposure, not proof of interest or gift sends. Compare views with reach, watch time, saves, shares, profile visits, website visits and completed gift events. The available report does not establish that the 421 YouTube views came from a specific video.</div>
+<div class="actions"><a class="btn" href="https://app.metricool.com/planner/calendar?blogId=6841557" target="_blank" rel="noopener">Open Metricool ↗</a><a class="btn" href="https://studio.youtube.com/" target="_blank" rel="noopener">YouTube Studio ↗</a></div>
+</section>
+
+<section class="card">
+<h2>3 · Discovery &amp; world watch</h2>
+<p class="muted">Use these sources to check what people are searching for, what formats are gaining attention and how comparable services communicate. These are research destinations, not an automated world-news feed.</p>
+<div class="linkgrid">
+<a class="linktile" href="https://trends.google.com/trends/explore?geo=US&q=Psalm%20118%3A24,Christian%20encouragement,scripture%20gift" target="_blank" rel="noopener"><b>Google Trends ↗</b><span>Compare Scripture, encouragement and gifting searches.</span></a>
+<a class="linktile" href="https://search.google.com/search-console" target="_blank" rel="noopener"><b>Search Console ↗</b><span>Search queries, impressions, clicks and indexing.</span></a>
+<a class="linktile" href="https://analytics.google.com/" target="_blank" rel="noopener"><b>Google Analytics ↗</b><span>Visitor sources and on-site journeys, if configured.</span></a>
+<a class="linktile" href="https://ads.tiktok.com/business/creativecenter/" target="_blank" rel="noopener"><b>TikTok Creative Center ↗</b><span>Creative patterns, trends and inspiration.</span></a>
+<a class="linktile" href="https://trends.pinterest.com/" target="_blank" rel="noopener"><b>Pinterest Trends ↗</b><span>Seasonal and visual search interest.</span></a>
+<a class="linktile" href="https://www.facebook.com/ads/library/" target="_blank" rel="noopener"><b>Meta Ad Library ↗</b><span>Public ad examples and messaging patterns.</span></a>
+<a class="linktile" href="https://www.google.com/search?q=Christian+photo+scripture+gift+platforms" target="_blank" rel="noopener"><b>Category watch ↗</b><span>Find adjacent services and customer expectations.</span></a>
+<a class="linktile" href="https://www.google.com/search?q=TUVU+Christian+social+platform" target="_blank" rel="noopener"><b>TUVU research ↗</b><span>Review public positioning and advertising; don't assume copying.</span></a>
+</div>
+<label class="field">Research notes · saved on this device only
+<textarea id="worldNotes" placeholder="Record dated observations, links, questions people ask, competitor messages and emerging topics. Separate facts from hypotheses."></textarea></label>
+<div class="actions"><button id="saveNotes">Save notes on this phone</button><button id="copyNotes">Copy notes</button></div><div id="notesMsg" class="status"></div>
+</section>
+
+<section class="card">
+<h2>4 · Content opportunities &amp; experiments</h2>
+<div class="metric" style="margin-bottom:9px"><div class="tag">Test next</div><b>Make the gift experience visible sooner.</b><div class="hint">Opening hook: “Who could use a little encouragement today?” Show the photo/video, Scripture and personal note—not only a sunrise montage.</div></div>
+<div class="metric" style="margin-bottom:9px"><div class="tag">Test next</div><b>One Scripture, one human need, one action.</b><div class="hint">Build explainers around comfort, hope, gratitude, faith and love. End with a clear invitation to create a gift at TAPSAG.shop.</div></div>
+<div class="metric" style="margin-bottom:9px"><div class="tag">Test next</div><b>Repurpose for Pinterest.</b><div class="hint">Create a vertical how-it-works pin and a finished-gift preview. Link directly to the relevant TAPSAG page.</div></div>
+<div class="metric"><div class="tag">Measure</div><b>Follow the whole journey.</b><div class="hint">Social view → profile/link click → website visit → gift created → gift opened → pass-it-on action.</div></div>
+<div class="actions"><a class="btn" href="./content-factory.html">Open AI Content Factory</a><a class="btn" href="./experiment-lab.html">Open Experiment Lab</a></div>
+</section>
+
+<section class="card">
+<h2>5 · Flagship quality check</h2>
+<p class="muted">A focused manual audit checklist. Open the live site and verify each step on a phone. This page does not modify the public site.</p>
+<div id="qaList">
+<label class="field"><span><input type="checkbox" class="qa"> Homepage clearly explains “Take A Picture, Send A Gift”</span></label>
+<label class="field"><span><input type="checkbox" class="qa"> Scripture browsing is easy to find and use</span></label>
+<label class="field"><span><input type="checkbox" class="qa"> Photo gift creation works end to end</span></label>
+<label class="field"><span><input type="checkbox" class="qa"> Short video gift creation works end to end</span></label>
+<label class="field"><span><input type="checkbox" class="qa"> Recipient can open the gift and understand how to reply</span></label>
+<label class="field"><span><input type="checkbox" class="qa"> Email delivery and sender identity are verified</span></label>
+<label class="field"><span><input type="checkbox" class="qa"> SMS remains clearly marked Coming Soon until compliant and tested</span></label>
+<label class="field"><span><input type="checkbox" class="qa"> Every social CTA points to the correct tracked destination</span></label>
+</div>
+<div class="actions"><a class="btn primary" href="https://tapsag.shop" target="_blank" rel="noopener">Run live site check ↗</a><a class="btn" href="./tapsag-funnel.html">Gift activity</a></div>
+<p class="note">Checklist selections stay in this browser session; they are not a production QA record until findings are documented and saved separately.</p>
+</section>
+
+<section class="card">
+<h2>6 · Tracked links for social posts</h2>
+<p class="muted">Use these source links in platform bios and post descriptions so the existing TAPSAG tracker can attribute visits when the visitor arrives with the source parameter intact.</p>
+<div class="linkgrid" id="trackedLinks"></div>
+</section>
+</main>
+<footer>ELIJAH-OS · TAPSAG FIRST · Website counts are read from the existing owner-protected tracker. Social metrics above are a dated Metricool snapshot, not live data. World-watch links open external research sources. No content is published, no payments are made and no production website settings are changed by this dashboard.</footer>
+<script>
+(function(){
+'use strict';
+var API='https://tapsag.shop/.netlify/functions/track';
+var $=function(id){return document.getElementById(id);};
+var data=null,events={visit:'Website visits',gift_created:'Gifts created',gift_open:'Gifts opened',pass_create:'Pass-it-on: create gift',pass_share:'Pass-it-on: share',pass_text:'Pass-it-on: text',pass_email:'Pass-it-on: email',pass_copy:'Pass-it-on: copy link'};
+function fmt(n){return Number(n||0).toLocaleString();}
+function sum(obj){return Object.keys(obj).reduce(function(a,k){return a+(Number(obj[k])||0);},0);}
+function dateKey(d){return d.toISOString().slice(0,10);}
+function showList(el,rows,empty){el.textContent='';if(!rows.length){var d=document.createElement('div');d.textContent=empty;el.appendChild(d);return;}rows.forEach(function(r){var a=document.createElement('div'),b=document.createElement('div');a.textContent=r[0];b.textContent=fmt(r[1]);b.className='val';el.append(a,b);});}
+function draw(){
+ if(!data)return;
+ var days=Number($('range').value)||30, since=dateKey(new Date(Date.now()-(days-1)*86400000));
+ var totals={},sources={},daily={};
+ Object.keys(data).sort().forEach(function(day){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day<since)return;
+  daily[day]=0;
+  var rec=data[day]||{};
+  Object.keys(rec).forEach(function(key){
+   var bits=key.split(':'),ev=bits[0],src=bits[1]||'unknown',n=Number(rec[key])||0;
+   totals[ev]=(totals[ev]||0)+n;
+   if(ev==='visit')sources[src]=(sources[src]||0)+n;
+   if(ev==='visit')daily[day]+=n;
+  });
+ });
+ var visits=totals.visit||0,created=totals.gift_created||0,opened=totals.gift_open||0;
+ var pass=(totals.pass_create||0)+(totals.pass_share||0)+(totals.pass_text||0)+(totals.pass_email||0)+(totals.pass_copy||0);
+ $('visits').textContent=fmt(visits);$('giftStarts').textContent=fmt(created);$('giftOpens').textContent=fmt(opened);$('passAlong').textContent=fmt(pass);
+ var all=Object.keys(totals).sort().map(function(k){return [events[k]||k.replace(/_/g,' '),totals[k]];});
+ showList($('eventList'),all,'No tracked activity in this date range.');
+ showList($('sourceList'),Object.keys(sources).sort(function(a,b){return sources[b]-sources[a];}).map(function(k){return [k,sources[k]];}),'No source-tagged visits recorded.');
+ var arr=[];for(var i=days-1;i>=0;i--){var d=new Date(Date.now()-i*86400000);arr.push([dateKey(d),daily[dateKey(d)]||0]);}
+ var max=Math.max.apply(null,arr.map(function(x){return x[1];}).concat([1]));
+ var bars=$('visitBars');bars.textContent='';
+ arr.forEach(function(x,i){var b=document.createElement('div');b.className='bar';b.style.height=Math.max(3,(x[1]/max)*88)+'px';b.title=x[0]+': '+x[1]+' visits';if(i===0||i===arr.length-1||i===Math.floor(arr.length/2)){var s=document.createElement('span');s.textContent=x[0].slice(5);b.appendChild(s);}bars.appendChild(b);});
+ $('barStart').textContent=arr[0][0];$('barEnd').textContent=arr[arr.length-1][0];
+ var rate=visits?((created/visits)*100).toFixed(1)+'%':'not available';
+ $('webMsg').textContent='Loaded '+days+' days · gift creations / tracked visits: '+rate+'. Counts are approximate and may include owner testing.';
+ $('webMsg').className='status good';$('webState').textContent='Loaded';$('webState').className='pill ok';
+}
+$('loadBtn').addEventListener('click',async function(){
+ var key=$('ownerKey').value.trim();if(!key){$('webMsg').textContent='Enter the owner key to read private website activity.';$('webMsg').className='status bad';return;}
+ $('loadBtn').disabled=true;$('webMsg').textContent='Loading private website activity…';$('webMsg').className='status';$('webState').textContent='Loading';
+ try{
+  var res=await fetch(API,{headers:{'X-Owner-Key':key},cache:'no-store'});
+  if(!res.ok)throw new Error(res.status===401?'Owner key was not accepted.':'Tracker returned '+res.status+'.');
+  data=await res.json();if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Unexpected tracker response format.');
+  draw();
+ }catch(e){$('webMsg').textContent=e.message;$('webMsg').className='status bad';$('webState').textContent='Unavailable';}
+ finally{$('loadBtn').disabled=false;}
+});
+$('range').addEventListener('change',draw);
+var channels=['instagram','tiktok','youtube','pinterest','facebook','x','linkedin'];
+channels.forEach(function(src){
+ var a=document.createElement('a');a.className='linktile';a.href='https://tapsag.shop/?src='+encodeURIComponent(src);a.target='_blank';a.rel='noopener';
+ var b=document.createElement('b');b.textContent=src.charAt(0).toUpperCase()+src.slice(1)+' ↗';
+ var s=document.createElement('span');s.textContent='Open tracked TAPSAG link';a.append(b,s);
+ var c=document.createElement('button');c.type='button';c.textContent='Copy link';c.style.marginTop='7px';c.style.width='100%';c.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var url=a.href;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){c.textContent='Copied';}).catch(function(){window.prompt('Copy tracked link',url);});}else{window.prompt('Copy tracked link',url);}});
+ a.appendChild(c);$('trackedLinks').appendChild(a);
+});
+var notesKey='tapsag-world-watch-notes-v1';
+try{$('worldNotes').value=localStorage.getItem(notesKey)||'';}catch(e){}
+$('saveNotes').addEventListener('click',function(){try{localStorage.setItem(notesKey,$('worldNotes').value);$('notesMsg').textContent='Saved on this phone/browser only.';}catch(e){$('notesMsg').textContent='Could not save notes in this browser.';}});
+$('copyNotes').addEventListener('click',function(){var t=$('worldNotes').value;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$('notesMsg').textContent='Notes copied.';}).catch(function(){window.prompt('Copy notes',t);});}else{window.prompt('Copy notes',t);}});
+})();
+</script>
+</body>
+</html>
