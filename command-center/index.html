@@ -216,6 +216,22 @@
   .w-toast{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(150px + env(safe-area-inset-bottom)); background:#0c0e13; color:var(--text); border:1px solid var(--gold-dim); border-radius:12px; padding:10px 16px; font-size:13px; font-weight:600; z-index:70; display:none; max-width:90%; text-align:center; }
   .w-backup{ margin:16px 0 8px; font-size:12px; color:var(--muted); }
   .w-backup summary{ min-height:44px; display:flex; align-items:center; font-weight:600; }
+
+  /* ---- Cleaner shortcut hub: all existing destinations retained ---- */
+  .hub-links{ padding:0 0 4px; }
+  .hub-label,.hub-section-label{ margin:14px 18px 7px; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+  .hub-section-label{ margin-top:18px; color:var(--gold); }
+  .hub-group{ margin:0 18px 8px; border:1px solid var(--card-border); border-radius:13px; background:rgba(27,30,38,.62); overflow:hidden; }
+  .hub-group summary{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:48px; padding:10px 13px; color:var(--text); font-size:13px; font-weight:700; cursor:pointer; list-style:none; }
+  .hub-group summary::-webkit-details-marker{display:none}
+  .hub-group summary:after{ content:"＋"; color:var(--gold); font-size:17px; line-height:1; }
+  .hub-group[open] summary:after{content:"−"}
+  .hub-count{ margin-left:auto; color:var(--muted); font-size:10px; font-weight:600; white-space:nowrap; }
+  .hub-group .flag{ margin:0 10px 8px; min-height:52px; }
+  .hub-group .flag:first-of-type{ margin-top:2px; }
+  .hub-group .flag:last-child{ margin-bottom:10px; }
+  .hub-group .flag-txt b{ font-size:15px; }
+  .hub-group .flag-txt span{ line-height:1.35; }
 </style>
 </head>
 <body>
@@ -226,53 +242,60 @@
   <div class="elevation"><span class="num">5,280</span> ft — Front Range prospect pipeline</div>
   <a class="header-chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-label="Open ChatGPT with OJ">Open ChatGPT · OJ ↗</a>
 </header>
-<div class="ai-team-label">AI team · quick access</div>
-<div class="ai-team" aria-label="AI team quick links">
-  <a href="https://chatgpt.com/" target="_blank" rel="noopener">OJ · ChatGPT ↗</a>
-  <a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a>
-  <a href="https://www.perplexity.ai/" target="_blank" rel="noopener">Perplexity ↗</a>
-</div>
-<a class="b-go" href="https://github.com/illins1/Elijah-os/blob/main/command-center/AI-TEAM-BRIEFING.md" target="_blank" rel="noopener" style="margin:8px 18px 0;width:calc(100% - 36px)">Open shared AI team briefing · copy into Claude / Perplexity</a>
+<section class="hub-links" aria-label="Command Center shortcuts">
+  <div class="hub-label">Quick access · AI team</div>
+  <div class="ai-team" aria-label="AI team quick links">
+    <a href="https://chatgpt.com/" target="_blank" rel="noopener">OJ · ChatGPT ↗</a>
+    <a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a>
+    <a href="https://www.perplexity.ai/" target="_blank" rel="noopener">Perplexity ↗</a>
+  </div>
+  <details class="hub-group">
+    <summary><span>AI team briefing &amp; shared instructions</span><span class="hub-count">Reference</span></summary>
+    <a class="flag flag-mc" href="https://github.com/illins1/Elijah-os/blob/main/command-center/AI-TEAM-BRIEFING.md" target="_blank" rel="noopener"><span class="flag-star">📋</span><span class="flag-txt"><b>OPEN SHARED AI TEAM BRIEFING</b><span>Roles, project context and working rules for OJ, Claude and Perplexity</span></span><span class="flag-go">Open ↗</span></a>
+  </details>
 
+  <a class="flag" href="https://tapsag.shop" target="_blank" rel="noopener">
+    <span class="flag-star">★</span>
+    <span class="flag-txt"><b>TAPSAG.SHOP</b><span>Flagship · Take A Picture, Send A Gift</span></span>
+    <span class="flag-go">Open ›</span>
+  </a>
 
-<a class="flag" href="https://tapsag.shop" target="_blank" rel="noopener">
-  <span class="flag-star">★</span>
-  <span class="flag-txt"><b>Tapsag.shop</b><span>Flagship · Take A Picture, Send A Gift</span></span>
-  <span class="flag-go">Open ›</span>
-</a>
+  <div class="hub-section-label">Flagship · TAPSAG operations</div>
+  <details class="hub-group">
+    <summary><span>TAPSAG control room &amp; products</span><span class="hub-count">4 workspaces</span></summary>
+    <a class="flag flag-mc" href="./tapsag-funnel.html" style="border-color:var(--gold);background:linear-gradient(135deg,rgba(242,169,59,.17),var(--card))"><span class="flag-star">📈</span><span class="flag-txt"><b>TAPSAG FUNNEL — LEADS &amp; ACTIVITY</b><span>New leads, status, visits, gifts, shares · links to manage TAPSAG</span></span><span class="flag-go">Open ›</span></a>
+    <a class="flag flag-mc" href="./product-studio/" style="border-color:var(--sky);background:linear-gradient(135deg,rgba(79,168,216,.17),var(--card))"><span class="flag-star">🧰</span><span class="flag-txt"><b>TAPSAG — DIGITAL PRODUCT STUDIO</b><span>Build printable games, calendars, journals, artwork, business templates and bundles</span></span><span class="flag-go">Open ›</span></a>
+    <a class="flag flag-mc" href="./product-discovery/" style="border-color:var(--gold);background:linear-gradient(135deg,rgba(242,169,59,.17),var(--card))"><span class="flag-star">🔎</span><span class="flag-txt"><b>TAPSAG — DIGITAL PRODUCT DISCOVERY</b><span>Research · score opportunities · curate prints, calendars, gifts and business downloads</span></span><span class="flag-go">Open ›</span></a>
+    <a class="flag flag-mc" href="./marketplace-launch.html" style="border-color:var(--green);background:linear-gradient(135deg,rgba(76,175,109,.15),var(--card))"><span class="flag-star">🛍️</span><span class="flag-txt"><b>PINTEREST + ETSY — MARKETPLACE LAUNCH DESK</b><span>Reopen accounts · connect Pinterest to Metricool · 3 video cuts · product research</span></span><span class="flag-go">Open ›</span></a>
+  </details>
 
-<a class="flag flag-mc" href="./tapsag-funnel.html" style="border-color:var(--gold);background:linear-gradient(135deg,rgba(242,169,59,.17),var(--card))"><span class="flag-star">📈</span><span class="flag-txt"><b>TAPSAG FUNNEL — LEADS &amp; ACTIVITY</b><span>New leads, status, visits, gifts, shares · links to manage TAPSAG</span></span><span class="flag-go">Open ›</span></a>
+  <div class="hub-section-label">Content · Shorts · publishing</div>
+  <details class="hub-group">
+    <summary><span>Content production &amp; distribution</span><span class="hub-count">5 workspaces</span></summary>
+    <a class="flag flag-mc" href="./content-factory.html" style="border-color:var(--green);background:linear-gradient(135deg,rgba(76,175,109,.15),var(--card))"><span class="flag-star">🎯</span><span class="flag-txt"><b>AI CONTENT FACTORY — VIDEO → CTA → FUNNEL</b><span>Reusable campaigns · tracked links · SEO briefs · HyperFrames · Creative Claw · Metricool</span></span><span class="flag-go">Open ›</span></a>
+    <a class="flag flag-mc" href="https://app.creativeclaw.co/account?source=mcp_manage_account&amp;tab=generations" target="_blank" rel="noopener"><span class="flag-star">🎬</span><span class="flag-txt"><b>TAPSAG — SHORTS MEDIA LIBRARY</b><span>Saved video previews, exports and existing visuals</span></span><span class="flag-go">Open ↗</span></a>
+    <a class="flag flag-mc" href="https://app.metricool.com/planner/calendar?blogId=6841557" target="_blank" rel="noopener" style="border-color:var(--green);background:linear-gradient(135deg,rgba(76,175,109,.15),var(--card))"><span class="flag-star">📅</span><span class="flag-txt"><b>TAPSAG — METRICOOL DRAFT CALENDAR</b><span>Instagram, TikTok &amp; YouTube · Pinterest connection next</span></span><span class="flag-go">Open ↗</span></a>
+    <a class="flag flag-mc" href="https://app.metricool.com/" target="_blank" rel="noopener"><span class="flag-star">📣</span><span class="flag-txt"><b>METRICOOL — SOCIAL MEDIA CONTROL ROOM</b><span>Social scheduling and analytics · numbers are not yet connected to this dashboard</span></span><span class="flag-go">Open ↗</span></a>
+    <a class="flag flag-mc" href="./experiment-lab.html" style="border-color:var(--gold);background:linear-gradient(135deg,rgba(242,169,59,.17),var(--card))"><span class="flag-star">🧪</span><span class="flag-txt"><b>EXPERIMENT LAB — A/B TESTS &amp; CTA OPTIMIZATION</b><span>Compare buttons · headlines · video hooks · Pin creative · conversion goals</span></span><span class="flag-go">Open ›</span></a>
+  </details>
 
-<a class="flag flag-mc" href="./product-studio/" style="border-color:var(--sky);background:linear-gradient(135deg,rgba(79,168,216,.17),var(--card))"><span class="flag-star">🧰</span><span class="flag-txt"><b>TAPSAG — DIGITAL PRODUCT STUDIO</b><span>Build printable games, calendars, journals, artwork, business templates and bundles</span></span><span class="flag-go">Open ›</span></a>
+  <div class="hub-section-label">Websites · growth · client tools</div>
+  <details class="hub-group">
+    <summary><span>Website builder &amp; visibility tools</span><span class="hub-count">3 workspaces</span></summary>
+    <a class="flag flag-mc" href="./page-builder.html" target="_blank" rel="noopener" style="border-color:var(--gold);background:linear-gradient(135deg,rgba(242,169,59,.17),var(--card))"><span class="flag-star">📍</span><span class="flag-txt"><b>PAGE BUILDER — MAP PACK + ASSISTANT</b><span>Build a landing page for a business</span></span><span class="flag-go">Open ›</span></a>
+    <a class="flag flag-mc" href="./build-lab.html" style="border-color:var(--sky);background:linear-gradient(135deg,rgba(79,168,216,.15),var(--card))"><span class="flag-star">🛠</span><span class="flag-txt"><b>BUILD LAB — CREATION WORKSPACE</b><span>Code · Landing Pages · eBooks · Trends · Print Studio</span></span><span class="flag-go">Open ›</span></a>
+    <a class="flag flag-mc" href="./local-visibility.html" style="border-color:var(--sky);background:linear-gradient(135deg,rgba(79,168,216,.16),var(--card))"><span class="flag-star">🌐</span><span class="flag-txt"><b>LOCAL VISIBILITY — AI DISCOVERY CENTER</b><span>Google · Bing · Apple · Yelp · ChatGPT · Client onboarding checklist</span></span><span class="flag-go">Open ›</span></a>
+  </details>
 
-<a class="flag flag-mc" href="./product-discovery/" style="border-color:var(--gold);background:linear-gradient(135deg,rgba(242,169,59,.17),var(--card))"><span class="flag-star">🔎</span><span class="flag-txt"><b>TAPSAG — DIGITAL PRODUCT DISCOVERY</b><span>Research · score opportunities · curate prints, calendars, gifts and business downloads</span></span><span class="flag-go">Open ›</span></a>
-
-<a class="flag flag-mc" href="./marketplace-launch.html" style="border-color:var(--green);background:linear-gradient(135deg,rgba(76,175,109,.15),var(--card))"><span class="flag-star">🛍️</span><span class="flag-txt"><b>PINTEREST + ETSY — MARKETPLACE LAUNCH DESK</b><span>Reopen accounts · connect Pinterest to Metricool · 3 video cuts · product research</span></span><span class="flag-go">Open ›</span></a>
-
-<a class="flag flag-mc" href="./page-builder.html" target="_blank" rel="noopener" style="border-color:var(--gold);background:linear-gradient(135deg,rgba(242,169,59,.17),var(--card))"><span class="flag-star">📍</span><span class="flag-txt"><b>PAGE BUILDER — MAP PACK + ASSISTANT</b><span>Make a landing page for any business</span></span><span class="flag-go">Open ›</span></a>
-
-<a class="flag flag-mc" href="./build-lab.html" style="border-color:var(--sky);background:linear-gradient(135deg,rgba(79,168,216,.15),var(--card))"><span class="flag-star">🛠</span><span class="flag-txt"><b>BUILD LAB — CREATION WORKSPACE</b><span>Code · Landing Pages · eBooks · Trends · Print Studio</span></span><span class="flag-go">Open ›</span></a>
-
-<a class="flag flag-mc" href="./content-factory.html" style="border-color:var(--green);background:linear-gradient(135deg,rgba(76,175,109,.15),var(--card))"><span class="flag-star">🎯</span><span class="flag-txt"><b>AI CONTENT FACTORY — VIDEO → CTA → FUNNEL</b><span>Reusable campaigns · tracked links · SEO briefs · HyperFrames · Creative Claw · Metricool</span></span><span class="flag-go">Open ›</span></a>
-
-<a class="flag flag-mc" href="./experiment-lab.html" style="border-color:var(--gold);background:linear-gradient(135deg,rgba(242,169,59,.17),var(--card))"><span class="flag-star">🧪</span><span class="flag-txt"><b>EXPERIMENT LAB — A/B TESTS & CTA OPTIMIZATION</b><span>Compare buttons · headlines · video hooks · Pin creative · conversion goals</span></span><span class="flag-go">Open ›</span></a>
-
-<a class="flag flag-mc" href="./blog-studio.html" style="border-color:var(--gold);background:linear-gradient(135deg,rgba(242,169,59,.16),var(--card))"><span class="flag-star">✍️</span><span class="flag-txt"><b>BLOG STUDIO — MULTI-SITE PUBLISHING</b><span>TAPSAG · Mile High AI · Client websites · SEO/AEO article builder</span></span><span class="flag-go">Open ›</span></a>
-
-<a class="flag flag-mc" href="./local-visibility.html" style="border-color:var(--sky);background:linear-gradient(135deg,rgba(79,168,216,.16),var(--card))"><span class="flag-star">🌐</span><span class="flag-txt"><b>LOCAL VISIBILITY — AI DISCOVERY CENTER</b><span>Google · Bing · Apple · Yelp · ChatGPT · Client onboarding checklist</span></span><span class="flag-go">Open ›</span></a>
-
-<a class="flag flag-mc" href="https://app.metricool.com/planner/calendar?blogId=6841557" target="_blank" rel="noopener" style="border-color:var(--green);background:linear-gradient(135deg,rgba(76,175,109,.15),var(--card))"><span class="flag-star">📅</span><span class="flag-txt"><b>TAPSAG — METRICOOL DRAFT CALENDAR</b><span>Instagram, TikTok & YouTube connected · Pinterest connection next</span></span><span class="flag-go">Open ↗</span></a>
-<a class="flag flag-mc" href="https://app.creativeclaw.co/account?source=mcp_manage_account&amp;tab=generations" target="_blank" rel="noopener"><span class="flag-star">🎬</span><span class="flag-txt"><b>TAPSAG — SHORTS MEDIA LIBRARY</b><span>Open saved video previews, review exports and existing visuals</span></span><span class="flag-go">Open ↗</span></a>
-<a class="flag flag-mc" href="https://app.metricool.com/" target="_blank" rel="noopener">
-  <span class="flag-star">📣</span>
-  <span class="flag-txt"><b>METRICOOL — SOCIAL MEDIA CONTROL ROOM</b><span>Opens Metricool. Its numbers are not connected to this app.</span></span>
-  <span class="flag-go">Open ›</span>
-</a>
-
-<a class="flag flag-mc" href="https://notebooklm.google.com/" target="_blank" rel="noopener" style="border-color:var(--gold);background:linear-gradient(135deg,rgba(242,169,59,.17),var(--card))"><span class="flag-star">📚</span><span class="flag-txt"><b>NOTEBOOKLM — RESEARCH &amp; CHARTS</b><span>Open notebooks in a new tab · upload the TAPSAG launch source pack</span></span><span class="flag-go">Open ↗</span></a>
-<a class="flag flag-mc" href="./tapsag-launch-notebooklm-source.md" target="_blank" rel="noopener"><span class="flag-star">📊</span><span class="flag-txt"><b>TAPSAG — NOTEBOOKLM SOURCE PACK</b><span>Five Shorts · platform timing data · launch readiness · chart prompts</span></span><span class="flag-go">Open ↗</span></a>
-<a class="flag flag-mc" href="../tapsag-social-launch.md" target="_blank" rel="noopener" style="border-color:var(--gold);background:linear-gradient(135deg,rgba(242,169,59,.13),var(--card))"><span class="flag-star">🗓</span><span class="flag-txt"><b>TAPSAG — SOCIAL LAUNCH PACK</b><span>Profile alignment · five-video captions · posting schedule · launch checklist</span></span><span class="flag-go">Open ›</span></a>
-
+  <div class="hub-section-label">Research · planning · reference</div>
+  <details class="hub-group">
+    <summary><span>Research library &amp; launch references</span><span class="hub-count">3 resources</span></summary>
+    <a class="flag flag-mc" href="./blog-studio.html" style="border-color:var(--gold);background:linear-gradient(135deg,rgba(242,169,59,.16),var(--card))"><span class="flag-star">✍️</span><span class="flag-txt"><b>BLOG STUDIO — MULTI-SITE PUBLISHING</b><span>TAPSAG · Mile High AI · Client websites · SEO/AEO article builder</span></span><span class="flag-go">Open ›</span></a>
+    <a class="flag flag-mc" href="https://notebooklm.google.com/" target="_blank" rel="noopener" style="border-color:var(--gold);background:linear-gradient(135deg,rgba(242,169,59,.17),var(--card))"><span class="flag-star">📚</span><span class="flag-txt"><b>NOTEBOOKLM — RESEARCH &amp; CHARTS</b><span>Open notebooks · add source material for deeper analysis</span></span><span class="flag-go">Open ↗</span></a>
+    <a class="flag flag-mc" href="./tapsag-launch-notebooklm-source.md" target="_blank" rel="noopener"><span class="flag-star">📊</span><span class="flag-txt"><b>TAPSAG — NOTEBOOKLM SOURCE PACK</b><span>Five Shorts · platform timing data · launch readiness · chart prompts</span></span><span class="flag-go">Open ↗</span></a>
+    <a class="flag flag-mc" href="../tapsag-social-launch.md" target="_blank" rel="noopener" style="border-color:var(--gold);background:linear-gradient(135deg,rgba(242,169,59,.13),var(--card))"><span class="flag-star">🗓</span><span class="flag-txt"><b>TAPSAG — SOCIAL LAUNCH PACK</b><span>Profile alignment · five-video captions · posting schedule · launch checklist</span></span><span class="flag-go">Open ›</span></a>
+  </details>
+</section>
 <div class="filters" id="subnav" style="display:none"></div>
 
 <div class="stats" id="stats">
