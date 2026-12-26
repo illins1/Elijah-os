@@ -225,11 +225,12 @@ $('loadBtn').addEventListener('click',async function(){
 $('range').addEventListener('change',draw);
 var channels=['instagram','tiktok','youtube','pinterest','facebook','x','linkedin'];
 channels.forEach(function(src){
- var a=document.createElement('a');a.className='linktile';a.href='https://tapsag.shop/?src='+encodeURIComponent(src);a.target='_blank';a.rel='noopener';
+ var tile=document.createElement('div');tile.className='linktile';
+ var a=document.createElement('a');a.href='https://tapsag.shop/?src='+encodeURIComponent(src);a.target='_blank';a.rel='noopener';a.style.color='inherit';a.style.textDecoration='none';a.style.display='block';
  var b=document.createElement('b');b.textContent=src.charAt(0).toUpperCase()+src.slice(1)+' ↗';
- var s=document.createElement('span');s.textContent='Open tracked TAPSAG link';a.append(b,s);
- var c=document.createElement('button');c.type='button';c.textContent='Copy link';c.style.marginTop='7px';c.style.width='100%';c.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var url=a.href;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){c.textContent='Copied';}).catch(function(){window.prompt('Copy tracked link',url);});}else{window.prompt('Copy tracked link',url);}});
- a.appendChild(c);$('trackedLinks').appendChild(a);
+ var s=document.createElement('span');s.textContent='Open tracked TAPSAG link';a.append(b,s);tile.appendChild(a);
+ var c=document.createElement('button');c.type='button';c.textContent='Copy link';c.style.marginTop='7px';c.style.width='100%';c.addEventListener('click',function(){var url=a.href;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){c.textContent='Copied';}).catch(function(){window.prompt('Copy tracked link',url);});}else{window.prompt('Copy tracked link',url);}});
+ tile.appendChild(c);$('trackedLinks').appendChild(tile);
 });
 var notesKey='tapsag-world-watch-notes-v1';
 try{$('worldNotes').value=localStorage.getItem(notesKey)||'';}catch(e){}
